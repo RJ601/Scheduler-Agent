@@ -1,0 +1,2 @@
+gemini alternative (gpt oss)
+frontend

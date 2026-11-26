@@ -1,0 +1,2064 @@
+{
+  "p-f97506e5": {
+    "id": "p-f97506e5",
+    "title": "[Agentic AI Fall 26] Final Results and Paper Writeup",
+    "text": "Finalize your results and submit the research paper here for review. \nDeliverables include,  \n\npdf paper written in latex or word in same formate as targetted conference or journal. ",
+    "deadline": "2026-11-18",
+    "source": "gcr",
+    "gcr_id": "cw:874810004245:897559025309",
+    "attachments": [],
+    "status": "planned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11",
+    "planned_on": "2026-11-11"
+  },
+  "p-9322817b": {
+    "id": "p-9322817b",
+    "title": "[Agentic AI Fall 26] Proposed Methodology and Implimentation",
+    "text": "Train and Test your proposed methodologies for the project. Submission Requires Trained and Evaluated code and results.",
+    "deadline": "2026-11-08",
+    "source": "gcr",
+    "gcr_id": "cw:874810004245:895762040085",
+    "attachments": [],
+    "status": "planned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11",
+    "planned_on": "2026-11-11"
+  },
+  "p-ba3e8496": {
+    "id": "p-ba3e8496",
+    "title": "[Agentic AI Fall 26] LG DS A",
+    "text": "",
+    "deadline": "2026-10-15",
+    "source": "gcr",
+    "gcr_id": "cw:874810004245:892305369085",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-ba3e8496\\Week9.ipynb"
+    ],
+    "status": "planned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11",
+    "planned_on": "2026-11-11"
+  },
+  "p-84f95f1a": {
+    "id": "p-84f95f1a",
+    "title": "[Agentic AI Fall 26] Assignment 2 ",
+    "text": "Develop a useful single-agent or multi-agent system for a recurring academic, professional, or daily-life task. Your system must use tools and persistent memory to support decisions across multiple interactions, including after a restart.\n\nThis is an individual assignment. Read the attached assignment document for the complete requirements, marking criteria, and submission deliverables.\n\nIdea Selection\n\nUse the shared workbook as follows:\n\n- ideas: Explore the suggested ideas, workflows, memory requirements, tools, and minimum demonstrations.\n- Supervisor example: Review the detailed FYP/thesis supervisor assistant example.\n- Market inspiration: Explore commercial workflows for inspiration.\n- Proposal approval: Register your selected idea for teacher review.\n\nYou may select a listed idea or propose your own idea for teacher approval.\n\nHow to Complete the idea Sheet\nComplete one row per student in the Proposal approval section:\n\n1. Student ID: Your registration number.\n2. Student name: Your full name.\n3. Idea ID or own title: The selected idea’s ID and title, or “Own idea” followed by your proposed title.\n4. User and minimum workflow: Who will use your system and the main workflow it will complete.\n5. Memory and restart demonstration: What the agent will remember and how you will demonstrate its use after restarting.\n6. Tools and access plan: The tools, data sources, and integrations required, including how you will access them.\n\nKeep your entries specific. For example, explain that your agent remembers approved deadlines, unresolved feedback, and previous actions to decide its next follow-up, rather than simply writing “uses long-term memory.”\n\nLeave Teacher decision and Teacher comments blank. Review the teacher’s feedback and revise your proposal if requested.\n\nLimit on Students Selecting the Same Idea\n\nA maximum of three students may select the same idea. Check the existing entries before registering. It is your responsibility to track idea availability through the shared sheet. If three students have already selected an idea, choose another idea or propose your own.\n\nStudents selecting the same idea must independently design, implement, test, document, and submit their systems. Group submissions and shared implementations are not permitted.\n\nEdit only your own row and do not modify another student’s entry.\n\nIdea Registration Deadline\n\nComplete your entry in the shared sheet by Monday night, 19 October 2026. Obtain teacher approval before finalizing your implementation scope.\nFinal Assignment Submission\n\nSubmit your completed individual assignment through Google Classroom on or before the final deadline announced for this assignment. Include all deliverables specified in the attached assignment document.\n\nThe idea registration deadline is separate from the final assignment submission deadline.",
+    "deadline": "2026-10-29",
+    "source": "gcr",
+    "gcr_id": "cw:874810004245:892885101911",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-84f95f1a\\Agentic_AI_assignment-2_Ideas.xlsx",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-84f95f1a\\Agentic_AI_Persistent_Memory_Assignment.docx"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-037e4616": {
+    "id": "p-037e4616",
+    "title": "[Agentic AI Fall 26] Literature Review",
+    "text": "Instructions are already shared on GCR. Submission will clsoe after due date. ",
+    "deadline": "2026-10-05",
+    "source": "gcr",
+    "gcr_id": "cw:874810004245:888425274039",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-19a1b479": {
+    "id": "p-19a1b479",
+    "title": "[Agentic AI Fall 26] Assignment 1",
+    "text": "Please read the assignment statement carefully before starting. It is intentionally very detailed and explains the task requirements, expected behavior, constraints, evaluation criteria, submission requirements, and important edge cases.\n\nA comprehensive FAQ section is also included to address common questions. You are expected to first consult the assignment statement and FAQs and make sure you clearly understand what is required before seeking clarification.\n\nPlease do not treat this as a simple coding task the focus is on understanding and implementing the required agent behavior correctly.",
+    "deadline": "2026-09-18",
+    "source": "gcr",
+    "gcr_id": "cw:874810004245:826382894546",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-19a1b479\\IncidentZero_Student_Starter.zip",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-19a1b479\\assignment_a.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-98cb16e1": {
+    "id": "p-98cb16e1",
+    "title": "[Agentic AI Fall 26] Dear All, AssalamoAlaikum\nI hope you are doing well.\n\nThe de",
+    "text": "Dear All, AssalamoAlaikum\nI hope you are doing well.\n\nThe demos for Assignment 2 (BDS-7A)  will be held on Wednesday and Monday, Nov 11,16 2026. Please review the attached sheet and select a time slot that suits you; there are sufficient slots available for everyone. \n\nNOTE: If you have missed assignment 1 demo, write down your name in 2 consecutive slots. \n\nKeep the following points in mind:\nDuration: 5 minutes per student. \nAttendance is mandatory. Failure to appear for your scheduled demo will result in a deduction.\nCode Review: Your code will be reviewed exactly as it was submitted. No updated versions or live changes will be considered.\nBefore joining on your designated time you must already have all files including code, report etc opened.\nFor any queries, contact me at i248016@isb.nu.edu.pk\nThanks & Regard\nWardah Sheikh \n\n\nhttps://docs.google.com/spreadsheets/d/1fqR2uhNkr4zOS6Ri2JnfGSfqzBj58Jf78ajrsRP1QVw/edit?usp=sharing",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:898675168580",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-9b8e05ee": {
+    "id": "p-9b8e05ee",
+    "title": "[Agentic AI Fall 26] Dear (AI-A) students,\n\nAssignment 2 demos are going to be he",
+    "text": "Dear (AI-A) students,\n\nAssignment 2 demos are going to be held on Wednesday, 11th November, 2026. Make sure to fill your preferred time slot in the provided sheet.\n\nYou have until 6:00 PM Tuesday, 10th November to select your preferred time slot for the demo. After this deadline, the sheet will be locked, and changes will not be possible.\nFill your slot and you must be there at your selected time.\nMissed demos will not be rescheduled, no emails will be catered.\nBefore your demo, keep your Google Classroom submission tab open and download your submitted assignment from Google Classroom. \nSegmentation or Syntax Error will NOT be tolerated at the time of the demo.\nBring your own laptops for the demo.\nNo arguments regarding marks will be entertained.\nVenue: TBD\nNote: Make sure that your assignment has not been changed or altered after it has been submitted.\nFor queries: i220610@nu.edu.pk",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:898501201962",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-9b8e05ee\\assignment 2 demos.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-d43c5215": {
+    "id": "p-d43c5215",
+    "title": "[Agentic AI Fall 26] Assalamualaikum \nAI A and AI B\nNo class tomorrow \nWednesday ",
+    "text": "Assalamualaikum \nAI A and AI B\nNo class tomorrow \nWednesday ko quiz hai just a reminder ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:895674962145",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-70e08775": {
+    "id": "p-70e08775",
+    "title": "[Agentic AI Fall 26] Assalamualaikum Everyone \nAll of you start working on your a",
+    "text": "Assalamualaikum Everyone \nAll of you start working on your assignment 2 i dont why people are wating\nWe just collected the ideas pool in excel sheet.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:883103800787",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-832fa041": {
+    "id": "p-832fa041",
+    "title": "[Agentic AI Fall 26] Quiz 2 from RAG tomorrow \nJust a reminder \nAi A&B",
+    "text": "Quiz 2 from RAG tomorrow \nJust a reminder \nAi A&B",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:891814246290",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-37576af4": {
+    "id": "p-37576af4",
+    "title": "[Agentic AI Fall 26] Dear (AI-A and AI-B) students,\n\nAssignment 1 remaining demos",
+    "text": "Dear (AI-A and AI-B) students,\n\nAssignment 1 remaining demos are going to be held on Monday, 12th October 2026. Make sure to fill your preferred time slot in the provided sheet.\nYou have until 6:00 PM Sunday, 11th October to select your preferred time slot for the demo. After this deadline, the sheet will be locked, and changes will not be possible.\nFill your slot and you must be there at your selected time.\nNO MORE DEMOS WILL BE SCHEDULED, THIS IS YOUR LAST CHANCE.\nMissed demos will not be rescheduled, no more emails will be catered.\nBefore your demo, keep your Google Classroom submission tab open and download your submitted assignment from Google Classroom. \nSegmentation or Syntax Error will NOT be tolerated at the time of the demo.\nBring your own laptops for the demo.\nNo arguments regarding marks will be entertained.\nVenue: D405\nNote: Make sure that your assignment has not been changed or altered after it has been submitted.\nFor queries: i220610@nu.edu.pk",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:890345013780",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-37576af4\\Agentic AI Demos.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-c9668423": {
+    "id": "p-c9668423",
+    "title": "[Agentic AI Fall 26] Dear AI-A and AI-B Students,\nPlease note that today is the l",
+    "text": "Dear AI-A and AI-B Students,\nPlease note that today is the last day for Assignment 1 demos. Walk-in demos are welcome during the available time slots.\nKindly make sure to complete your demo today, as no further demos will be conducted afterward.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:890498595242",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-71bee3b8": {
+    "id": "p-71bee3b8",
+    "title": "[Agentic AI Fall 26] Dear All\nStart working on your methodology for project based",
+    "text": "Dear All\nStart working on your methodology for project based on identified issues in literature. It will be due around week 12.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:890148207817",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-6089efe7": {
+    "id": "p-6089efe7",
+    "title": "[Agentic AI Fall 26] Dear (AI-A and AI-B) students,\n\nAssignment 1 demos are going",
+    "text": "Dear (AI-A and AI-B) students,\n\nAssignment 1 demos are going to be held this Wednesday, 7th October 2026. Make sure to fill your preferred time slot in the provided sheet.\nDemo timings: 10:00 AM - 11:30 AM and 1:00 PM - 2:15 PM\nYou have until 6:00 PM Tuesday, 6th October to select your preferred time slot for the demo. After this deadline, the sheet will be locked, and changes will not be possible.\nFill your slot and you must be there at your selected time.\nMissed demos will not be rescheduled.\nBefore your demo, keep your Google Classroom submission tab open and download your submitted assignment from Google Classroom. \nSegmentation or Syntax Error will NOT be tolerated at the time of the demo.\nBring your own laptops for the demo.\nNo arguments regarding marks will be entertained.\nVenue: LRC C block\nNote: Make sure that your assignment has not been changed or altered after it has been submitted.\n\nFor queries: i220610@nu.edu.pk\n\nRegards,\nAnam Omar",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:889232345280",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-6089efe7\\A1 Demos Agentic.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-76956b1a": {
+    "id": "p-76956b1a",
+    "title": "[Agentic AI Fall 26] Dear All, AssalamoAlaikum\nI hope you are doing well.\n\nThe de",
+    "text": "Dear All, AssalamoAlaikum\nI hope you are doing well.\n\nThe demos for Assignment 1 (BDS-7A)  will be held on Wednesday and Thursday, Oct 7-8, 2026. Please review the attached sheet and select a time slot that suits you; there are sufficient slots available for everyone. \n\nThe demo sheet will be locked on Tuesday 11:59 pm, 6 Oct\n\nNO MORE SLOTS WILL BE ADDED.\n\nKeep the following points in mind:\nDuration: 7 minutes per student. \nAttendance is mandatory. Failure to appear for your scheduled demo will result in a deduction or zero in the assignment.\nCode Review: Your code will be reviewed exactly as it was submitted. No updated versions or live changes will be considered.\nBefore joining on your designated time you must  already have all files including code, report etc opened.\nThanks & Regard\nWardah Sheikh \n\nhttps://docs.google.com/spreadsheets/d/1fqR2uhNkr4zOS6Ri2JnfGSfqzBj58Jf78ajrsRP1QVw/edit?usp=sharing",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:887258477001",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-dfa53834": {
+    "id": "p-dfa53834",
+    "title": "[Agentic AI Fall 26] Dear All,\nYour literature review for selected project topics",
+    "text": "Dear All,\nYour literature review for selected project topics is due on October 4th, 2026, 11:55pm. I will create assignemtn on GCR for submission of literature review. Make sure to follow following guidelines at minimum.\nReview at least 8–10 research papers related to your project topic.\nAll papers should be from 2022–2026.\nUse reliable sources: IEEE, ACM, Springer, Elsevier, Wiley, Nature, etc.\nFor each paper, briefly discuss:\nProblem addressed\nMethod/approach used\nDataset/data used\nKey results\nLimitations\nDo not simply summarize papers one by one; \ncompare and synthesize the existing work.\nInclude a comparison table of the selected papers.\nIdentify the limitations/gaps in existing approaches.\nUse proper in-text citations and references (IEEE style).\nDo not copy text from papers; write in your own words.\nVerify all references; \ndo not use fabricated citations.\nIf Report plagiarized with AI or any one else, you will get zero marks.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:887257980130",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-cedf3ae9": {
+    "id": "p-cedf3ae9",
+    "title": "[Agentic AI Fall 26] QUIZ 1 ",
+    "text": "QUIZ 1 ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:886102967498",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-cedf3ae9\\quiz_A_and_B.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-cedf3ae9\\quiz_A_solution.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-cedf3ae9\\quiz_B_solution.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-906b41fd": {
+    "id": "p-906b41fd",
+    "title": "[Agentic AI Fall 26] Dear All,\nYou were required to mention your group members an",
+    "text": "Dear All,\nYou were required to mention your group members and project title. Several students didn't mention the group details yet. I have opened the sheet again, you have untill tomorrow, 16th September, 11:55pm to mention your group title and members. No report or details are required for now other than title and members. Sheet will be closed tomorrow and you will get zero marks in project if your name isn't in the sheet.\nhttps://docs.google.com/spreadsheets/d/12raeiZmxCzv_wEDlRqMR40AcnZg37LOrEMO4Na8ZC4k/edit?usp=sharing",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:885077212998",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-5831514d": {
+    "id": "p-5831514d",
+    "title": "[Agentic AI Fall 26] Dear All\nIn following sheet mention your project title and g",
+    "text": "Dear All\nIn following sheet mention your project title and group members names and roll numbers. You can have group of 3 at max, all members must be enrolled in agentic in AI or DS. Project focuss must include agentic AI. You have untill Sunday, 13th September 2026. Make sure to use your allocated section sheet in this link. \nhttps://docs.google.com/spreadsheets/d/12raeiZmxCzv_wEDlRqMR40AcnZg37LOrEMO4Na8ZC4k/edit?usp=sharing",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:884492347247",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-23a98898": {
+    "id": "p-23a98898",
+    "title": "[Agentic AI Fall 26] Ai all sections\n\nGive this article a good read \nWe can have ",
+    "text": "Ai all sections\n\nGive this article a good read \nWe can have a quiz from tthis \n\nGoogle has published a paper that might end the transformer era.\n\nFor the last 7 years, every major AI, ChatGPT, Claude, Gemini, has been built on the exact same architecture: The Transformer.\n\nBut Transformers have a fatal flaw.\n\nTo remember context, they have to process every single word against every other word. \nIt’s called quadratic complexity, As your prompt gets longer, the compute cost explodes.\n\nThe alternative is the old-school RNN (Recurrent Neural Network), RNNs are incredibly cheap and fast, but they have a fixed memory size, If you give them a long document, they get amnesia.\n\nUntil today.\n\nGoogle researchers published Memory Caching: RNNs with Growing Memory.\n\nAnd it fixes the biggest bottleneck in AI.\n\nInstead of an RNN having a fixed, rigid memory that constantly overwrites itself, Google gave it a save button.\n\nThe technique allows the RNN to cache checkpoints of its hidden states as it reads.\n\nThe memory capacity of the RNN can now dynamically grow as the sequence gets longer.\n\nThey built four different variants, including sparse selective mechanisms where the AI actively chooses exactly which checkpoints matter most.\n\nThe results rewrite the rules of efficiency.\n\nOn long-context understanding and recall-intensive tasks, these new Memory-Cached RNNs closed the gap with Transformers.\n\nThey achieved competitive accuracy without the explosive, quadratic compute cost. \nIt perfectly bridges the gap between the cheap efficiency of an RNN and the massive capability of a Transformer.\n\nWe have spent billions scaling Transformers because we thought they were the only way an AI could remember a long conversation.\n\nBut Google just proved we don't need to process the whole history every single time.\nWe just needed a smarter cache.\n\n-/arxiv.org/pdf/2602.24281",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874810004245:877832962051",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-23a98898\\FB_IMG_1788607909125.jpg"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-fa8e816b": {
+    "id": "p-fa8e816b",
+    "title": "[AI4013 - AI Product Development] Assignment - BUSINESS MODEL AND MARKET FEASIBILITY REPORT",
+    "text": "",
+    "deadline": "2026-11-20",
+    "source": "gcr",
+    "gcr_id": "cw:874784946371:898747806407",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-fa8e816b\\Assignment - Business Model and Market Feasibility.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-782b9251": {
+    "id": "p-782b9251",
+    "title": "[AI4013 - AI Product Development] Gate 1 - Final Submission ",
+    "text": "Guys, Gate 1 is due on Tuesday, 10 November (11:59 pm). It covers the same deliverables assigned earlier: the AI Product Charter and slides (not optional this time). Please revise both in light of the judges’ feedback already shared with you.\n\n\nSince you’ve had ample time and detailed feedback, Gate 1 will be evaluated strictly this round. \n\n\nBest of luck!",
+    "deadline": "2026-11-10",
+    "source": "gcr",
+    "gcr_id": "cw:874784946371:898209861306",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-782b9251\\Idea Pitch Required Submissions.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-3353b067": {
+    "id": "p-3353b067",
+    "title": "[AI4013 - AI Product Development] Gate 1: Ideation Evaluation",
+    "text": "",
+    "deadline": "2026-10-06",
+    "source": "gcr",
+    "gcr_id": "cw:874784946371:889068821907",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-3353b067\\Idea Pitch Required Submissions (1).docx"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-e68edb2b": {
+    "id": "p-e68edb2b",
+    "title": "[AI4013 - AI Product Development] Scheduling for Idea Pitch Evaluation",
+    "text": "Assalam o Alaikum guys\n\nThe Idea Pitch schedule sheet is attached. Please fill in your pitch slot asap. \n\nHow to fill it out:\nChoose one available time slot and enter your project name and the names of all group members. \nOne member signs up for the whole group, and each group takes only one slot. \nSlots are first come, first served. Do not edit or remove another group's entry. \nOn pitch day (October 07, 2026): \nVenue: Pitches will take place in C-109. \nWaiting area: Please wait in the LRC. You will be called to C-109 when it is your turn. If you don't have any class, it is preferred to be seated in LRC. \nAll group members must be present, even if only some of you present the pitch, because the judges may direct questions to any member. \nProfessional dressing is a must: business or smart casual, neat and ironed. \nThe pitch must be in English. \nThe pitch is 90 seconds, delivered from memory with no notes, followed by up to 5-7 minutes of questions from the judges. \nIf you are using a slide or demo, keep it ready on a USB drive and on your laptop, and make sure it opens quickly (Please check beforehand in the venue). \nKeep your phones on silent, and please remain quiet near C-109 so that other groups are not disturbed. \n \nPlease also reach out if anything else is concerning you. Prepare well, rehearse together, and bring your best.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "cw:874784946371:826543348252",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-e68edb2b\\Schedule for evaluation .pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-339059d2": {
+    "id": "p-339059d2",
+    "title": "[AI4013 - AI Product Development] Assalam o Alaikum Guys\n\nThis is a final reminder that your i",
+    "text": "Assalam o Alaikum Guys\n\nThis is a final reminder that your ideation phase submission is due today, Tuesday, October 6. \n\nYou have put six weeks of real work into finding problems, talking to users, and shaping your ideas. This is your chance to show it to a panel of external judges, so give it your very best. \n\nJust to confirm: your pitch can be delivered by two or more members of your team, but every member should be ready to answer questions. Also, only submit 'Section 3 - One-Page Pitch\nSummary' of the documentation today.\n\nIf anything is still unclear or concerning you, please comment below or email me today so we can resolve it before the deadline. I am looking forward to very good efforts from every team. \n\nBest of luck! ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874784946371:889189613031",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-58364fd8": {
+    "id": "p-58364fd8",
+    "title": "[AI4013 - AI Product Development] Assalam o Alaikum guys\n\nMarked assessment!\nDeadline: Septemb",
+    "text": "Assalam o Alaikum guys\n\nMarked assessment!\nDeadline: September 06, 2026 - 05:30 PM\n\nYou guys have already submitted the Google Doc links for your 'Solo Project Ideation'. I am attaching the template for the Research Design Canvas. Copy it to the bottom of your document and fill it in according to your idea.\n\nLink to the sheet: https://docs.google.com/spreadsheets/d/1nMlnO8mHGHd6vqLskkmikvTRN7yv7FNsxuDsU6CXEFU/edit?usp=sharing\n\nTemplate document attached.\n ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874784946371:877819514287",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-58364fd8\\Research_Design_Canvas_Template.docx"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-9c35937f": {
+    "id": "p-9c35937f",
+    "title": "[AI4013 - AI Product Development] Assalam-o-Alaikum,\n\nPlease fill out the sheet linked below w",
+    "text": "Assalam-o-Alaikum,\n\nPlease fill out the sheet linked below with your finalized project idea and complete group members. \n\nhttps://docs.google.com/spreadsheets/d/1SFiSe7FepgIX7Wp7W92XnE189rMa29OTYADtvBGd1CI/edit?usp=sharing\n\n\nThe sheet will be locked on Sunday, 06 September 2026 at 11:59 PM. \nBefore you submit, please make sure: \n\nThe idea is finalized (not a placeholder or \"to be decided\") \nAll group members are listed with names and roll numbers \nOne entry per group only\nIf you have any confusion or queries, drop them here or reach out to me directly.\n",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874784946371:877814126806",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-cc30bb81": {
+    "id": "p-cc30bb81",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Assignment # 4",
+    "text": "",
+    "deadline": "2026-11-20",
+    "source": "gcr",
+    "gcr_id": "cw:874416442541:898045236498",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-cc30bb81\\Assignment 4.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-c7d65edf": {
+    "id": "p-c7d65edf",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Assignment # 3",
+    "text": "",
+    "deadline": "2026-11-13",
+    "source": "gcr",
+    "gcr_id": "cw:874416442541:898045294589",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-c7d65edf\\Assignment 3.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-16a84858": {
+    "id": "p-16a84858",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Class Activity # 1",
+    "text": "",
+    "deadline": "2026-09-14",
+    "source": "gcr",
+    "gcr_id": "cw:874416442541:826402656650",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-16a84858\\Paper for Activity.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-91e8d300": {
+    "id": "p-91e8d300",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Assignment # 2",
+    "text": "",
+    "deadline": "2026-10-14",
+    "source": "gcr",
+    "gcr_id": "cw:874416442541:889596419574",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-91e8d300\\Assignment 2.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-39173451": {
+    "id": "p-39173451",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Ungraded Activity",
+    "text": "",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "cw:874416442541:888184937646",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-39173451\\Wokwi Lab_Edge-to-Cloud Pipeline.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-000bad66": {
+    "id": "p-000bad66",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Project Proposal",
+    "text": "See the attached file for the template of the proposal\n",
+    "deadline": "2026-09-15",
+    "source": "gcr",
+    "gcr_id": "cw:874416442541:884224952001",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-000bad66\\Project_Proposal_Template_Fall2026.docx"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-460d862a": {
+    "id": "p-460d862a",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Assignment # 1",
+    "text": "",
+    "deadline": "2026-09-13",
+    "source": "gcr",
+    "gcr_id": "cw:874416442541:877841014710",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-460d862a\\Assignment 1.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-514acd78": {
+    "id": "p-514acd78",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Announcement: Assignment#2 Demos \n\nDear students, \nThe demon",
+    "text": "Announcement: Assignment#2 Demos \n\nDear students, \nThe demonstration for assignment 2 will be held on tomorrow from 11 am to 2 pm in GPU lab C block. Students from both sections BDS-9A and BAI-7A who have their assignment 2 demos are requested to arrive on time and complete their demos.\n\nRegards,\nTA-Edge computing and intelligent systems ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:898430587171",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-8806d21f": {
+    "id": "p-8806d21f",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Announcement – Assignment #2 Demos (BAI-7A)\n\nAll remaining s",
+    "text": "Announcement – Assignment #2 Demos (BAI-7A)\n\nAll remaining students who have not yet given their Assignment #2 demos are required to report today between 11:00 AM to 1:00 PM in C-Block GPU Lab. Students who are unable to come today will give their demos after the sessional exams, along with BDS-9A.\n\nThank you.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:896008757630",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-926acaaa": {
+    "id": "p-926acaaa",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Announcement: Assignment 2 Demos – BAI-7A\nAsalam o alikum \nT",
+    "text": "Announcement: Assignment 2 Demos – BAI-7A\nAsalam o alikum \nThe demos for Assignment 2 will be held on Monday, 26 October 2026, from 11:00 AM to 1:30 PM. All students are required to be prepared to demonstrate the  implementation. Please ensure your code is working properly and be ready to explain your approach and results.\n\nRegards,",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:895662584105",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-926acaaa\\BAI-7A-A-2-Demos.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-8e365975": {
+    "id": "p-8e365975",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Important \n\nIt is to inform you all that due to unforeseen c",
+    "text": "Important \n\nIt is to inform you all that due to unforeseen circumstances, today's class is cancelled.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:892949798944",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-388d81e5": {
+    "id": "p-388d81e5",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] \nI have received  for Activity 1, but neither paper has a  m",
+    "text": "\nI have received  for Activity 1, but neither paper has a  mentioned.\nI have attached images of both submissions below. \nAlso, some students who were present in class on the day of the activity have . If you attended the class but did not submit the activity, please let me know.\nPlease respond as soon as possible so I can identify and record the submissions correctly  ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:888517853306",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-388d81e5\\image-2.jpeg",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-388d81e5\\image-1.jpeg"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-f3a7b334": {
+    "id": "p-f3a7b334",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Announcement — Assignment #1 Demos Completed\nThis is to info",
+    "text": "Announcement — Assignment #1 Demos Completed\nThis is to inform you that the Assignment #1 demos for both sections, BDS-9A and BAI-7A, have been completed. Please note that no further demos for Assignment #1 will be conducted. Any further requests regarding the Assignment #1 demo will not be entertained. \n\nRegards,",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:888334048395",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-32a2a2d6": {
+    "id": "p-32a2a2d6",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Assalam-o-Alaikum BDS-9A,\n\nDue to an important commitment to",
+    "text": "Assalam-o-Alaikum BDS-9A,\n\nDue to an important commitment tomorrow, the Assignment 1 demos will be conducted on Wednesday, 30th September at 8:30 PM online. Please make sure you are available at the scheduled time and are prepared for your demo. Kindly note the revised schedule and make sure to join on time.\n\nThank you for your cooperation.\n\nRegards,",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:888016238265",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-32a2a2d6\\BDS_Demos_A_1.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-d417c9c6": {
+    "id": "p-d417c9c6",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Assignment #1 Demo | BDS-9A\nThis is inform you that the Demo",
+    "text": "Assignment #1 Demo | BDS-9A\nThis is inform you that the Demo for Assignment #1 of BDS-9A will be conducted on Tuesday, 29 September at 11:00 AM. All students are required to attend the demo and be prepared. to explain and demonstrate their assignment. After this no demos would be taken.\nVenue: GPU LAB C-Block 5th floor\nThank you,",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:887712610516",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-d417c9c6\\BDS_Demos_A_1.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-70cca850": {
+    "id": "p-70cca850",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Dear Students,\nFor the remaining students who have not yet g",
+    "text": "Dear Students,\nFor the remaining students who have not yet given their demo of assignment 1, I will be available  in the GPU lab C block tomorrow from 11 am to 1 pm. Please make sure to give your demo within this time slot. After this no request and query will be entertained.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:885487924316",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-b25b0a25": {
+    "id": "p-b25b0a25",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Hi everyone, are you guys available at 11:30 AM for the demo",
+    "text": "Hi everyone, are you guys available at 11:30 AM for the demo? I’m in the GPU Lab, C Block.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:885312348287",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-97a314c5": {
+    "id": "p-97a314c5",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Cancellation of class\n\nIt is to inform you all that today's ",
+    "text": "Cancellation of class\n\nIt is to inform you all that today's scheduled class and presentations are cancelled due to an emergency.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:885279243910",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-2630ec68": {
+    "id": "p-2630ec68",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Assignment #1 Demo | BAI-7A\nThis is inform you that the Demo",
+    "text": "Assignment #1 Demo | BAI-7A\nThis is inform you that the Demo for Assignment #1 of BAI-7A will be conducted online on Wednesday, 16 September at 8:30 PM. All students are required to attend the demo and be prepared. to explain and demonstrate their assignment. After this no demos would be taken.\nThank you,",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:884979862603",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-2630ec68\\BAI-7A-Assignment1-Demo.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-77c452d1": {
+    "id": "p-77c452d1",
+    "title": "[Edge Computing & Intelligent Systems (AI & DS)] Announcement regarding the Project of the Course\n\nYou can ch",
+    "text": "Announcement regarding the Project of the Course\n\nYou can choose the project from the R&D or Development (only) category. Not necessary to choose an R&D topic.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874416442541:877826212486",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-fae11ce6": {
+    "id": "p-fae11ce6",
+    "title": "[Methods in Business Research (FALL-26)] Assignment 3",
+    "text": "",
+    "deadline": "2026-11-21",
+    "source": "gcr",
+    "gcr_id": "cw:874548992208:898498914683",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-fae11ce6\\Assignment_3_Research_Paper.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-e2577d38": {
+    "id": "p-e2577d38",
+    "title": "[Methods in Business Research (FALL-26)] AI-Tools Activity ",
+    "text": "",
+    "deadline": "2026-11-05",
+    "source": "gcr",
+    "gcr_id": "cw:874548992208:897518358179",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-7038a9a9": {
+    "id": "p-7038a9a9",
+    "title": "[Methods in Business Research (FALL-26)] Assignment # 2",
+    "text": "Instructions for Students:\n1. Read the attached Assignment 02 document carefully before starting your work.\n2. Continue with the same research problem and topic selected in Assignment 01.\n3. Follow all the requirements, guidelines, and submission instructions mentioned in the assignment document.\n4. Work in your assigned project groups. Check your group details using the link below.\n5. Ensure that all references are authentic, relevant, properly cited, and verified.\n6. Submit all required deliverables in the specified format before the deadline.\n\nSubmission Deadline: 8 November 2026, 8:00 PM\n\nPlease ensure that your submission follows the assignment guidelines and that every group member contributes to the work.",
+    "deadline": "2026-11-08",
+    "source": "gcr",
+    "gcr_id": "cw:874548992208:895623899133",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-7038a9a9\\Assignment 02 .pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-5f95948b": {
+    "id": "p-5f95948b",
+    "title": "[Methods in Business Research (FALL-26)] Activity # 03 (DS-A) ",
+    "text": "Research Paper Critique",
+    "deadline": "2026-10-04",
+    "source": "gcr",
+    "gcr_id": "cw:874548992208:888213327322",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-5f95948b\\Activity # 02.docx",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-5f95948b\\Reserch paper .pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-6370c2cd": {
+    "id": "p-6370c2cd",
+    "title": "[Methods in Business Research (FALL-26)] Assignment # 1 ",
+    "text": "You are required to select a Research Problem within a specific learning paradigm in your chosen domain, review and critically analyze 10 relevant research papers, and identify 3 recent papers (published in 2025 or later) to serve as baseline methods for Assignment 2. Based on this study, you will write a structured research proposal explaining the problem you intend to address, its importance, existing work in the area (literature review), the deep learning approach you propose, the dataset you will use, the evaluation and comparison strategy, and the expected outcomes. This proposal will serve as the foundation for your implementation/experimental work/ SLR/ review paper in Assignment 2.\n\nProject groups list: https://docs.google.com/spreadsheets/d/1TLIgxmYYsMwPd45WFYC7mt66ZA4dl4lBpFDjUC_zbZI/edit?usp=sharing",
+    "deadline": "2026-09-28",
+    "source": "gcr",
+    "gcr_id": "cw:874548992208:884777808957",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-6370c2cd\\Assignment No 01- MBR.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-6370c2cd\\Suggested-Project Topics.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-8fe31695": {
+    "id": "p-8fe31695",
+    "title": "[Methods in Business Research (FALL-26)] Section 7A and 7B today is the last chance for demo of assig",
+    "text": "Section 7A and 7B today is the last chance for demo of assignment 1, after that i will marked as zero. so kindly join meeting link at 7PM tonight.\n\nhttps://meet.google.com/wbi-jcqk-sqb",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874548992208:895671011954",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-aa73e9ff": {
+    "id": "p-aa73e9ff",
+    "title": "[Methods in Business Research (FALL-26)] Section 7A and 7B today is the last chance for demo of assig",
+    "text": "Section 7A and 7B today is the last chance for demo of assignment 1, after that i will marked as zero. so kindly join meeting link at 7PM tonight.\nhttps://meet.google.com/wbi-jcqk-sqb",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874548992208:895670748290",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-af8ca4ce": {
+    "id": "p-af8ca4ce",
+    "title": "[Methods in Business Research (FALL-26)] Announcement: DS-C – Demo of Assignment 01\n\nDear DS-C Studen",
+    "text": "Announcement: DS-C – Demo of Assignment 01\n\nDear DS-C Students,\n\nThe demos for Assignment 01 will be conducted over two days 11:00 AM 3:00 PM:\nMonday, 26 October 2026\nTuesday, 27 October 2026\n\nAll students are required to fill in their demo slots in advance to avoid a last-minute rush and delays near the end of the scheduled time.\n\nImportant: No further demos will be conducted after these two days. Students who fail to attend their scheduled demo will not be given another opportunity.\n\nPlease reserve your slots on time and ensure your availability.\n\nhttps://docs.google.com/spreadsheets/d/1_Nue5TQZc0D-3m80t9iMdOgHzRDWnDcKtYjhA1WX7kM/edit?usp=sharing\n\nRegards,\nTA (Samar Iqbal)",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874548992208:895670576773",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-1f4bff1a": {
+    "id": "p-1f4bff1a",
+    "title": "[Methods in Business Research (FALL-26)] Final Reminder DS-B: Assignment 01 Demo\n\nThis is the final r",
+    "text": "Final Reminder DS-B: Assignment 01 Demo\n\nThis is the final reminder for all remaining DS-B students to demonstrate their Assignment 01. Please note that zero marks will be awarded to students who fail to complete the demo.\n\nKindly check the sheet below and reserve your time slot.\n\nDemo Details:\n\nDate: Saturday, 24 October 2026\n\nTime: 4:00 PM – 5:00 PM\n\nMode: Online\n\nPlease ensure that you reserve your slot and attend the demo on time.\n\nhttps://docs.google.com/spreadsheets/d/1m_S_3A5epCsyBjC3tWUuevXh00vGZguKRz_PDNZpEqo/edit?gid=0#gid=0\n\nRegards,\nTA(Samar Iqbal)",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874548992208:895564438547",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-c68fd90e": {
+    "id": "p-c68fd90e",
+    "title": "[Methods in Business Research (FALL-26)] Final Chance for DS-B Section – Assignment 1 Demos\n\nThis is ",
+    "text": "Final Chance for DS-B Section – Assignment 1 Demos\n\nThis is the last chance for DS-B students to give their demos. If you do not take this seriously, I will finalize and submit the Assignment 1 marks, and anyone who fails to give a demo by tomorrow will automatically receive zero marks.\n\nYou skipped the Monday demo slots, so I provided two additional days, Tuesday and Wednesday. However, no one gave their demo on Tuesday, and everyone waited until the last day, Wednesday. As a result, I was unable to conduct demos for all students in a single day.\n\nTomorrow is the final deadline for demos. No further extensions will be given.\n\nhttps://docs.google.com/spreadsheets/d/1m_S_3A5epCsyBjC3tWUuevXh00vGZguKRz_PDNZpEqo/edit?usp=sharing\n\nCheck the sheet carefully and fill in your details correctly. If you miss the deadline, you will receive zero marks.\n\nDate, time, Day and venue: 22 Oct 2026, 3:00 PM to 5:00 PM, Thursday, Inside LRC C Block.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874548992208:893659311783",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-95234123": {
+    "id": "p-95234123",
+    "title": "[Methods in Business Research (FALL-26)] As Selam Aleykum,\nI hope you all are fine and doing well.\nI ",
+    "text": "As Selam Aleykum,\nI hope you all are fine and doing well.\nI serve as the Teaching Assistant for sections BDS 7A and BAI-CS 9C.\nPlease note the following official directive regarding the upcoming presentation demonstrations for assignment 1.\n\nFor Section BDS 7A :\nTime: Tuesday, October 20, 2026, from 6:00 PM – 8:00 PM .[Day1]\nTime: Wednesday, October 21, 2026, from 2:30 PM – 4:30 PM .[Day 2]\nFormat: Online on Day 1 and Oncampus on Day 2.\nFor Section BAI-CS 9C :\nTime: Thursday, October 22, 2026, from 2:30 PM – 4:30 PM .[Day 3]\nFormat: Oncampus\nAction Required :\n\nBook your designated timeslot immediately. Strict punctuality is required.\nConflicts: Email scheduling issues or any other issues to i247616@isb.nu.edu.pk before the session starts.\nPlease note: I will post any updates regarding slots, times, venues, or formats directly in the comments section of this announcement.\nThank you!",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874548992208:893094831303",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-95234123\\Assignment 1-Demos.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-2d60eb01": {
+    "id": "p-2d60eb01",
+    "title": "[Methods in Business Research (FALL-26)] Dear TAs,  \n\nPlease announce the Viva of Assignment 1 in the",
+    "text": "Dear TAs,  \n\nPlease announce the Viva of Assignment 1 in the comments section of this announcement, mentioning the date, time, and venue. \n\nRegards,",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874548992208:889640336223",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-815fb7dc": {
+    "id": "p-815fb7dc",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] BCS - 7A",
+    "text": "",
+    "deadline": "2026-11-09",
+    "source": "gcr",
+    "gcr_id": "cw:874719606559:895801078675",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-3795d778": {
+    "id": "p-3795d778",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] BCS - 7B",
+    "text": "",
+    "deadline": "2026-11-09",
+    "source": "gcr",
+    "gcr_id": "cw:874719606559:895800019708",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-cdf7c3e2": {
+    "id": "p-cdf7c3e2",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] BCS - 7C",
+    "text": "",
+    "deadline": "2026-11-09",
+    "source": "gcr",
+    "gcr_id": "cw:874719606559:895799510188",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-132c147d": {
+    "id": "p-132c147d",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] BCS - 7D",
+    "text": "",
+    "deadline": "2026-11-09",
+    "source": "gcr",
+    "gcr_id": "cw:874719606559:895801545577",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-887074cb": {
+    "id": "p-887074cb",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] BCS-7D",
+    "text": "",
+    "deadline": "2026-10-18",
+    "source": "gcr",
+    "gcr_id": "cw:874719606559:826615154010",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-ad28c44c": {
+    "id": "p-ad28c44c",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] BCS-7C",
+    "text": "",
+    "deadline": "2026-10-18",
+    "source": "gcr",
+    "gcr_id": "cw:874719606559:826615071889",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-07941248": {
+    "id": "p-07941248",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] BCS-7B",
+    "text": "",
+    "deadline": "2026-10-18",
+    "source": "gcr",
+    "gcr_id": "cw:874719606559:890136302451",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-301a9566": {
+    "id": "p-301a9566",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] BCS-7A",
+    "text": "",
+    "deadline": "2026-10-18",
+    "source": "gcr",
+    "gcr_id": "cw:874719606559:890134337266",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-9d41d5fb": {
+    "id": "p-9d41d5fb",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] BCS-7D",
+    "text": "",
+    "deadline": "2026-09-09",
+    "source": "gcr",
+    "gcr_id": "cw:874719606559:875924847892",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-01456658": {
+    "id": "p-01456658",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] BCS-7C",
+    "text": "",
+    "deadline": "2026-09-09",
+    "source": "gcr",
+    "gcr_id": "cw:874719606559:875927181560",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-160ee495": {
+    "id": "p-160ee495",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] BCS-7A",
+    "text": "",
+    "deadline": "2026-09-09",
+    "source": "gcr",
+    "gcr_id": "cw:874719606559:875923179102",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-507ffa3f": {
+    "id": "p-507ffa3f",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] BCS-7B",
+    "text": "",
+    "deadline": "2026-09-09",
+    "source": "gcr",
+    "gcr_id": "cw:874719606559:875925583254",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-02a7c748": {
+    "id": "p-02a7c748",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Dear Students (All Sections),\n\nYour demos for Assignment 03 ",
+    "text": "Dear Students (All Sections),\n\nYour demos for Assignment 03 will be conducted Wednesday, 11 Nov onwards. The sheet will be locked today at 10 PM so make sure to add your slots before that. No additional slots will be added. Please read the instructions carefully and thoroughly and make sure to follow them. The demo slots sheet is attached for you to select your time. \n\nGeneral demo instructions:\nMake sure you do not book any slot that clashes with your scheduled classes, only book a slot if you are available during that time. Conflicting bookings will not be accommodated.\nI have allocated exactly the same number of slots as submissions + few additional slots, so no more demo slots will be added. Kindly fill the sheet at your earliest convenience.\nDo not miss your slots.\nPlease be on time, failure to appear on time will result in Zero Marks, and no excuses shall be entertained.\nDo not overwrite someone else’s slot, doing so would result in Zero Marks.\nFor any queries, you can drop an email: i230674@isb.nu.edu.pk\nImportant:\nCode in running form, all versions.\nKeep your submission portal open.\nYour submission can be downloaded and checked, so make sure you only present your own submitted work; otherwise, it may result in zero.\nSet the environment prior to the demo to avoid wasting time, i.e., open the required tools, files, compiler, and report.\nYou must have a clear understanding of your code, you may be asked to explain any part of your own code, along with the conceptual understanding of the problem.\nYou must be able to justify your solution and clearly explain what you implemented and why, failure to do so may result in mark deductions.\nBest regards,\nAdeena Zaib",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:826869175101",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-02a7c748\\CS PDC Fall 2026 Assignment 03 Demo Slots.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-e3a368d4": {
+    "id": "p-e3a368d4",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Dear Students (All Sections),\nPlease note that Sessional-II ",
+    "text": "Dear Students (All Sections),\nPlease note that Sessional-II will cover all content covered after Sessional-I, including lectures, lab materials, quizzes, and assignments.\n\n\nLectures Covered: 05–07\n\nParallel Thinking and Data Layering in Matrix Multiplication (Anatomy of High-Performance GEMM)\nShared-Memory Parallelism with OpenMP [Parallel Regions and Work Sharing, Loop Parallelization and Reductions, SIMD, Scheduling (Static, Dynamic, Guided, and Chunk Size), Synchronization (Race Conditions, Atomic, Critical, and Barriers)]\nDistributed-Memory Programming with MPI [MPI Basics, Simple Communication in MPI, Point-to-Point Blocking and Non-Blocking Communication]\nPaper Pattern:\nThe paper will include conceptual, numerical, analytical, and programming-based questions, including code dry runs and debugging.\nImportant: Calculations will be required during the exam. All students must bring their own calculators, as sharing will not be allowed.\n\nPlease prepare well, and best of luck!",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:896568965427",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-e3a368d4\\Sessional2Coverage.PNG"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-c683cc6e": {
+    "id": "p-c683cc6e",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Section D Quiz for preparation. ",
+    "text": "Section D Quiz for preparation. ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:896548005840",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-c683cc6e\\PDC_MPI_Quiz_Version_A.docx",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-c683cc6e\\PDC_MPI_Quiz_Version_B.docx"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-fff631b6": {
+    "id": "p-fff631b6",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Dear Students (All Sections)\n\nAssignment 3 has been uploaded",
+    "text": "Dear Students (All Sections)\n\nAssignment 3 has been uploaded. The deadline is after Sessional-II; however, you are required to start early and solve at least Q1 before Sessional 2, as it will impact your Sessional 2 score.\n\nBest of luck!!",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:895801181169",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-8fe28e8e": {
+    "id": "p-8fe28e8e",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Attention Section D\n\nThere will be a quiz tomorrow during le",
+    "text": "Attention Section D\n\nThere will be a quiz tomorrow during lecture from topic of MPI ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:895738949880",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-71e13607": {
+    "id": "p-71e13607",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Dear Students Section (B & C),\n\nThere will be a quiz in the ",
+    "text": "Dear Students Section (B & C),\n\nThere will be a quiz in the upcoming Monday class from MPI Basics.\n\nBest of luck!",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:895616795207",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-4d7aa26e": {
+    "id": "p-4d7aa26e",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Dear Students (All Sections)\n\nMore slots have been added for",
+    "text": "Dear Students (All Sections)\n\nMore slots have been added for Assignment 2 demos. The sheet now has slots to accommodate all students for demos. No more slots will be added. Kindly fill the demo slots at your earliest convenience. The sheet will be locked on Sunday at 8pm. Students who do not give the demo will be awarded 0 marks for Assignment 2. \n\nKIndly bring the printed rubric with you. Make sure to complete self evaluation in the \"Awarded\" column. Make sure to keep the report, GCR submission, and code open.\n\nRegards,\nBasit Junaid",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:893587412245",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-4d7aa26e\\PDC A2 Demos.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-4d7aa26e\\PDC-A2-Rubric.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-c896a28e": {
+    "id": "p-c896a28e",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Dear Students (All Sections),\n\nI will be conducting the demo",
+    "text": "Dear Students (All Sections),\n\nI will be conducting the demos for Assignment 2. Please read the instructions carefully and thoroughly and make sure to follow them. The demo slots sheet is attached for you to select your time. \n\nGeneral demo instructions:\nMake sure you do not book any slot that clashes with your scheduled classes, only book a slot if you are available during that time. Conflicting bookings will not be accommodated.\nKindly fill the sheet at your earliest convenience.\nDo not miss your slots.\nPlease be on time, failure to appear on time will result in Zero Marks, and no excuses shall be entertained.\nDo not overwrite someone else’s slot, doing so would result in Zero Marks.\nFor any queries, you can drop an email: i230825@isb.nu.edu.pk\nImportant:\nCode in running form for all versions.\nKeep your submission portal open.\nSet the environment prior to the demo to avoid wasting time, i.e., open the required tools, files, compiler, and report.\nYou must have a clear understanding of your code, you may be asked to explain any part of your own code, along with the conceptual understanding of the problem.\nYou must be able to justify your solution and clearly explain what you implemented, failure to do so may result in mark deductions.\nBest regards,\nBasit Junaid",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:826734090971",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-c896a28e\\PDC A2 Demos.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-84c7d9a5": {
+    "id": "p-84c7d9a5",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Dear Students Section (B & C),\n\nThere will be a quiz in the ",
+    "text": "Dear Students Section (B & C),\n\nThere will be a quiz in the next class from OpenMP.\n\nBest of luck!",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:892298227603",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-13ea6e93": {
+    "id": "p-13ea6e93",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Dear Students,\n\nDemos for Assignment 01 have now concluded. ",
+    "text": "Dear Students,\n\nDemos for Assignment 01 have now concluded. No further demo sessions will be conducted, and no late requests or excuses will be accepted. Thank you for your cooperation.\n\nRegards,\nAdeena Zaib",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:889945761067",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-12f12070": {
+    "id": "p-12f12070",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Walk-In Demos for Assignment 1 (Today till 5:00 PM) in LRC C",
+    "text": "Walk-In Demos for Assignment 1 (Today till 5:00 PM) in LRC C Block Balcony\nDear Students,\nYou can give a walk-in demo today until 5:00 PM. This is the final call no more demos will be conducted after this. If you haven't given your demo yet, please make sure to complete it today. We will not be catering any missed demos nor any excuses will be entertained.\n\nBest Regards,\nAdeena Zaib",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:889906230935",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-3ea058ae": {
+    "id": "p-3ea058ae",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Attention Section D\n\nThere will be a quiz from the topic of ",
+    "text": "Attention Section D\n\nThere will be a quiz from the topic of GEMM and openmp tomorrow during lecture ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:889638685553",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-39e0fe25": {
+    "id": "p-39e0fe25",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Walk-In Demos for Assignment 1 (Today 4:20 - 5:20 PM)\nDear S",
+    "text": "Walk-In Demos for Assignment 1 (Today 4:20 - 5:20 PM)\nDear Students,\nIf you do not have a demo slot, you can give a walk-in demo today until 5:20 PM. No more slots will be allocated under any circumstances, as the provided slots already match the total number of submissions. If you haven't given your demo yet, please make sure to complete it today. We will not be catering any missed demos nor any excuses will be entertained.\n\nBest Regards,\nAdeena Zaib",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:889343575969",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-39e0fe25\\CS PDC Fall 2026 Assignment 1 Demo Slots.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-23068769": {
+    "id": "p-23068769",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Walk-In Demos for Assignment 1 (Today Until 5 PM)\n\nDear Stud",
+    "text": "Walk-In Demos for Assignment 1 (Today Until 5 PM)\n\nDear Students,\nIf you do not have a demo slot, you can give a walk-in demo today until 5:00 PM. No more slots will be allocated under any circumstances, as the provided slots already match the total number of submissions. If you haven't given your demo yet, please make sure to complete it today.\n\nBest Regards,\nAdeena Zaib",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:889083454435",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-23068769\\CS PDC Fall 2026 Assignment 1 Demo Slots.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-006572af": {
+    "id": "p-006572af",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Dear Students (All Sections),\n\nI will be conducting the demo",
+    "text": "Dear Students (All Sections),\n\nI will be conducting the demos for Assignment 1. Please read the instructions carefully and thoroughly and make sure to follow them. The demo slots sheet is attached for you to select your time. \n\nGeneral demo instructions:\nMake sure you do not book any slot that clashes with your scheduled classes, only book a slot if you are available during that time. Conflicting bookings will not be accommodated.\nI have allocated exactly the same number of slots as submissions + few additional slots, so no more demo slots will be added. Kindly fill the sheet at your earliest convenience.\nDo not miss your slots.\nPlease be on time, failure to appear on time will result in Zero Marks, and no excuses shall be entertained.\nDo not overwrite someone else’s slot, doing so would result in Zero Marks.\nFor any queries, you can drop an email: i230674@isb.nu.edu.pk\nImportant:\nCode in running form, all versions.\nKeep your submission portal open.\nYour submission can be downloaded and checked, so make sure you only present your own submitted work; otherwise, it may result in zero.\nSet the environment prior to the demo to avoid wasting time, i.e., open the required tools, files, compiler, and report.\nYou must have a clear understanding of your code, you may be asked to explain any part of your own code, along with the conceptual understanding of the problem.\nYou must be able to justify your solution and clearly explain what you implemented and why, failure to do so may result in mark deductions.\nBest regards,\nAdeena Zaib",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:888983072862",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-006572af\\CS PDC Fall 2026 Assignment 1 Demo Slots.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-b4dbce8c": {
+    "id": "p-b4dbce8c",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Dear Students (All Sections),\n\nPlease note that Sessional-I ",
+    "text": "Dear Students (All Sections),\n\nPlease note that Sessional-I will cover the contents covered so far, including lectures, lab materials, quizzes, and assignments.\nThe topics included are\nParallel Computing Fundamentals and Parallel Thinking\nParallel Architectures: Flynn’s Taxonomy, Shared Memory, UMA/NUMA\nParallelization: Decomposition, Data/Task Parallelism, Granularity\nPerformance Analysis: CPU Time, Speedup, Efficiency, Amdahl’s Law, Gustafson’s Law, and Roofline Model\nSIMD Architecture and Intrinsic Programming\nThreads, Race Conditions, Mutexes, and Synchronization\nNUMA and Cache Coherence Problems\nThe paper will include MCQs, fill-in-the-blanks, conceptual, numerical, analytical, and programming/code-based questions covering the above contents.\n\nYou are required to perform calculations, so everyone is required to take their calculator with them, as the sharing will not be allowed.\n\n\nPlease prepare well, and best of luck!!",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:886154101328",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-b4dbce8c\\ExamCoverage.PNG"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-69d8061b": {
+    "id": "p-69d8061b",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Dear Students (All Sections),\n\nI will be conducting the demo",
+    "text": "Dear Students (All Sections),\n\nI will be conducting the demos for Assignment 1 starting tomorrow - Tuesday, 15 September. Please read the instructions carefully. The demo slots sheet is attached for you to select your time.\n\nGeneral demo instructions:\nMake sure you do not book any slot that clashes with your scheduled classes, only book a slot if you are available during that time.\nI will allocate exactly the same number of slots as submissions, so no additional slots will be added. Kindly fill the sheet at your earliest convenience. Remaining slots will be announced later.\nPlease be on time, failure to appear on time will result in Zero Marks, and no excuses shall be entertained.\nDo not overwrite someone else’s slot, doing so would result in Zero Marks.\nFor any queries, you can drop an email: i230674@isb.nu.edu.pk\nImportant:\nCode in running form, all versions.\nKeep your submission portal open.\nYour submission can be downloaded and checked, so make sure you only present your own submitted work; otherwise, it may result in zero.\nSet the environment prior to the demo to avoid wasting time, i.e., open the required tools, files, compiler, and report.\nYou must have a clear understanding of your code, you may be asked to explain any part of your own code, along with the conceptual understanding of the problem.\nYou must be able to justify your solution and clearly explain what you implemented and why, failure to do so may result in mark deductions.\nBest regards,\nAdeena Zaib",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:885001561322",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-69d8061b\\CS PDC Fall 2026 Assignment 1 Demo Slots.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-ecf1a8f8": {
+    "id": "p-ecf1a8f8",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Extra Hands-on Session on Monday (September 14, 2026)\n\nDear ",
+    "text": "Extra Hands-on Session on Monday (September 14, 2026)\n\nDear Students (All Sections),\nAn extra hands-on session will be conducted on Monday from 3:55 PM to 5:15 PM.\nVenue: D Block Auditorium\nSections: A, B, C & D—all sections will attend together.\n\nPlease bring your laptops with you. During this session, you will practically implement and experiment with the concepts covered in the lectures so far.\n\nPurpose of the Session\nAlthough lab tasks have already been uploaded on GCR, this activity will give you a chance for hands-on practice with the code and help you:\n• Apply the concepts learned in lectures practically.\n• Work with the code yourself and gain confidence.\n• Clarify any concepts or questions with the instructors.\n• Strengthen your understanding.\nThe instructors will be present. You can ask questions and get guidance while working on the activities.\nThe detailed agenda and learning outcomes for the session will be shared with you before the weekend.\nPlease ensure that you to bring your laptops and actively participate in the activities.\n\nThank you.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:826272694829",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-6e80ce01": {
+    "id": "p-6e80ce01",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Sections B & C\nThere will be a quiz in tomorrow’s class.",
+    "text": "Sections B & C\nThere will be a quiz in tomorrow’s class.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:878244881919",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-e8e1c877": {
+    "id": "p-e8e1c877",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Section D\nA quiz will be conducted on 8th of September durin",
+    "text": "Section D\nA quiz will be conducted on 8th of September during the lecture. \nThere will be no lecture on 10 of September. ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:877907226194",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-b016fb82": {
+    "id": "p-b016fb82",
+    "title": "[Parallel and Distributed Computing (PDC) — Fall 2026] Dear Students (Sections B & C),\n\nThere will be a quiz in the",
+    "text": "Dear Students (Sections B & C),\n\nThere will be a quiz in the next class.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:874719606559:876562455966",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-9760eb75": {
+    "id": "p-9760eb75",
+    "title": "[ISB Internship FSC Batch-2023] NADRA Internship - CV Submission",
+    "text": "SUBMIT CVs FOR THE FOLLOWING OPPORTUNITY - BE SURE TO CUSTOMIZE CV ACCORDING TO NADRA REQUIREMENTS\n\n\nThe NADRA Student Internship Program 2026 is designed to provide university students with immersive, hands-on exposure to a complex, high-security government enterprise environment. Interns will work alongside experienced NADRA professionals, contribute to live operational and project work, and develop competencies directly aligned with their academic disciplines.\n2. Eligible Academic Discipline\nNADRA invites nominations from students currently enrolled in the following disciplines. Preference shall be given to candidates demonstrating strong academic standing, leadership potential, and a commitment to public service.\na. Computer Science\nb. Software Engineering\nc. Cyber Security\n3. Nomination Requirements\nTo facilitate an efficient and merit-based selection process, NADRA requests the following:\nEnsure that each resume includes the student's complete contact information, CGPA, current semester, and discipline.\nEach institution may nominate multiple candidates; however, only shortlisted candidates will be contacted for further assessment.\nThe deadline for submission of nominations is 23rd.\nIt is important to mention that NADRA reserves the right to select interns solely on merit. Submission of a nomination does not guarantee selection. Only shortlisted candidates will be notified.\n4. Selection Process and Terms\nThe selection of interns shall be conducted through a transparent, merit-based process. NADRA's Human Resource Directorate, in coordination with relevant departments, will review submitted applications and may conduct telephonic or in-person interviews before final placement.\nThe following terms shall govern the internship engagement:\nSelected interns will be assigned to NADRA offices based on discipline and operational requirements.\nEach intern will be assigned a designated supervisor who will guide, mentor, and evaluate their performance throughout the programme.\nInterns will be required to observe NADRA's Code of Conduct, confidentiality obligations, and data security protocols at all times.\nA performance-based completion certificate will be issued to all interns who successfully fulfill the programme requirements.\nThe lump-sum stipend of Rs. 25,000/- shall be disbursed upon successful completion and submission of an end-of-internship report.",
+    "deadline": "2026-06-23",
+    "source": "gcr",
+    "gcr_id": "cw:868168897242:868365115762",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-9760eb75\\Nadra-3.png"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-6999aa92": {
+    "id": "p-6999aa92",
+    "title": "[ISB Internship FSC Batch-2023] All students that have started their internship are required",
+    "text": "All students that have started their internship are required to complete and submit this (internship proposal) form by Wednesday, 8th July.\n\nSubmission link: https://forms.gle/rG7MeoAcF2itgg4j9\n\nNote: Attach the signed copy of the internship proposal form.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:868168897242:868751608159",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-6999aa92\\Internship Proposal Form (Batch - 23)-updated.docx"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-3a1f0f71": {
+    "id": "p-3a1f0f71",
+    "title": "[ISB Internship FSC Batch-2023] The following Google Classroom (GCR) has been created to fac",
+    "text": "The following Google Classroom (GCR) has been created to facilitate you throughout the internship acquisition and completion process. As you are aware, internships are now a mandatory component of your degree program and will be graded as a course.\n\nFAST-NUCES strongly believes in strengthening industry-academia linkages and encourages students to gain practical experience through internships in reputable organizations relevant to their field of study.\n\n\nGoing forward, all students are required to submit the attached This form serves as the official record of your internship placement and must be completed and submitted as part of the internship approval process.\nUpon successful completion of your internship, you will also be required to submit an  along with any other required documentation.\n\n\nPlease regularly check GCR for updates, guidelines, deadlines, and other important information regarding internships.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:868168897242:868246707088",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-3a1f0f71\\Internship Proposal Form (Batch - 23)-updated.docx"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-c6754dbc": {
+    "id": "p-c6754dbc",
+    "title": "[ISB Internship FSC Batch-2023] Applications are now open for the XI-Pulse Internship Progra",
+    "text": "Applications are now open for the XI-Pulse Internship Program 2026!\n\nAre you a student or fresh graduate looking to gain hands-on experience in a fast-growing tech startup? Join XI-Pulse and work on real-world products, develop practical skills that prepare you for a career in innovation, and accelerate your professional growth.\n\nOpen Internship Roles:\n\n* Marketing Intern\n* Business Development Intern\n* Software Development Intern (AR/VR, Mobile & Web)\n* Animation Intern\n* 3D Content Design Intern\n\n✅ Remote Internship\n🕒 Flexible Working Hours\n🚀 Work on live, in-development products\n💼 Opportunity for full-time roles based on performance\n\n📌 Apply now: https://lnkd.in/dUVGAcDQ\n\nOr simply scan the QR code on the poster to submit your application.\n\nWe're looking for passionate, creative, and driven individuals who are ready to learn, innovate, and build the future with XI-Pulse.\n\nLinkedin: https://www.linkedin.com/company/xipulse",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:868168897242:870440418068",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-c6754dbc\\Internship.jpeg"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-99c34e1e": {
+    "id": "p-99c34e1e",
+    "title": "[ISB Internship FSC Batch-2023] Punjab Safe Cities Authority (PSCA) offers an exciting oppor",
+    "text": "Punjab Safe Cities Authority (PSCA) offers an exciting opportunity to fresh graduates to do their Final Year Projects (FYP) and Graduate thesis in collaboration with us. The purpose of this engagement is to prepare them for professional world. Whether it is Artificial Intelligence, Machine Learning, Networking, Software Development, Database Administration, System Administration or any other field related to Safe City services, fresh graduates can take advantage of our services to learn and prepare for the professional life.\n\nhttps://psca.gop.pk/final-year-project/",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:868168897242:870439139891",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-e9ced793": {
+    "id": "p-e9ced793",
+    "title": "[ISB Internship FSC Batch-2023] Internship Opportunity – Inzent (For FAST-NU CS Students Onl",
+    "text": "Internship Opportunity – Inzent (For FAST-NU CS Students Only)\n\nInzent, a Korean DBMS vendor and data solutions company with offices in multiple countries, is offering internship opportunities for 10 FAST-NU CS students on special request.\n\nEligibility:\n\n Registered in the Computer Science department\n CGPA 3.0 or above\n Good programming skills especially in C/C++\n Only students who are still searching for an internship and are not enrolled in any internship as of today can apply.\n\nHow to Apply:\n Email your CV to: [umar.hayat@inzent.com](mailto:umar.hayat@inzent.com)\n Subject: [Inzent-Summer Internship 2026] <Student Name>-Fast_NU with reference of Dr. Muhammad Rizwan\n CC: Dr. Muhammad Rizwan (for information only)\n\nApplication Deadline: 2nd July, 11:00 AM. Please ensure your CV is submitted before the deadline.\nPlease note that this is an unpaid internship, but it offers valuable international industry exposure, hands-on learning, and can help you fulfill your internship related degree requirement.\n\nFor other documentation, such as the internship proposal form etc., you are responsible for completing it. Please follow the previously communicated procedure for this purpose.\n\nBest of luck!\n\nRegards",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:868168897242:868842250260",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-be09c6b8": {
+    "id": "p-be09c6b8",
+    "title": "[ISB Internship FSC Batch-2023] PI Lab",
+    "text": "PI Lab",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:868168897242:868607532365",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-be09c6b8\\internship-3.jpeg"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-9086d60f": {
+    "id": "p-9086d60f",
+    "title": "[ISB Internship FSC Batch-2023] The National Education Foundation (NEF), Ministry of Federal",
+    "text": "The National Education Foundation (NEF), Ministry of Federal Education and Professional Training, is pleased to offer summer internship opportunities at its Head Office in G-8/4, Islamabad.\nThe internships will provide students with hands-on exposure in the areas of:\n* Social media management and content development\n* Report writing, monitoring and evaluation (M&E)\n* Program implementation and coordination activities\n* Advocacy, communication, and community engagement initiatives\n\nWe welcome applications from students possessing strong digital competencies, including proficiency in MS Office applications (particularly Excel), AI tools and prompt engineering, and general digital ​and communication skills.\n\nThe internship duration is flexible and may be adjusted according to the candidate's availability; however, a minimum commitment of 6–8 weeks is preferred to ensure meaningful engagement and learning.\n\nInterested students may submit their applications by the end of June. Our team will subsequently coordinate the shortlisting and onboarding process.\n\n​Interested Candidates can send their resumes at: Nefstaff@gmail.com​ with subject: \"FAST-NUCES Internship Placement - Student's Name - Degree Program\"",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:868168897242:868248112949",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-50a8d387": {
+    "id": "p-50a8d387",
+    "title": "[FYP Fall 2026 - Spring 2027] FYP Poster Submission",
+    "text": "Design guidelines are given here: https://bit.ly/F26Poster\n\nAlso, refer to the FYP Handbook for additional guidelines.\n\nPlease make sure to name your file as: FYPPoster-YourProjectID-YourProjectShortName.pdf\n\nE.g., if your project ID is F26-001-xyz, then your file name should be:\nFYPPoster-F26-001-xyz.pdf, where xyz is the short project name.\n\nSubmissions that do not follow the naming scheme will be discarded and will NOT be graded",
+    "deadline": "2026-11-15",
+    "source": "gcr",
+    "gcr_id": "cw:866631176796:897282212258",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-5d527325": {
+    "id": "p-5d527325",
+    "title": "[FYP Fall 2026 - Spring 2027] FYP Mid Report",
+    "text": "1. Submit the PDF file of your midterm report.\n2. The naming convention for the report is F26_001_i240214_i240213_i241234.pdf (001 will be replaced by your group number).",
+    "deadline": "2026-10-22",
+    "source": "gcr",
+    "gcr_id": "cw:866631176796:892073899748",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-de2e9d85": {
+    "id": "p-de2e9d85",
+    "title": "[FYP Fall 2026 - Spring 2027] Dear Students,\n\n\nPlease note that you are required to submit",
+    "text": "Dear Students,\n\n\nPlease note that you are required to submit your poster in PDF format . Submissions in any other file format are not required.\n\nLink: https://bit.ly/F26Poster",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:898596494680",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-244c02ae": {
+    "id": "p-244c02ae",
+    "title": "[FYP Fall 2026 - Spring 2027] Dear FYP Students,\n\nWe are  pleased to announce that *FAST-N",
+    "text": "Dear FYP Students,\n\nWe are  pleased to announce that *FAST-NUCES will be participating in the Huawei ICT Competition 2026–2027 (Middle East & Central Asia)*. This is an excellent opportunity for you to take your Final Year Projects beyond the university, showcase your innovative ideas at an international platform, and compete with talented students from across the region.\n\nWe strongly encourage all FYP students to explore this opportunity, particularly those working on projects involving AI, Machine Learning, Software Development, Cloud Computing, Networking, and other innovative ICT solutions.\nHuawei representatives will be visiting our campus to introduce the competition, explain its different stages, and guide students through the registration process.\n\n*Event Details:*\n*Date:* Wednesday, 18 November 2026\n*Time:* 2:30 PM – 4:30 PM\n*Venue:* A-Block Auditorium\nAll FYP students are strongly encouraged to attend this session. It will help you understand the competition, its requirements, registration process, and the opportunities available to participating teams.\n\nWhy Should You Participate?\n*International Exposure:* Get an opportunity to represent FAST-NUCES at an international competition.\n*Exciting Prizes:* Win technology gadgets and other exciting prizes.\n*Career Opportunities:* Explore potential internship and job opportunities with Huawei.\n*Recognition:* Showcase your FYP and innovative ideas on an international platform.\nTeam Formation & Supervisor Requirements\nEach team must consist of *4 members: 3 students and 1 faculty member (Supervisor)*.\nPlease follow these guidelines:\n\n1. *FYP Students:* You are required to add your FYP supervisor as the faculty member of your team. Your supervisor must also create an account on the Huawei competition platform.\n2. *Faculty Mentorship:* If you wish to participate with a project other than your FYP, you can approach any faculty member who can guide and mentor your team.\nHow to Register?\nAll teams must apply through the official Huawei ICT Competition website.\nNavigate to:\n*ICT Competition → Innovation Competition → Middle East & Central Asia*\nMake sure you select the correct competition and complete your team registration.\n\n\n\nIn case of any queries, contact Mr. Saad Salman, campus administrator for Huawei",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:898377145100",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-244c02ae\\10 Nov 2026 at 01:23.jpg"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-cd039188": {
+    "id": "p-cd039188",
+    "title": "[FYP Fall 2026 - Spring 2027] Dear Students,\n\nPlease note that if you have changed the ide",
+    "text": "Dear Students,\n\nPlease note that if you have changed the idea or scope of your FYP project, you are required to inform the FYP Committee via email no later than:  \n\nDeadline: 8th October 2026, 5:00 PM\n\nWhile sending the email, please make sure to keep your FYP Supervisor in CC. You are also advised to refer to the FYP Master List and verify your current project information before sending the update. Please ensure that the required information is communicated within the given deadline. Please note that students who have already made changes during the first iteration will not be permitted to make any further changes.\n\nBest regards,  \nFYP Committee",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:826556440816",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-709b3703": {
+    "id": "p-709b3703",
+    "title": "[FYP Fall 2026 - Spring 2027] Dear FYP groups,\n\nPlease note that your FYP I Mid Evaluation",
+    "text": "Dear FYP groups,\n\nPlease note that your FYP I Mid Evaluation must be conducted during Week 9 (12th October 2026- 16th October 2026). It is your responsibility to coordinate with your supervisor and ensure that your Mid Evaluation is conducted during Week 9.\n\nPlease note the following:\n\n1. If you fail to present during Week 9, you will be awarded zero marks for the Mid Evaluation.\n\n2. The FYP Committee will not be responsible for missed evaluations due to groups failing to coordinate with their supervisor.\n\n3. The FYP Committee is not responsible for arranging your FYP I Mid Evaluation meeting with your supervisor\n\nYou are therefore advised to contact your supervisor in advance and complete your Mid Evaluation within the given timeline. \n\nBest regards,\nFYP Committee",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:889612010617",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-27a763b0": {
+    "id": "p-27a763b0",
+    "title": "[FYP Fall 2026 - Spring 2027] Dear Students, \nplease find the template of your mid report,",
+    "text": "Dear Students, \nplease find the template of your mid report, please start working on it. deadline of submission will be announced in a day or two. ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:889314955394",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-27a763b0\\F26_FYP1_Mid_Report_LaTeX_Complete.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-27a763b0\\F26_FYP1_Mid_Report_LaTeX_Complete.zip"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-e5748506": {
+    "id": "p-e5748506",
+    "title": "[FYP Fall 2026 - Spring 2027] CAN YOUR RESEARCH BECOME A $100 MILLION COMPANY?\n\nYou've spe",
+    "text": "CAN YOUR RESEARCH BECOME A $100 MILLION COMPANY?\n\nYou've spent years researching a problem, developing expertise, testing ideas, and building something valuable.\n\nBut what happens when that research moves beyond academia?\n\nCommercializing research means taking valuable research and turning it into something people can actually use a product, a service, or a technology that solves a real-world problem and has the potential to grow into a scalable business.\n\nWe've seen researchers at NIC Islamabad take that step.\n\nShafiq Khan | Cognivox\nAn AI-powered platform helping teachers and students use generative AI responsibly for better learning.\n\nFarha Masood, Ph.D. | Bio-Nano Innovation\nA nanomaterial-based patch designed to help wounds heal faster.\n\nUsman Akram | EKKO\nAn AI-powered device helping children with speech delays improve their speech and cognitive skills.\n\nThese are examples of how research can move from knowledge to application, application to product, and product to a company that can create impact at scale.\n\nIf you have research that addresses a real problem and you see potential beyond the lab, work with NIC Islamabad to explore what it can become.\n\nThrough Cohort 6, researchers can access:\n\n•⁠ ⁠Business training built for researchers\n•⁠ ⁠Team building & co-founder support\n•⁠ ⁠Business mentorship\n•⁠ ⁠Investor readiness & growth support\n•⁠ ⁠Legal, IP & commercialization guidance\n•⁠ ⁠Company building & scaling support\n\nAnd you don't have to leave academia behind to explore the commercial potential of your research.\n\nYour research could be the beginning of something much bigger.\n\nCohort 6 applications are open. \nApply now: nicislamabad.com/apply\n\n| Ministry of IT & Telecom | Tech Destination Pakistan | Ignite - National Technology Fund |",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:878517238535",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-e5748506\\img.jpeg"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-06fc5124": {
+    "id": "p-06fc5124",
+    "title": "[FYP Fall 2026 - Spring 2027] All Students that have external collaborations for their FYP",
+    "text": "All Students that have external collaborations for their FYPs in any capacity are requested to submit the hardcopy of this letter to Mr. Shahryar Yousef, in Academic Office after approval of topic. Due date will be announced accordingly.\n\nIf any changes need to be made or any new clauses are to be added, please consult your supervisor.\n\n\nPLEASE UPDATE ALL TEXT GIVEN IN [ ] IN THIS DOCUMENT, BASED ON YOUR PROJECT'S CONTEXT:\n[Organization’s Name] is supporting this project in the capacity of [e.g., industry mentorship, provision of data/resources, technical expertise, access to facilities, etc.].\nNUCES is contributing in the capacity of [e.g., faculty supervision, student\nengagement, research expertise, infrastructure, etc.].\nThe project has been mutually agreed upon through prior discussions and is\nbeing undertaken jointly by student(s), faculty, and representatives of\nthe organization.\n[Organization’s Name OR NUCES OR Supervisor and Student Team] retains the rights to use and productize the project outcomes.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:878035486761",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-06fc5124\\Confirmation of Collaboration - FYP.docx"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-1b430e68": {
+    "id": "p-1b430e68",
+    "title": "[FYP Fall 2026 - Spring 2027] Dear Students, \nwe have received some minor changes from you",
+    "text": "Dear Students, \nwe have received some minor changes from you for corrections in registrations. Due to a technical error in drive, we are not able to make these changes promptly. we will make an announcement on GCR as soon as we update your sheet. ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:877821676909",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-25939337": {
+    "id": "p-25939337",
+    "title": "[FYP Fall 2026 - Spring 2027] Dear Students,\nplease find the link to registered FYPs for F",
+    "text": "Dear Students,\nplease find the link to registered FYPs for Fall 2026. Please verify the group members names, roll no's, emails and scope in the project. under the column Title, your Short Titles are listed. from this point onwards, you will use these titles in emails for correspondence with FYPC. please remember the assigned short title(specially the assigned 3 digit number) for verbal correspondence.\n In case of any discrepancy in names, roll no's, emails, scope or SDGs, one member from the group will email FYPC at fypcommittee.isb@nu.edu.pk by Monday 31st Aug 2026 12pm {afternoon}. Subject must include the assigned short title.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:876470722017",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-3d8b4aa0": {
+    "id": "p-3d8b4aa0",
+    "title": "[FYP Fall 2026 - Spring 2027] Final Year Project (FYP) – Important Announcement\n\nDear\nFina",
+    "text": "Final Year Project (FYP) – Important Announcement\n\nDear\nFinal Year Project Students,\n\nThe Final Year Project (FYP) process has been revamped by the School of Computing to align with the evolving landscape of computing. The revised process incorporates the latest tools, emerging technologies, and contemporary coding and development trends to ensure that your FYP experience reflects current industry and academic practices. To help you clearly understand the revised process and the expectations associated with your FYP, a Reference Document has been prepared and attached to this announcement. All students are required to carefully review this document before finalizing and registering their\nprojects.\n\nEmphasis on Complex Computing Problems\n\nOne of the key additions to the revamped FYP process is the explicit incorporation of the concept of a Complex Computing Problem. The reference document provides detailed guidelines regarding what constitutes a complex computing problem and\nhow your project should address the relevant characteristics. Therefore, students are required to define and structure their proposed FYP in accordance with the guidelines provided in the reference document. Please make sure that your project idea, problem statement, scope, and proposed solution are aligned with these requirements before proceeding with registration.\n\nFYP Orientation –21 August 2026\n\nAn FYP Process Orientation Session will be conducted on:\n\nDate: Friday, 21 August 2026\nVenue: TBD\nTime: TBD\n\nThe orientation will provide further guidance regarding the revamped FYP process, expectations, and registration procedure.\n\nFYP Registration Window\n\nThe FYP registration process will open immediately after the orientation on 21 August 2026 and will remain open for a strictly limited period:\n\nRegistration Window:\n21–23 August 2026\n\nStudents are strongly advised to expedite the process of finalizing their project ideas in accordance with the attached reference document so that they can complete their registration within the designated window. Please note that registration\nmust be completed within the specified period. Several subsequent processes, including the arrangements and scheduling for the proposal defense, are dependent on the completion of registration. Therefore, delays in registration may affect your progression through the subsequent FYP stages.\n\nProposal Defense – 28 August 2026\n\nThe FYP Proposal Defense is scheduled for:\n\nDate: Friday, 28 August 2026\nTime: TBD\n\nPlease treat the above dates and registration deadline as important and plan accordingly.\n\nThank you,",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:872333648790",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-3d8b4aa0\\FAST_FYP_Student_Idea_Selection_Guide_School_of_Computing.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-029be459": {
+    "id": "p-029be459",
+    "title": "[FYP Fall 2026 - Spring 2027] If there is any specific hardware required for your FYP, you",
+    "text": "If there is any specific hardware required for your FYP, you need to submit this form, signed and recommended by your supervisor.\nThe SOP is as follows:\n1.    Students obtain precise price estimates of hardware required and prepare budget, get it recommended by their supervisor.\n2.    The form is reviewed and recommended by Head of FYP Committee.\n3.    The form is then sent to HoD for further approval and then onwards to EE Lab Manager for onward processing.\nThe hardware budget is subject to approval from the authorities. FYP Committee only recommends it for further processing.\nPlease do not purchase any hardware on your own if you expect the university to provide any reimbursement. Once the proposed budget is approved, either the purchase will be made by the university.\nAny equipment purchased with FYP Budget remains property of the university.\n\nDeadline: 18-September-2026\nPlease submit it to Shehryar Yousaf (Academic Office), after filling in this form.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:876308454651",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-029be459\\Hardware.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-f060d05b": {
+    "id": "p-f060d05b",
+    "title": "[FYP Fall 2026 - Spring 2027] Dear Students\n\nPlease find the proposal idea registration fo",
+    "text": "Dear Students\n\nPlease find the proposal idea registration form below. The deadline to complete and submit this form is 24th August 2026, 11:59 P.M. Use your NU IDs to fill out the form. \n\nhttps://forms.gle/sNWiTTCm1qsARMSJ6\n\nNote: Students who have not formed groups yet can use the comment section to connect with others and find group members.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:875373794038",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-06924215": {
+    "id": "p-06924215",
+    "title": "[FYP Fall 2026 - Spring 2027] Dear Students,\n\nAs per the decision of the competent authori",
+    "text": "Dear Students,\n\nAs per the decision of the competent authority, the FYP proposal defense presentations will be held at the start of the Fall 2026 semester.\n\nPlease note that this change applies only to the proposal defense presentations. Other required artifacts, including the proposal document, proof of concept, demo videos, and any related submissions, may be required before the start of the semester. The relevant submission and registration timelines will be communicated in due course.\n\nStudents are advised to continue finalizing their FYP topics, confirming their supervisors, and preparing the required artifacts. Please keep monitoring Google Classroom for further updates.\n\nStudents who have not yet been added to the FYP Google Classroom should email the FYP Committee to request an invitation",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:870660590468",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-f473c8aa": {
+    "id": "p-f473c8aa",
+    "title": "[FYP Fall 2026 - Spring 2027] 📢 FYP Opportunity: Industry-based AI Challenge\nAn exciting i",
+    "text": "📢 FYP Opportunity: Industry-based AI Challenge\nAn exciting industry-posed challenge is looking for a top-tier team to take on as their Final Year Project (FYP).\nWe are looking for:\n\nStudents from AI / Computer Science departments\nStrong skills in NLP and Generative AI\nSpecific expertise in Voice Models (TTS, ASR, voice cloning, speech synthesis, etc.)\nWhat's in it for you?\n✅ Work on a real-world industry challenge\n✅ Build cutting-edge voice/NLP solutions\n✅ Strengthen your portfolio with impactful, applied AI work\nWho should apply?\nIf you're highly motivated, technically skilled, and ready to push boundaries in Generative AI and Voice Technology — this is your chance to work on something that matters beyond the classroom.\n📩 Interested? Reach out now!\nContact: Dr. Asif Naeem\nEmail: asif.naeem@nu.edu.pk",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:855482957757",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-1e60e720": {
+    "id": "p-1e60e720",
+    "title": "[FYP Fall 2026 - Spring 2027] Dear Students,\nyour FYP process is about to begin. As per th",
+    "text": "Dear Students,\nyour FYP process is about to begin. As per the decision of School Management Committee of Computing, your FYP proposal defenses are tentatively scheduled in first week of August. You all are required to register your groups by 15th July 2026. Registration form will be shared in due time. Keep monitoring GCR for updates. if any of your members/class fellows are not already added in GCR, let FYP committee know on email: fypcommittee.isb@nu.edu.pk so that they can be added to GCR. ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:866631176796:867550497813",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-804fa2c8": {
+    "id": "p-804fa2c8",
+    "title": "[ANN SP-26] Final Research Paper ",
+    "text": "Dear Students,\n\nThe deadline for IBCAST paper submission has been extended to 20 May.\nThose groups who have already submitted their papers are requested to send me:\nFinal paper file\nScreenshot of submission email\nYou now have plenty of time till 18th may to further refine and improve your papers, especially:\nWriting quality and formatting\nLiterature review and references\nResults and discussion section\nGrammar and plagiarism issues\nFigures, tables, and overall presentation quality\nMake sure to utilize this extension properly and submit a polished final version.",
+    "deadline": "2026-05-18",
+    "source": "gcr",
+    "gcr_id": "cw:840266953173:863843536512",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-93f7abe7": {
+    "id": "p-93f7abe7",
+    "title": "[ANN SP-26] Project Report",
+    "text": "Final Project Report (Research Paper) and Presentation\nAfter completing\n1.     Assignment (Paper Understanding)\n2.     Assignment (Reproduction of Results)\n3.     Assignment (Experimentation and Extension)\n\nEach group must submit a Final Project Report written in research paper format and give a project presentation. The final report will summarize the entire work completed throughout the project, including reproduced experiments and additional experiments.\n\nPlagiarism & AI-Generated Content Policy\n\n1.     All submitted work must be original. The maximum allowed similarity (plagiarism) is 10% (excluding references and properly quoted material). Reports exceeding this limit may be rejected or penalized.\n\n2.     Use of AI-generated text (ChatGPT, Grammarly AI, etc.) is allowed only for language improvement, but the technical writing, analysis, results, and explanations must be written by students. Any AI-assisted content must not exceed the 10% limit and students are responsible for ensuring correctness, originality, and proper citation.",
+    "deadline": "2026-05-02",
+    "source": "gcr",
+    "gcr_id": "cw:840266953173:860425190951",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-f3eea46e": {
+    "id": "p-f3eea46e",
+    "title": "[ANN SP-26] Assignment # 03",
+    "text": "This assignment focuses on original research thinking. You are required to extend your previous work by introducing new experiments or improvements, building on insights from Assignment 1 and 2.",
+    "deadline": "2026-04-26",
+    "source": "gcr",
+    "gcr_id": "cw:840266953173:859148314780",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-9b29de82": {
+    "id": "p-9b29de82",
+    "title": "[ANN SP-26] Assignment # 02",
+    "text": "Objective of the Assignment:\n\nDevelop technical skills and experimental rigor by reproducing the results of the selected research paper.\nStudents should use the same datasets and evaluation metrics as used in the selected paper.\n\nFor your reference, I have also attached my journal paper and conference paper to help you understand how research work and experimentation are structured.",
+    "deadline": "2026-04-05",
+    "source": "gcr",
+    "gcr_id": "cw:840266953173:851758005573",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-dbef687c": {
+    "id": "p-dbef687c",
+    "title": "[ANN SP-26] Assignment # 1",
+    "text": "You are required to select a deep learning problem within a specific learning paradigm in your chosen domain, review and critically analyze 10 relevant research papers, and identify 3 recent papers (published in 2024 or later) to serve as baseline methods for Assignment 2. Based on this study, you will write a structured research proposal explaining the problem you intend to address, its importance, existing work in the area (literature review), the deep learning approach you propose, the dataset you will use, the evaluation and comparison strategy, and the expected outcomes. This proposal will serve as the foundation for your implementation and experimental work in Assignment 2.\n\nProject groups list AI-A: https://docs.google.com/spreadsheets/d/19LQtfMfFT72qPlX3R1mun-ldCrldkSKAAHSY-yGqr3A/edit?usp=drive_link\n\nProject groups list AI-B: https://docs.google.com/spreadsheets/d/1_u6pwjJ8Yu1NwO7I31dIUm4_gtR5SPZZ7rvmEz7whhI/edit?usp=drive_link",
+    "deadline": "2026-03-01",
+    "source": "gcr",
+    "gcr_id": "cw:840266953173:844955808593",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-c27368dc": {
+    "id": "p-c27368dc",
+    "title": "[ANN SP-26] Reading Task # 3",
+    "text": "",
+    "deadline": "2026-02-20",
+    "source": "gcr",
+    "gcr_id": "cw:840266953173:845623277212",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-4f2d3234": {
+    "id": "p-4f2d3234",
+    "title": "[ANN SP-26] Reading Task 2",
+    "text": "",
+    "deadline": "2026-02-16",
+    "source": "gcr",
+    "gcr_id": "cw:840266953173:844638186978",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-0b344e50": {
+    "id": "p-0b344e50",
+    "title": "[ANN SP-26] Reading Task 1",
+    "text": "The purpose of this assignment is to develop your ability to critically analyze academic research papers. Write a clear and structured critique. The assignment must be typed (not hand written).\n",
+    "deadline": "2026-02-10",
+    "source": "gcr",
+    "gcr_id": "cw:840266953173:843423964517",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-49b825e7": {
+    "id": "p-49b825e7",
+    "title": "[ANN SP-26] Task 1",
+    "text": "Multilayer Perceptrons ",
+    "deadline": "2026-01-30",
+    "source": "gcr",
+    "gcr_id": "cw:840266953173:841895453885",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-0bf62a96": {
+    "id": "p-0bf62a96",
+    "title": "[ANN SP-26] Dear Students,\n\nMany of you have emailed me regarding the de",
+    "text": "Dear Students,\n\nMany of you have emailed me regarding the decision on the papers submitted for the Deep Learning course.\n\nIf your paper has been accepted: Congratulations! This is a significant achievement. Please review the reviewers' comments carefully, prepare a point-by-point response, and email me the revised paper for final review before submitting the camera-ready version within the deadline.\nIf your paper was not accepted: Do not be discouraged. Rejection is a normal part of the research process. Carefully consider the reviewers' feedback, improve your manuscript, and submit it to another suitable venue. Keep learning and working hard.\nBest regards,",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:870861371661",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-09a6567e": {
+    "id": "p-09a6567e",
+    "title": "[ANN SP-26] Important Announcement – Batch-23 (AI-A and AI-B) Students W",
+    "text": "Important Announcement – Batch-23 (AI-A and AI-B) Students Who Have Not Completed Any Internship During Their Degree\n\nDear AI-A and AI-B Students,\n\nThis announcement is only for students who have not completed any internship at any stage of their degree program. If you have never did any internship, please share the following information with me at the earliest:\nForm Link: https://forms.gle/KQEVZGnDeEP8RDcx5\nThe Internship Committee is compiling a database of eligible students to facilitate potential internship opportunities with industry partners.\n\nNote: If you have already completed an internship (paid or unpaid) during your degree, you do not need to respond to this announcement. Please submit the required information by 28 June 2026.\n\nInternship Committee\nFAST School of Computing",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:868669368371",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-f1e402b0": {
+    "id": "p-f1e402b0",
+    "title": "[ANN SP-26] Dear Students,\nThe deadline for IBCAST paper submission has ",
+    "text": "Dear Students,\nThe deadline for IBCAST paper submission has been extended to 20 May.\n",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:863843653414",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-3c38c0aa": {
+    "id": "p-3c38c0aa",
+    "title": "[ANN SP-26] Dear students!\nI’m holding demo session for Assignments 2 & ",
+    "text": "Dear students!\nI’m holding demo session for Assignments 2 & 3 on Tuesday, May 5th, 2026. Please fill in the available slots. If you have a class or any other conflict during this time, inform about it to me via email.\nVenue : GPU Lab 5th Floor\nThank you!\ni247616@isb.nu.edu.pk",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:862848162704",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-3c38c0aa\\Assignment2-3_Demos_Phase2.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-1a78016d": {
+    "id": "p-1a78016d",
+    "title": "[ANN SP-26] There is a delay in the demos due to certain circumstances. ",
+    "text": "There is a delay in the demos due to certain circumstances. I will take demos later in the same day and the students who wouldn't be able to give demos then, i will adjust that!\nThank you for your patience! ",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:862639120624",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-32e27fd4": {
+    "id": "p-32e27fd4",
+    "title": "[ANN SP-26] Dear students!\nI have 2 announcements to make.\n1. Assignment",
+    "text": "Dear students!\nI have 2 announcements to make.\n1. Assignment Demos (Phase 1)  \nThe first one is that I will conduct online demos for assignments 2 and 3 this Sunday morning. \nNot everyone can fit into this slot, so don’t panic if you aren't in this round, I will share about phase 2 details very soon.\n2. Quiz Marking Issues  \nSecond announcement is that,  if you have any issue with your quiz grade or have any query, email me a copy of the quiz along with your specific query. I’ll look into it and try to get it settled.\nPlease ensure you fill in the designated slots on the sheet. Regarding upcoming presentations, I expect an equal contribution from every team member. It is essential for ensuring fair and equal grading for all.  \nThank you!\ni247616@isb.nu.edu.pk",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:862615199525",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-32e27fd4\\ASSIGNMENT2_DEMOS_Phase1.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-a0dfc929": {
+    "id": "p-a0dfc929",
+    "title": "[ANN SP-26] Students who have already emailed regarding the GPU Lab have",
+    "text": "Students who have already emailed regarding the GPU Lab have had their names shared with Sir Zeeshan Siddiqui in the GPU Lab. If anyone else wants access, please send me an email so I can forward their name.\nYou may also continue using the lab resources next week, even after submitting your project report. Meanwhile, I will be reviewing your work, you can use this time to further improve your results and update them in your paper before submitting it to a conference.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:862271575510",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-edc4824f": {
+    "id": "p-edc4824f",
+    "title": "[ANN SP-26] Dear students of Section A and B!\nTomorrow I am going to con",
+    "text": "Dear students of Section A and B!\nTomorrow I am going to conduct pending demos for Assignment1 from 4PM to 6PM.\nPlease do fill in the slots and try to give demo as after this there will be no more demos for assignment 1. The schedule will close fast!\nIf you have any query, email me at i247616@isb.nu.edu.pk\nTHANK YOU!",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:857525278049",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-edc4824f\\Pending Demos_Assignment1.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-3f09cabb": {
+    "id": "p-3f09cabb",
+    "title": "[ANN SP-26] Dear Students,\nAny queries related to TA-evaluated assessmen",
+    "text": "Dear Students,\nAny queries related to TA-evaluated assessments (Quiz, Assignment, class participation tasks) will be entertained next week. \nThank you.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:851763881078",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-38ab45a5": {
+    "id": "p-38ab45a5",
+    "title": "[ANN SP-26] Dear students,\nDue to an internet disruption, I was unable t",
+    "text": "Dear students,\nDue to an internet disruption, I was unable to conduct the demos for the last two groups today. I will soon announce new time slots for these groups, as well as for those whose demos are still pending.\nThank you for your patience.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:796645817794",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-a94f76f9": {
+    "id": "p-a94f76f9",
+    "title": "[ANN SP-26] As Salam Aleykum students !\nI’ve attached a Google Sheet bel",
+    "text": "As Salam Aleykum students !\nI’ve attached a Google Sheet below for you to sign up for your Assignment 1 demos, which will take place between 2:00 PM and 5:00 PM. Please review the instructions provided in the document.\nDear Students,\n\nThe online viva for the Project Proposal will be conducted on Saturday(Section A) and Sunday(Section B). Each group will be given 5-7 minutes to present their proposal and 5 mins for Q/A session.\n\nDuring the viva, one group member should share the screen and present the following:\n\nProject Proposal Document\n\nPresentation Slides (PPT)\n\nLiterature Review Sheet\n\nAll group members must be present and should be able to answer questions related to the project.\n\nEvaluation Rubrics/PPT slides:\n\nProblem Understanding – 20%\n\nLiterature Review – 20%\n\nProposed Methodology – 25%\n\nFeasibility & Research Plan – 15%\n\nClarity of Presentation – 10%\n\nIndividual Understanding – 10%\n\nPlease come prepared and ensure all required documents are ready before your turn.\nIf you have any questions or run into issues, feel free to reach out at i247616@isb.nu.edu.pk",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:851445157920",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-a94f76f9\\BAI-6-Assignment1-Demo.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-aa3e1f93": {
+    "id": "p-aa3e1f93",
+    "title": "[ANN SP-26] Dear Students,\n\nThe recorded lecture on LSTM has been shared",
+    "text": "Dear Students,\n\nThe recorded lecture on LSTM has been shared on Google Classroom along with the activity sheet. During the scheduled class time, please watch the recorded lecture carefully and complete the activity sheet. You must submit the filled activity sheet immediately after the lecture. Please note that no late submissions will be accepted. In the next class, we will have an online Q&A session based on this lecture before starting the next topic. Make sure you complete the lecture and activity sheet on time.\n\nRegards,",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:850967422283",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-e684335a": {
+    "id": "p-e684335a",
+    "title": "[ANN SP-26] Dear Students,\n\n\nHere is the list of survey research papers ",
+    "text": "Dear Students,\n\n\nHere is the list of survey research papers from different application domains for the ANN course project. You are required to thoroughly read and understand the provided survey papers and select one topic of your interest from the given list for your course project.\n\nChoose a topic that aligns with your research interests and allows you to explore ANN / Deep Learning concepts, architectures, and challenges in depth.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840266953173:793534634143",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-844f2760": {
+    "id": "p-844f2760",
+    "title": "[Computer Vision Lab] Final Exam Submission",
+    "text": "",
+    "deadline": "2026-06-04",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:867004949044",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-ac937b1b": {
+    "id": "p-ac937b1b",
+    "title": "[Computer Vision Lab] Lab Manual 14",
+    "text": "",
+    "deadline": "2026-05-06",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:863165151355",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-ac937b1b\\CV_LabTask_14.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-9c9a50c2": {
+    "id": "p-9c9a50c2",
+    "title": "[Computer Vision Lab] Lab Manual 13",
+    "text": "",
+    "deadline": "2026-04-29",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:862078718906",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-9c9a50c2\\CV_LabTask_13.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-70c81c4c": {
+    "id": "p-70c81c4c",
+    "title": "[Computer Vision Lab] Lab Manual 12",
+    "text": "Dear Students, \nAttendance will be marked as per Lab Task Submission.",
+    "deadline": "2026-04-26",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:861325523468",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-70c81c4c\\CV_LabTask_12.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-03af7969": {
+    "id": "p-03af7969",
+    "title": "[Computer Vision Lab] Lab Manual 11",
+    "text": "",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:819260028017",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-03af7969\\CV_LabTask_11.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-4cc00847": {
+    "id": "p-4cc00847",
+    "title": "[Computer Vision Lab] Lab Task 10",
+    "text": "Dear Students, \nAttendance will be marked as per Lab Task Submission.",
+    "deadline": "2026-04-06",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:858756775182",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-4cc00847\\CV_LabTask_10.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-4f456b3b": {
+    "id": "p-4f456b3b",
+    "title": "[Computer Vision Lab] Lab Manual 9",
+    "text": "Dear students,\nAttendance will be marked as per lab task submission.",
+    "deadline": "2026-03-29",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:857934626756",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-4f456b3b\\CV_LabTask_9.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-14cb06b4": {
+    "id": "p-14cb06b4",
+    "title": "[Computer Vision Lab] Lab Manual 8",
+    "text": "Dear students,\nAttendance will be marked as per lab task submission.",
+    "deadline": "2026-03-20",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:856564449562",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-14cb06b4\\CV_LabTask_8.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-da922ab7": {
+    "id": "p-da922ab7",
+    "title": "[Computer Vision Lab] Lab Manual 7",
+    "text": "Attendance will be marked as per lab task.",
+    "deadline": "2026-03-11",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:850974810421",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-da922ab7\\Week 7 Lab Tasks.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-da922ab7\\Week 7 Lab Manual.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-0800d1ee": {
+    "id": "p-0800d1ee",
+    "title": "[Computer Vision Lab] Lab Manual 6",
+    "text": "",
+    "deadline": "2026-03-04",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:847560644311",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-0800d1ee\\Week 6 Lab Manual.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-0800d1ee\\Week 6 Lab Tasks.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-ad8f3790": {
+    "id": "p-ad8f3790",
+    "title": "[Computer Vision Lab] Lab Manual 5",
+    "text": "",
+    "deadline": "2026-02-18",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:819004829903",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-ad8f3790\\Week 5 - Lab Manual.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-ad8f3790\\Week 5 - Lab Tasks.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-ad8f3790\\Notebooks of PyTorch tutorials.zip"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-9db40c16": {
+    "id": "p-9db40c16",
+    "title": "[Computer Vision Lab] Lab Manual 4",
+    "text": "",
+    "deadline": "2026-02-11",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:844178822066",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-9db40c16\\Week 4 Lab Tasks.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-9db40c16\\Week 4 Lab Manual.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-1b847547": {
+    "id": "p-1b847547",
+    "title": "[Computer Vision Lab] Lab Manual 3",
+    "text": "",
+    "deadline": "2026-02-04",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:842955745807",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-1b847547\\bar.png",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-1b847547\\cat.png",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-1b847547\\Lab_Manual_3.ipynb",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-1b847547\\Lab_Task3.ipynb",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-1b847547\\sky.png",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-1b847547\\textured.png",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-1b847547\\truck.png",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-1b847547\\Week 3 Lab Manual.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-1b847547\\Week 3 - Lab Tasks.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-211fd2ad": {
+    "id": "p-211fd2ad",
+    "title": "[Computer Vision Lab] Lab Manual 2",
+    "text": "",
+    "deadline": "2026-01-28",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:841686557006",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-211fd2ad\\Week 2 Lab Tasks.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-211fd2ad\\Computer Vision Week 2 Lab Manual.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-a9f69854": {
+    "id": "p-a9f69854",
+    "title": "[Computer Vision Lab] Lab Manual 1",
+    "text": "",
+    "deadline": "2026-01-21",
+    "source": "gcr",
+    "gcr_id": "cw:840513663129:840514646908",
+    "attachments": [
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-a9f69854\\Computer Vision Lab Task 1.pdf",
+      "C:\\Users\\Hp\\Documents\\Javeria\\Studies_OR\\Agentic_AI\\Assignment2\\scheduler_agent\\data\\attachments\\p-a9f69854\\Computer Vision Lab 1 Manual.pdf"
+    ],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-a11c91f3": {
+    "id": "p-a11c91f3",
+    "title": "[Computer Vision Lab] Dear Students,\nI have uploaded your project marks and final ",
+    "text": "Dear Students,\nI have uploaded your project marks and final marks in project section.\nP1 means Code marks\nP2 means Presentation marks\nP3 means Report marks\nP4 means final Paper marks\nKindly check your marks and mail me if there is any issue till 12pm today.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840513663129:868336506868",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-9f44dc4f": {
+    "id": "p-9f44dc4f",
+    "title": "[Computer Vision Lab] Final paper Announcement \n\nThis is to inform all students of",
+    "text": "Final paper Announcement \n\nThis is to inform all students of the Computer Vision Lab that the final examination will be held tomorrow.\n\nImportant Instructions:\n1.  Internet access is allowed during the exam\n2. Use of AI tools such as ChatGPT or Claude is permitted\n3. Sharing of answers, ideas, or code between students is strictly not allowed\n\nExam Format:\n\n* There will be 3 questions in total\n* You are required to attempt and solve all three questions\n* Follow all given instructions carefully for each question\n\nAny violation of the rules (especially sharing) will be treated as malpractice.\n\nBest of luck to all students.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840513663129:866874636046",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  },
+  "p-a25621aa": {
+    "id": "p-a25621aa",
+    "title": "[Computer Vision Lab] Dear Students,\nI have uploaded your marks of labs till lab 1",
+    "text": "Dear Students,\nI have uploaded your marks of labs till lab 14. Kindly review your marks. Mail me if there is any issue.",
+    "deadline": null,
+    "source": "gcr",
+    "gcr_id": "an:840513663129:819693454702",
+    "attachments": [],
+    "status": "unplanned",
+    "plan_mode": "ai",
+    "added_on": "2026-11-11"
+  }
+}

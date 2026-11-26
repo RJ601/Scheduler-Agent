@@ -1,0 +1,602 @@
+{
+  "version": 1,
+  "source": "ai",
+  "created_at": "2026-11-11T04:10:49+05:00",
+  "slots": [
+    {
+      "day": "Mon",
+      "start": "06:30",
+      "end": "07:00",
+      "activity": "Wake up & Morning routine",
+      "kind": "fixed"
+    },
+    {
+      "day": "Mon",
+      "start": "07:00",
+      "end": "08:00",
+      "activity": "Breakfast and prayer",
+      "kind": "fixed"
+    },
+    {
+      "day": "Mon",
+      "start": "08:00",
+      "end": "08:50",
+      "activity": "Prep for classes",
+      "kind": "free"
+    },
+    {
+      "day": "Mon",
+      "start": "09:00",
+      "end": "13:00",
+      "activity": "Classes",
+      "kind": "fixed"
+    },
+    {
+      "day": "Mon",
+      "start": "13:00",
+      "end": "14:00",
+      "activity": "Lunch",
+      "kind": "fixed"
+    },
+    {
+      "day": "Mon",
+      "start": "14:00",
+      "end": "14:50",
+      "activity": "Free time",
+      "kind": "free"
+    },
+    {
+      "day": "Mon",
+      "start": "15:00",
+      "end": "17:00",
+      "activity": "Project work",
+      "kind": "work"
+    },
+    {
+      "day": "Mon",
+      "start": "17:00",
+      "end": "17:50",
+      "activity": "Break / Free time",
+      "kind": "free"
+    },
+    {
+      "day": "Mon",
+      "start": "18:00",
+      "end": "19:00",
+      "activity": "Dinner",
+      "kind": "fixed"
+    },
+    {
+      "day": "Mon",
+      "start": "19:00",
+      "end": "21:00",
+      "activity": "Study block",
+      "kind": "work"
+    },
+    {
+      "day": "Mon",
+      "start": "21:00",
+      "end": "22:00",
+      "activity": "Reading / Journaling",
+      "kind": "free"
+    },
+    {
+      "day": "Mon",
+      "start": "22:00",
+      "end": "22:30",
+      "activity": "Wind-down",
+      "kind": "fixed"
+    },
+    {
+      "day": "Tue",
+      "start": "06:30",
+      "end": "07:00",
+      "activity": "Wake up & Morning routine",
+      "kind": "fixed"
+    },
+    {
+      "day": "Tue",
+      "start": "07:00",
+      "end": "08:00",
+      "activity": "Breakfast and prayer",
+      "kind": "fixed"
+    },
+    {
+      "day": "Tue",
+      "start": "08:00",
+      "end": "08:50",
+      "activity": "Prep for classes",
+      "kind": "free"
+    },
+    {
+      "day": "Tue",
+      "start": "09:00",
+      "end": "13:00",
+      "activity": "Classes",
+      "kind": "fixed"
+    },
+    {
+      "day": "Tue",
+      "start": "13:00",
+      "end": "14:00",
+      "activity": "Lunch",
+      "kind": "fixed"
+    },
+    {
+      "day": "Tue",
+      "start": "14:00",
+      "end": "14:50",
+      "activity": "Free time",
+      "kind": "free"
+    },
+    {
+      "day": "Tue",
+      "start": "15:00",
+      "end": "17:00",
+      "activity": "Project work",
+      "kind": "work"
+    },
+    {
+      "day": "Tue",
+      "start": "17:00",
+      "end": "17:20",
+      "activity": "Break",
+      "kind": "free"
+    },
+    {
+      "day": "Tue",
+      "start": "17:20",
+      "end": "17:40",
+      "activity": "Miscellaneous",
+      "kind": "misc"
+    },
+    {
+      "day": "Tue",
+      "start": "17:40",
+      "end": "17:50",
+      "activity": "Buffer",
+      "kind": "free"
+    },
+    {
+      "day": "Tue",
+      "start": "18:00",
+      "end": "19:00",
+      "activity": "Dinner",
+      "kind": "fixed"
+    },
+    {
+      "day": "Tue",
+      "start": "19:00",
+      "end": "21:00",
+      "activity": "Study block",
+      "kind": "work"
+    },
+    {
+      "day": "Tue",
+      "start": "21:00",
+      "end": "22:00",
+      "activity": "Reading / Journaling",
+      "kind": "free"
+    },
+    {
+      "day": "Tue",
+      "start": "22:00",
+      "end": "22:30",
+      "activity": "Wind-down",
+      "kind": "fixed"
+    },
+    {
+      "day": "Wed",
+      "start": "06:30",
+      "end": "07:00",
+      "activity": "Wake up & Morning routine",
+      "kind": "fixed"
+    },
+    {
+      "day": "Wed",
+      "start": "07:00",
+      "end": "08:00",
+      "activity": "Breakfast and prayer",
+      "kind": "fixed"
+    },
+    {
+      "day": "Wed",
+      "start": "08:00",
+      "end": "08:50",
+      "activity": "Prep for classes",
+      "kind": "free"
+    },
+    {
+      "day": "Wed",
+      "start": "09:00",
+      "end": "13:00",
+      "activity": "Classes",
+      "kind": "fixed"
+    },
+    {
+      "day": "Wed",
+      "start": "13:00",
+      "end": "14:00",
+      "activity": "Lunch",
+      "kind": "fixed"
+    },
+    {
+      "day": "Wed",
+      "start": "14:00",
+      "end": "14:50",
+      "activity": "Free time",
+      "kind": "free"
+    },
+    {
+      "day": "Wed",
+      "start": "15:00",
+      "end": "17:00",
+      "activity": "Project work",
+      "kind": "work"
+    },
+    {
+      "day": "Wed",
+      "start": "17:00",
+      "end": "17:50",
+      "activity": "Break / Free time",
+      "kind": "free"
+    },
+    {
+      "day": "Wed",
+      "start": "18:00",
+      "end": "19:00",
+      "activity": "Dinner",
+      "kind": "fixed"
+    },
+    {
+      "day": "Wed",
+      "start": "19:00",
+      "end": "21:00",
+      "activity": "Study block",
+      "kind": "work"
+    },
+    {
+      "day": "Wed",
+      "start": "21:00",
+      "end": "22:00",
+      "activity": "Reading / Journaling",
+      "kind": "free"
+    },
+    {
+      "day": "Wed",
+      "start": "22:00",
+      "end": "22:30",
+      "activity": "Wind-down",
+      "kind": "fixed"
+    },
+    {
+      "day": "Thu",
+      "start": "06:30",
+      "end": "07:00",
+      "activity": "Wake up & Morning routine",
+      "kind": "fixed"
+    },
+    {
+      "day": "Thu",
+      "start": "07:00",
+      "end": "08:00",
+      "activity": "Breakfast and prayer",
+      "kind": "fixed"
+    },
+    {
+      "day": "Thu",
+      "start": "08:00",
+      "end": "08:50",
+      "activity": "Prep for classes",
+      "kind": "free"
+    },
+    {
+      "day": "Thu",
+      "start": "09:00",
+      "end": "13:00",
+      "activity": "Classes",
+      "kind": "fixed"
+    },
+    {
+      "day": "Thu",
+      "start": "13:00",
+      "end": "14:00",
+      "activity": "Lunch",
+      "kind": "fixed"
+    },
+    {
+      "day": "Thu",
+      "start": "14:00",
+      "end": "14:50",
+      "activity": "Free time",
+      "kind": "free"
+    },
+    {
+      "day": "Thu",
+      "start": "15:00",
+      "end": "17:00",
+      "activity": "Project work",
+      "kind": "work"
+    },
+    {
+      "day": "Thu",
+      "start": "17:00",
+      "end": "17:50",
+      "activity": "Break / Free time",
+      "kind": "free"
+    },
+    {
+      "day": "Thu",
+      "start": "18:00",
+      "end": "19:00",
+      "activity": "Dinner",
+      "kind": "fixed"
+    },
+    {
+      "day": "Thu",
+      "start": "19:00",
+      "end": "21:00",
+      "activity": "Study block",
+      "kind": "work"
+    },
+    {
+      "day": "Thu",
+      "start": "21:00",
+      "end": "22:00",
+      "activity": "Reading / Journaling",
+      "kind": "free"
+    },
+    {
+      "day": "Thu",
+      "start": "22:00",
+      "end": "22:30",
+      "activity": "Wind-down",
+      "kind": "fixed"
+    },
+    {
+      "day": "Fri",
+      "start": "06:30",
+      "end": "07:00",
+      "activity": "Wake up & Morning routine",
+      "kind": "fixed"
+    },
+    {
+      "day": "Fri",
+      "start": "07:00",
+      "end": "08:00",
+      "activity": "Breakfast and prayer",
+      "kind": "fixed"
+    },
+    {
+      "day": "Fri",
+      "start": "08:00",
+      "end": "08:50",
+      "activity": "Prep for classes",
+      "kind": "free"
+    },
+    {
+      "day": "Fri",
+      "start": "09:00",
+      "end": "13:00",
+      "activity": "Classes",
+      "kind": "fixed"
+    },
+    {
+      "day": "Fri",
+      "start": "13:00",
+      "end": "14:00",
+      "activity": "Lunch",
+      "kind": "fixed"
+    },
+    {
+      "day": "Fri",
+      "start": "14:00",
+      "end": "14:50",
+      "activity": "Free time",
+      "kind": "free"
+    },
+    {
+      "day": "Fri",
+      "start": "15:00",
+      "end": "17:00",
+      "activity": "Project work",
+      "kind": "work"
+    },
+    {
+      "day": "Fri",
+      "start": "17:00",
+      "end": "17:20",
+      "activity": "Break",
+      "kind": "free"
+    },
+    {
+      "day": "Fri",
+      "start": "17:20",
+      "end": "17:40",
+      "activity": "Miscellaneous",
+      "kind": "misc"
+    },
+    {
+      "day": "Fri",
+      "start": "17:40",
+      "end": "17:50",
+      "activity": "Buffer",
+      "kind": "free"
+    },
+    {
+      "day": "Fri",
+      "start": "18:00",
+      "end": "19:00",
+      "activity": "Dinner",
+      "kind": "fixed"
+    },
+    {
+      "day": "Fri",
+      "start": "19:00",
+      "end": "21:00",
+      "activity": "Study block",
+      "kind": "work"
+    },
+    {
+      "day": "Fri",
+      "start": "21:00",
+      "end": "22:00",
+      "activity": "Reading / Journaling",
+      "kind": "free"
+    },
+    {
+      "day": "Fri",
+      "start": "22:00",
+      "end": "22:30",
+      "activity": "Wind-down",
+      "kind": "fixed"
+    },
+    {
+      "day": "Sat",
+      "start": "08:00",
+      "end": "08:30",
+      "activity": "Wake up & Morning routine",
+      "kind": "fixed"
+    },
+    {
+      "day": "Sat",
+      "start": "08:30",
+      "end": "09:30",
+      "activity": "Breakfast",
+      "kind": "fixed"
+    },
+    {
+      "day": "Sat",
+      "start": "09:30",
+      "end": "10:00",
+      "activity": "Buffer",
+      "kind": "free"
+    },
+    {
+      "day": "Sat",
+      "start": "10:00",
+      "end": "13:00",
+      "activity": "Project work",
+      "kind": "work"
+    },
+    {
+      "day": "Sat",
+      "start": "13:00",
+      "end": "14:00",
+      "activity": "Lunch",
+      "kind": "fixed"
+    },
+    {
+      "day": "Sat",
+      "start": "14:00",
+      "end": "16:00",
+      "activity": "Free time / Hobbies",
+      "kind": "free"
+    },
+    {
+      "day": "Sat",
+      "start": "16:00",
+      "end": "18:00",
+      "activity": "Study block",
+      "kind": "work"
+    },
+    {
+      "day": "Sat",
+      "start": "18:00",
+      "end": "19:00",
+      "activity": "Dinner",
+      "kind": "fixed"
+    },
+    {
+      "day": "Sat",
+      "start": "19:00",
+      "end": "22:00",
+      "activity": "Social / Free time",
+      "kind": "free"
+    },
+    {
+      "day": "Sat",
+      "start": "22:00",
+      "end": "22:30",
+      "activity": "Wind-down",
+      "kind": "fixed"
+    },
+    {
+      "day": "Sun",
+      "start": "08:00",
+      "end": "08:30",
+      "activity": "Wake up & Morning routine",
+      "kind": "fixed"
+    },
+    {
+      "day": "Sun",
+      "start": "08:30",
+      "end": "09:30",
+      "activity": "Breakfast",
+      "kind": "fixed"
+    },
+    {
+      "day": "Sun",
+      "start": "09:30",
+      "end": "11:00",
+      "activity": "Free time / Chores",
+      "kind": "free"
+    },
+    {
+      "day": "Sun",
+      "start": "11:00",
+      "end": "14:00",
+      "activity": "Family time",
+      "kind": "fixed"
+    },
+    {
+      "day": "Sun",
+      "start": "14:00",
+      "end": "15:00",
+      "activity": "Lunch",
+      "kind": "fixed"
+    },
+    {
+      "day": "Sun",
+      "start": "15:00",
+      "end": "17:00",
+      "activity": "Study block",
+      "kind": "work"
+    },
+    {
+      "day": "Sun",
+      "start": "17:00",
+      "end": "18:00",
+      "activity": "Free time",
+      "kind": "free"
+    },
+    {
+      "day": "Sun",
+      "start": "18:00",
+      "end": "19:00",
+      "activity": "Dinner",
+      "kind": "fixed"
+    },
+    {
+      "day": "Sun",
+      "start": "19:00",
+      "end": "21:00",
+      "activity": "Reading / Journaling",
+      "kind": "free"
+    },
+    {
+      "day": "Sun",
+      "start": "21:00",
+      "end": "22:00",
+      "activity": "Prep for week",
+      "kind": "fixed"
+    },
+    {
+      "day": "Sun",
+      "start": "22:00",
+      "end": "22:30",
+      "activity": "Wind-down",
+      "kind": "fixed"
+    }
+  ]
+}
