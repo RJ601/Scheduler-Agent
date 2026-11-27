@@ -73,11 +73,20 @@ def _wrap_validation(fn):
 @_wrap_validation
 def create_schedule_workbook(ctx, args):
     slots = schedule_io.validate_slots(args["slots"], require_misc=True)
-    ctx.staging.write_json("schedule/current.json", {
-        "version": 1, "source": ctx.params.get("source", "ai"), "created_at": clock.stamp(), "slots": slots})
+    obj = {"version": 1, "source": ctx.params.get("source", "ai"), "created_at": clock.stamp(), "slots": slots}
+    if ctx.params.get("web_history"):
+        fixed = {(s["day"], s["start"], s["end"], s["activity"]) for s in slots if s["kind"] == "fixed"}
+        user = ctx.context["user"]["self_reported"]
+        for slot in [*user.get("courses", []), *user.get("job_slots", [])]:
+            if (slot["day"], slot["start"], slot["end"], slot["name"]) not in fixed:
+                raise ValidationError(f"Include {slot['name']} as a fixed block on {slot['day']} "
+                                      f"from {slot['start']} to {slot['end']}.")
+        metadata = {"revised_on": str(ctx.day)} if ctx.params.get("reschedule") else {}
+        obj = store.versioned(ctx.read("schedule/current.json"), obj, obj["source"], **metadata)
+    ctx.staging.write_json("schedule/current.json", obj)
     schedule_io.write_workbook(slots, ctx.staging.path("schedule/current.xlsx"))
     old = store.read_json("schedule/current.json")
-    if old:  # keep the replaced schedule so the weekly synthesis can compare versions
+    if old and not ctx.params.get("web_history"):  # keep the replaced schedule so the weekly synthesis can compare versions
         ctx.staging.write_json(f"schedule/history/{clock.now():%Y%m%d-%H%M%S}.json", old)
     return {"slots_saved": len(slots), "work_hours_per_week": schedule_io.work_hours_per_week({"slots": slots})}
 
@@ -90,7 +99,7 @@ def _weekly_precondition(ctx, args):
 
 @tool("create_weekly_plan_json",
       "Save the 4-week plan. assignments = [{slot_id, project_id (or null), module_id (or null), task, details}] "
-      "for WORK slots only; all other slots are copied from the schedule automatically.",
+      "for WORK slots only; all other slots are copied automatically. Include optional carryover_id from leftover_tasks.",
       {"assignments": ("list", True)}, precondition=_weekly_precondition)
 @_wrap_validation
 def create_weekly_plan_json(ctx, args):
@@ -104,6 +113,16 @@ def create_weekly_plan_json(ctx, args):
     old = {str(m): store.read_json(f"weekly_plans/{m}.json") for m in schedule_io.horizon_weeks(ctx.plan_start)}
     files = schedule_io.build_weekly_plans(schedule, args["assignments"], ctx.plan_start, projects, plan_modules, old)
     for rel, obj in files.items():
+        if ctx.params.get("web_history"):
+            carryover = {t["carryover_id"]: t for t in ctx.params.get("leftovers", [])}
+            assigned = {a["carryover_id"] for a in args["assignments"] if a.get("carryover_id")}
+            if assigned - carryover.keys():
+                raise ValidationError("Use only carryover IDs from leftover_tasks.")
+            obj["unscheduled"] = [task for uid, task in carryover.items() if uid not in assigned]
+            previous = ctx.read(rel)
+            reason = ctx.params["reason"]
+            obj = store.versioned(previous, obj, reason,
+                                  user_revision=reason == "web_revision" or bool((previous or {}).get("user_revision")))
         ctx.staging.write_json(rel, obj)
     return {"weeks_written": len(files), "assignments_saved": len(args["assignments"])}
 
@@ -124,15 +143,16 @@ def create_todo(ctx, args):
     plan = ctx.read(f"weekly_plans/{clock.week_start(ctx.day)}.json")
     slots = {e["slot_id"]: e for e in plan["days"][str(ctx.day)]}
     prev = store.read_json(f"todos/{ctx.day}.json") or {}
-    kept = [t for t in prev.get("items", []) if t.get("completed")]   # never throw away finished work
-    n = max([int(t["id"][1:]) for t in kept] + [0])
+    kept = [t for t in prev.get("items", []) if t.get("completed") or
+            (ctx.params.get("web_history") and t.get("source") == "user_added")]
+    n = max([int(t["id"][1:]) for t in kept if t["id"][1:].isdigit() and t["id"].startswith("T")] + [0])
     new = []
     for it in items:
         n += 1
         link = slots.get(it["plan_slot_id"]) or {}
         new.append({"id": f"T{n}", **it, "completed": False,
                     "project_id": link.get("project_id"), "module_id": link.get("module_id"), "source": "generated"})
-    # The weekly plan never fills misc slots, so the CODE (not the LLM) adds one todo item per misc slot today,
+    # The weekly plan never fills misc slots, so add one todo item per misc slot today,
     # telling the user they have a 20-minute slot for small tasks. Skip it if a finished one was kept above.
     done_slots = {t.get("plan_slot_id") for t in kept}
     for e in plan["days"][str(ctx.day)]:
@@ -142,10 +162,10 @@ def create_todo(ctx, args):
                         "quick follow-ups). Add the specific tasks you want to do in it.", "priority": "low",
                         "time_slot": f"{e['start']}-{e['end']}", "plan_slot_id": e["slot_id"], "completed": False,
                         "project_id": None, "module_id": None, "source": "misc_slot"})
-    merged = sorted(kept + new, key=lambda t: t["time_slot"])
+    merged = sorted(kept + new, key=lambda t: t.get("time_slot") or "")
     ctx.staging.write_json(f"todos/{ctx.day}.json", {
         "date": str(ctx.day), "revision": prev.get("revision", 0) + 1, "generated_at": clock.stamp(),
-        "original": [dict(t) for t in merged], "items": merged})
+        "original": [dict(t) for t in (new if ctx.params.get("web_history") else merged)], "items": merged})
     return {"tasks_saved": len(merged), "kept_completed": len(kept)}
 
 
@@ -159,6 +179,9 @@ def _planner_precondition(ctx, args):
       "Ask the planner agent to break a project into modules (use only for urgent UNPLANNED projects).",
       {"project_id": ("str", True)}, precondition=_planner_precondition, refreshes_fingerprint=True)
 def call_planner(ctx, args):
+    project = ctx.read("projects/projects.json", {}).get(args["project_id"], {})
+    if ctx.params.get("web_history") or project.get("source") == "gcr":
+        raise ToolError("Project modules are only generated when explicitly requested.")
     result = ctx.services["plan_project"](args["project_id"])  # nested action with its own loop limits
     if not result.ok:
         raise ToolError(f"planner did not finish: {result.message}")

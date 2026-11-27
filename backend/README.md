@@ -3,7 +3,49 @@
 Scheduler agent (weekly schedule -> 4-week plan -> daily todo) and planner agent (project -> modules),
 custom controller, Gemini (AI Studio free tier) with model fallbacks.
 
-## Setup
+## Run the web app locally on Windows
+
+In a VS Code PowerShell terminal opened at the repository root:
+
+```powershell
+cd backend
+python -m pip install -r requirements.txt
+npm install
+npm start
+```
+
+In a second terminal opened at the repository root:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. The frontend proxies API requests to port 5001.
+The web app uses the existing Gemini settings in `backend/.env`. For offline
+testing, run `$env:PAUSE_MOCK = "1"` in the backend terminal before `npm start`.
+Set `PAUSE_PYTHON` in that terminal if the backend should use a specific Python executable.
+
+The web app keeps each account's plans and settings in `data/accounts/<account-id>/`.
+The schedule and each weekly plan include the original, AI revisions, and manual edits
+in their JSON history. The bundled schedule, weekly plan, and to-do examples are
+used before a user generates their own.
+
+Use **Sync Google Classroom** from Deadlines to import assignments from the
+connected Google account. For the first sync, put the Google Desktop OAuth client
+file at `backend/credentials.json` and finish the Google sign-in in the browser
+opened on the machine running the backend. Each app account gets its own Google
+connection. Syncing imports deadlines and materials. **Start with AI** generates
+modules for the project you select, with one successful generation per day.
+
+Keep the backend running for automatic refresh. The configured daily cutoff uses
+Karachi time. At the cutoff after Sunday, the backend analyzes the closed week,
+saves what it learns, and generates the next weekly plan with outstanding work.
+It checks for missed rollover work when restarted. Automatic to-do generation
+starts after you first select **Create to-do from weekly plan**.
+
+## Python CLI setup
 ```
 pip install -r requirements.txt
 cp .env.example .env            # add GEMINI_API_KEY
@@ -30,7 +72,7 @@ Bringing your own schedule instead: `python main.py import-template my_schedule.
 ## Daily use
 | Command | What it does |
 |---|---|
-| `poll-classroom` / `simulate-announcement --title .. --deadline YYYY-MM-DD` | new project arrives (from classroom or simulated) (urgent ones are planned at once) |
+| `poll-classroom` / `simulate-announcement --title .. --deadline YYYY-MM-DD` | imports Classroom deadlines and materials, or simulates an announcement |
 | `start` | daily cycle: plans pending projects, weekly plan if needed, todo |
 | `plan <id>` / `plan <id> --manual modules.json` | project plan by AI or by hand |
 | `reschedule --feedback ".."`, `sync-schedule` | AI reschedule / pick up edits made in the Excel workbook (can run without feedback though)|

@@ -6,3 +6,4 @@ google-auth-oauthlib>=1.2
 google-auth-httplib2>=0.2
 pypdf>=4.0                 # optional: read PDF attachments
 python-docx>=1.1           # optional: read .docx attachments
+tzdata>=2024.1             # IANA timezone data for Windows

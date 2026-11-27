@@ -29,14 +29,14 @@ from core.errors import LimitReached, ValidationError
 from core.limits import Limits
 from core.llm_client import LLMClient
 from core.memory import EpisodicMemory
-from core.validation import to_min, validate_modules, validate_todo_items
+from core.validation import slot_minutes, to_min, validate_modules, validate_todo_items
 
 
 def _hours(time_slot: str) -> float:
     """'18:00-19:30' -> 1.5. A malformed time slot (hand-edited JSON) counts as 0 instead of crashing."""
     try:
         a, b = time_slot.split("-")
-        return max(0, to_min(b) - to_min(a)) / 60
+        return slot_minutes(a, b) / 60
     except (ValueError, ValidationError):
         return 0.0
 
@@ -104,8 +104,8 @@ class App:
             for c in parsed:
                 if c.get("day") not in schedule_io.DAYS or not c.get("name"):
                     raise ValidationError(f"every course needs a name and a day in {schedule_io.DAYS}: {c}")
-                if to_min(c["end"]) <= to_min(c["start"]):
-                    raise ValidationError(f"course '{c['name']}' must end after it starts")
+                if not slot_minutes(c["start"], c["end"]):
+                    raise ValidationError(f"course '{c['name']}' must have different start and end times")
         else:
             parsed = value
         self.signup({field: parsed})
@@ -270,7 +270,7 @@ class App:
         today, first = str(clock.today()), self._state().get("first_run_date")
         msgs = []
         for p in retrieval.get_current_projects():
-            if p["status"] != "unplanned" or p["plan_mode"] == "manual":
+            if p["status"] != "unplanned" or p["plan_mode"] != "ai" or p.get("source") == "gcr":
                 continue
             if p["added_on"] == today and today != first and p["deadline"] != today:
                 continue

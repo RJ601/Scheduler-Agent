@@ -19,6 +19,7 @@ import shutil
 from pathlib import Path
 
 from config import CFG
+from core import clock
 
 
 def data_path(rel: str) -> Path:
@@ -116,3 +117,10 @@ class Staging:
 
     def discard(self) -> None:
         shutil.rmtree(self.root, ignore_errors=True)
+
+def versioned(old, new, source, **metadata):
+    history = list((old or {}).get("history", []))
+    if old and not history:
+        history.append({k: v for k, v in old.items() if k != "history"})
+    entry = {**new, **metadata, "source": source, "saved_at": clock.stamp()}
+    return {**entry, "history": [*history, entry]}

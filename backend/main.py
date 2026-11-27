@@ -131,11 +131,10 @@ def main(argv=None) -> int:
         seen = set(app._state().get("seen_gcr_ids", []))
         new = classroom.fetch_new(seen)
         for item in new:
-            p = app.ingest_project(item["title"], item["text"], item["deadline"], item["attachments"], source="gcr", gcr_id=item["gcr_id"])
+            p = app.ingest_project(item["title"], item["text"], item["deadline"], item["attachments"], source="gcr", gcr_id=item["gcr_id"], plan_mode="on_request")
             seen.add(item["gcr_id"])
             if p:
                 say(f"New: {p['title']}")
-                say(app.handle_urgent(p) or "")
         app._set_state(seen_gcr_ids=sorted(seen))
         say(f"{len(new)} new item(s).")
     elif a.cmd == "plan":

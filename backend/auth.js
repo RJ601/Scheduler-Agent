@@ -5,7 +5,7 @@
 //   POST /api/auth/login         check password  -> { token, user }
 //   GET  /api/auth/me            current user (needs token)
 //   PUT  /api/profile            save display name + birthday (needs token)
-//   PUT  /api/profile/hobbies    save hobbies, finishes onboarding (needs token)
+//   PUT  /api/profile/hobbies    save hobbies during onboarding (needs token)
 //
 // How login is remembered: on signup/login we create a random token, send it
 // to the browser, and store only its SHA-256 hash in the "sessions" table.
@@ -72,6 +72,7 @@ function requireAuth(req, res, next) {
   if (!user) return res.status(401).json({ error: "Session expired. Please log in again." });
 
   req.user = user;
+  req.tokenHash = sha256(token);
   next();
 }
 
@@ -124,6 +125,11 @@ router.post("/auth/login", (req, res) => {
 });
 
 // ---------------------------- CURRENT USER ---------------------------------
+router.post("/auth/logout", requireAuth, (req, res) => {
+  db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(req.tokenHash);
+  res.json({ ok: true });
+});
+
 router.get("/auth/me", requireAuth, (req, res) => {
   res.json({ user: publicUser(req.user) });
 });
@@ -166,12 +172,11 @@ router.put("/profile/hobbies", requireAuth, (req, res) => {
     }
   }
 
-  // Replace the user's hobbies and mark onboarding as finished, all-or-nothing
+  // Replace the user's hobbies in one transaction
   const save = db.transaction(() => {
     db.prepare("DELETE FROM user_hobbies WHERE user_id = ?").run(req.user.id);
     const insert = db.prepare("INSERT INTO user_hobbies (user_id, hobby) VALUES (?, ?)");
     for (const name of hobbies) insert.run(req.user.id, name);
-    db.prepare("UPDATE users SET onboarding_complete = 1 WHERE id = ?").run(req.user.id);
   });
   save();
 
@@ -179,4 +184,4 @@ router.put("/profile/hobbies", requireAuth, (req, res) => {
   res.json({ user: publicUser(user) });
 });
 
-module.exports = { router, requireAuth };
+module.exports = { router, requireAuth, publicUser };

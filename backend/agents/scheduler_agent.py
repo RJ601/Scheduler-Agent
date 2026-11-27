@@ -12,6 +12,7 @@ how the CODE verifies the task is really done, and which files it depends on.
 from __future__ import annotations
 
 import retrieval
+from config import CFG
 from core import schedule_io, store
 from core.controller import ActionContext, ActionSpec
 from core.errors import ValidationError
@@ -69,6 +70,12 @@ def _weekly_context(ctx: ActionContext) -> dict:
             "work_slots": schedule_io.expand(schedule, ctx.plan_start, {"work"}),
             "projects": planned, "unplanned_projects": unplanned,
             "leftover_tasks": ctx.params.get("leftovers", []),
+            "weeks": CFG.plan_horizon_weeks,
+            "project_planning_on_request": bool(ctx.params.get("web_history")),
+            "previous_plan": (retrieval.get_this_week_plan(ctx.plan_start) or {}).get("days")
+                             if ctx.params.get("reason") == "web_revision" else None,
+            "user_feedback": ctx.params.get("feedback", ""),
+            "todo_review": ctx.params.get("todo_review"),
             "pace_multiplier": pace_multiplier(), "user": traits_brief()}
 
 

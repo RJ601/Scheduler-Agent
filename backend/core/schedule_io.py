@@ -18,7 +18,7 @@ from datetime import date, timedelta
 from config import CFG
 from core import clock
 from core.errors import ValidationError
-from core.validation import to_min
+from core.validation import slot_minutes, to_min
 
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 DAY_NAMES = {"Mon": "Monday", "Tue": "Tuesday", "Wed": "Wednesday", "Thu": "Thursday",
@@ -30,9 +30,9 @@ MISC_MIN_DAY_GAP = 2    # the two misc slots must be at least this many weekdays
 
 
 # --------------------------------------------------------------------------- schedule slots
-def validate_slots(slots, require_misc: bool = False) -> list[dict]:
+def validate_slots(slots, require_misc: bool = False, *, wrap_week: bool = True) -> list[dict]:
     """
-    Normalise + validate the weekly schedule: known days, HH:MM, end > start, no overlaps.
+    Normalise + validate the weekly schedule: known days, HH:MM, overnight allowed, no overlaps.
     require_misc=True (used for AI-generated schedules) also demands the two 20-minute misc slots.
     A schedule the user imports or edits by hand is NOT forced to contain them.
     """
@@ -45,8 +45,8 @@ def validate_slots(slots, require_misc: bool = False) -> list[dict]:
         if s.get("day") not in DAYS:
             raise ValidationError(f"slot {i}: 'day' must be one of {DAYS}")
         a, b = to_min(s.get("start")), to_min(s.get("end"))
-        if b <= a:
-            raise ValidationError(f"slot {i}: end must be after start")
+        if b == a:
+            raise ValidationError(f"slot {i}: start and end must be different")
         if not isinstance(s.get("activity"), str) or not s["activity"].strip():
             raise ValidationError(f"slot {i}: 'activity' is required")
         kind = s.get("kind", "fixed")
@@ -55,9 +55,19 @@ def validate_slots(slots, require_misc: bool = False) -> list[dict]:
         out.append({"day": s["day"], "start": s["start"], "end": s["end"],
                     "activity": s["activity"].strip(), "kind": kind})
     out.sort(key=lambda s: (DAYS.index(s["day"]), to_min(s["start"])))
-    for prev, cur in zip(out, out[1:]):
-        if prev["day"] == cur["day"] and to_min(cur["start"]) < to_min(prev["end"]):
-            raise ValidationError(f"slots overlap on {cur['day']}: {prev['start']}-{prev['end']} and {cur['start']}-{cur['end']}")
+    segments = []
+    day_minutes = 24 * 60
+    for slot in out:
+        start = DAYS.index(slot["day"]) * day_minutes + to_min(slot["start"])
+        end = start + slot_minutes(slot["start"], slot["end"])
+        week_minutes = len(DAYS) * day_minutes
+        segments.append((start, min(end, week_minutes) if wrap_week else end))
+        if wrap_week and end > week_minutes:
+            segments.append((0, end - week_minutes))
+    segments.sort()
+    for (_, end), (start, _) in zip(segments, segments[1:]):
+        if start < end:
+            raise ValidationError(f"Slots overlap on {DAYS[start // day_minutes]}.")
     if require_misc:
         _check_misc(out)
     return out
@@ -69,7 +79,7 @@ def _check_misc(slots: list[dict]) -> None:
     if len(misc) != MISC_COUNT:
         raise ValidationError(f"the schedule must contain exactly {MISC_COUNT} slots with kind 'misc' (found {len(misc)})")
     for s in misc:
-        if to_min(s["end"]) - to_min(s["start"]) != MISC_MINUTES:
+        if slot_minutes(s["start"], s["end"]) != MISC_MINUTES:
             raise ValidationError(f"every 'misc' slot must be exactly {MISC_MINUTES} minutes (fix {s['day']} {s['start']}-{s['end']})")
     d1, d2 = sorted(DAYS.index(s["day"]) for s in misc)
     if d2 - d1 < MISC_MIN_DAY_GAP:
@@ -115,7 +125,7 @@ def write_workbook(slots: list[dict], path) -> None:
             c.border = border
         for s in day_slots:
             ws.append([s["start"], s["end"], s["activity"],
-                       fmt_minutes(to_min(s["end"]) - to_min(s["start"])), s["kind"].capitalize()])
+                       fmt_minutes(slot_minutes(s["start"], s["end"])), s["kind"].capitalize()])
             for c in ws[ws.max_row]:
                 c.fill = PatternFill("solid", fgColor=_FILL[s["kind"]])
                 c.border = border
@@ -182,7 +192,7 @@ def write_plan_workbook(plans: list[dict], projects: dict, path) -> None:
             c.fill = PatternFill("solid", fgColor="44546A")
             c.border = border
         for day, entries in plan["days"].items():
-            planned = sum(to_min(e["end"]) - to_min(e["start"]) for e in entries if e["kind"] == "work" and not e["generic"])
+            planned = sum(slot_minutes(e["start"], e["end"]) for e in entries if e["kind"] == "work" and not e["generic"])
             ws.append([f"{date.fromisoformat(day):%A %d %b}", "", "", f"Planned work: {fmt_minutes(planned)}" if planned else ""])
             for c in ws[ws.max_row]:
                 c.font = Font(bold=True)
@@ -220,14 +230,14 @@ def expand(schedule: dict, today: date, kinds: set[str] | None = None) -> list[d
             d = monday + timedelta(days=DAYS.index(s["day"]))
             if d < today:
                 continue
-            hours = (to_min(s["end"]) - to_min(s["start"])) / 60
+            hours = (slot_minutes(s["start"], s["end"])) / 60
             out.append({"slot_id": f"{d}@{s['start']}", "date": str(d), "day": s["day"], "start": s["start"],
                         "end": s["end"], "hours": round(hours, 2), "activity": s["activity"], "kind": s["kind"]})
     return sorted(out, key=lambda x: (x["date"], x["start"]))
 
 
 def work_hours_per_week(schedule: dict) -> float:
-    return round(sum((to_min(s["end"]) - to_min(s["start"])) / 60 for s in schedule["slots"] if s["kind"] == "work"), 2)
+    return round(sum((slot_minutes(s["start"], s["end"])) / 60 for s in schedule["slots"] if s["kind"] == "work"), 2)
 
 
 # --------------------------------------------------------------------------- weekly plan

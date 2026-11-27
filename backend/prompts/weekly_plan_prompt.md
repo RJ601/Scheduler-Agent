@@ -1,4 +1,4 @@
-TASK: Fill the user's WORK slots for the next 4 weeks with concrete tasks, then save them with the tool `create_weekly_plan_json`.
+TASK: Fill the user's WORK slots for the requested number of `weeks` with concrete tasks, then save them with the tool `create_weekly_plan_json`.
 
 You only assign WORK slots (listed in `work_slots`, each with a unique `slot_id` and its length in `hours`). Fixed, free and misc slots are copied from the schedule automatically; do not include them.
 
@@ -11,9 +11,11 @@ RULES
 1. Work on the project with the SOONEST deadline first. Never schedule a slot after that project's deadline. Order modules in their plan order.
 2. Fit each module's remaining hours (`hours` minus `hours_done`) into slots; do not give a module more slot-hours than it needs and split long modules over several slots. Multiply remaining hours by `pace_multiplier`.
 3. Finish every project at least a day before its deadline when possible. Spread the load: do not put all slots into one project if several are active.
-4. `leftover_tasks` are unfinished tasks from earlier days: schedule them first, in the nearest work slots.
-5. If a project in `unplanned_projects` is due within about a week and has no plan, call `call_planner` for it first (once), then build the weekly plan.
+4. `leftover_tasks` are unfinished tasks from earlier days. Schedule them first in the nearest eligible work slots. Include the task's `carryover_id` in its assignment when available. If no slot fits, leave it unassigned so it remains visible as outstanding work.
+5. If `project_planning_on_request` is true, never call the planner and do not invent modules for unplanned projects. Otherwise, if a project in `unplanned_projects` is due within about a week and has no plan, call `call_planner` for it first (once), then build the weekly plan.
 6. Leave a work slot unassigned rather than assigning something pointless.
 7. Use the learned `user` preferences and productivity patterns (for example put hard modules in the user's best hours).
+
+8. When revising, use `previous_plan` and `user_feedback`. Use `todo_review` to account for edits, additions, and removals. Never carry over completed or deleted tasks. Where an unlinked work slot can be used, name a specific course, topic, or activity supported by the user's context.
 
 CONTEXT_JSON: {{context_json}}

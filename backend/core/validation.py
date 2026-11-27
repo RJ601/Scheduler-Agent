@@ -23,6 +23,11 @@ def to_min(hhmm: str) -> int:
     return int(h) * 60 + int(m)
 
 
+def slot_minutes(start: str, end: str) -> int:
+    """Duration of a same-day or overnight slot in minutes."""
+    return (to_min(end) - to_min(start)) % (24 * 60)
+
+
 def validate_agent_step(d) -> dict:
     """The protocol every agent reply must follow: {"action": "call_tool"|"close", ...}."""
     if not isinstance(d, dict):
@@ -83,8 +88,8 @@ def validate_todo_items(items) -> list[dict]:
             raise ValidationError(f"item {i} 'priority' must be one of {sorted(PRIORITIES)}")
         slot = it.get("time_slot", "")
         m = re.match(r"^(\d\d:\d\d)-(\d\d:\d\d)$", slot) if isinstance(slot, str) else None
-        if not m or to_min(m.group(2)) <= to_min(m.group(1)):
-            raise ValidationError(f"item {i} 'time_slot' must be 'HH:MM-HH:MM' with end after start")
+        if not m or not slot_minutes(m.group(1), m.group(2)):
+            raise ValidationError(f"item {i} 'time_slot' must be 'HH:MM-HH:MM' with distinct start and end times")
         out.append({"details": details.strip(), "priority": it["priority"], "time_slot": slot,
                     "plan_slot_id": it.get("plan_slot_id")})
     return out

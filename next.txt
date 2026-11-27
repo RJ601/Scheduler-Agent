@@ -1,0 +1,12 @@
+backend:
+projects pe limit lagao. per day ki. gemini limit khatam kyun hojarahi hai. do two projects per day.
+model change krna hai
+
+frontend:
+add reminders page
+profile button se seetings/profile and logout option
+settings page
+sign up k time timetable upload aur phir courses add - backend save hoga (timetable.py parse krraha hai... but wo different files handle krlega?)
+schedule page
+weekly plan page
+deadlines page - projects and details/modules when we click on them

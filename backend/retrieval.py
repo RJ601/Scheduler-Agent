@@ -53,7 +53,7 @@ def get_projects() -> dict:
 
 def get_current_projects() -> list:
     """Active projects, soonest deadline first (no deadline last); unplanned ones are marked so they get planned first."""
-    active = [p for p in get_projects().values() if p["status"] != "completed"]
+    active = [p for p in get_projects().values() if p["status"] != "completed" and not p.get("archived")]
     return sorted(active, key=lambda p: (p["deadline"] is None, p["deadline"] or "", p["added_on"]))
 
 

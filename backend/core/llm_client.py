@@ -175,6 +175,21 @@ class MockLLM:
                   {"day": "Fri", "start": "17:30", "end": "17:50", "activity": "Miscellaneous", "kind": "misc"}]
         slots += [{"day": "Sat", "start": "10:00", "end": "13:00", "activity": "Project work", "kind": "work"},
                   {"day": "Sun", "start": "11:00", "end": "14:00", "activity": "Family time", "kind": "fixed"}]
+        user = ctx["user"]["self_reported"]
+        for course in [*user.get("courses", []), *user.get("job_slots", [])]:
+            slots = [s for s in slots if not (s["day"] == course["day"] and
+                     s["start"] < course["end"] and course["start"] < s["end"])]
+            slots.append({"day": course["day"], "start": course["start"], "end": course["end"],
+                          "activity": course["name"], "kind": "fixed"})
+        if len([s for s in slots if s["kind"] == "misc"]) != 2:
+            slots = [s for s in slots if s["kind"] != "misc"]
+            for day in ("Tue", "Fri"):
+                occupied = [(s["start"], s["end"]) for s in slots if s["day"] == day]
+                for hour in range(23, 0, -1):
+                    start, end = f"{hour:02d}:00", f"{hour:02d}:20"
+                    if not any(a < end and start < b for a, b in occupied):
+                        slots.append({"day": day, "start": start, "end": end, "activity": "Miscellaneous", "kind": "misc"})
+                        break
         return "create_schedule_workbook", {"slots": slots}
 
     def _plan_project(self, ctx):
@@ -188,9 +203,23 @@ class MockLLM:
     def _create_weekly_plan(self, ctx):
         projects = [p for p in ctx["projects"] if p["modules"]]
         assignments = []
+        leftovers = list(ctx["leftover_tasks"])
         for i, slot in enumerate(ctx["work_slots"]):
+            task = next((t for t in leftovers if not t.get("project_id") or any(
+                p["id"] == t["project_id"] and (not p["deadline"] or slot["date"] <= p["deadline"])
+                and any(m["id"] == t.get("module_id") for m in p["modules"]) for p in projects)), None)
+            if task:
+                leftovers.remove(task)
+                assignments.append({"slot_id": slot["slot_id"], "project_id": task.get("project_id"),
+                                    "module_id": task.get("module_id"), "task": task["details"][:80],
+                                    "details": task["details"], "carryover_id": task.get("carryover_id")})
+                continue
             if not projects:
-                break
+                courses = ctx["user"]["self_reported"].get("courses", [])
+                subject = courses[i % len(courses)]["name"] if courses else "this week's coursework"
+                assignments.append({"slot_id": slot["slot_id"], "project_id": None, "module_id": None,
+                                    "task": f"Review {subject}", "details": "Review notes and write three practice questions."})
+                continue
             p = projects[i % len(projects)]
             if p["deadline"] and slot["date"] > p["deadline"]:
                 continue
