@@ -5,6 +5,8 @@ import shutil
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path, PureWindowsPath
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 from uuid import uuid4
 
 import retrieval
@@ -318,6 +320,8 @@ def projects(app, method, body):
         records = sample(rel)
     if method == "sync":
         from integrations.classroom import fetch_new
+        require(CFG.credentials_file.is_file() or CFG.token_file.is_file(),
+                "Add the Google Desktop OAuth client file as credentials.json in the Pause data folder before syncing.")
         CFG.data_dir.mkdir(parents=True, exist_ok=True)
         seen = set(app._state().get("seen_gcr_ids", []))
         for item in fetch_new(seen):
@@ -492,6 +496,23 @@ def roll_week(app, day, last_week, project_time):
     return outcome.ok
 
 
+def gemini_reachable(app):
+    """Check connectivity only when an AI maintenance action is due."""
+    if isinstance(app.llm, MockLLM):
+        return True
+    if not CFG.api_key:
+        return False
+    try:
+        with urlopen(Request("https://generativelanguage.googleapis.com/", method="HEAD"), timeout=3):
+            return True
+    except HTTPError as error:
+        # The endpoint responded, even though the probe sent no API key or data.
+        error.close()
+        return True
+    except OSError:
+        return False
+
+
 def maintenance(app):
     """At the refresh cutoff, close the workday and roll the week after Sunday."""
     day = effective_day()
@@ -503,10 +524,20 @@ def maintenance(app):
     latest = retrieval.get_week_plan(max(previous_weeks)) if previous_weeks else None
     already_used_ai = any(entry.get("source") in ("web_generate", "web_revision", "web_rollover")
                           for entry in (latest or {}).get("history", []))
-    if previous_weeks and (app._state().get("web_weekly_enabled") or already_used_ai) and app._state().get("web_rollover") != str(monday):
+    state = app._state()
+    rollover_due = bool(previous_weeks and (state.get("web_weekly_enabled") or state.get("web_todo_enabled") or already_used_ai)
+                        and state.get("web_rollover") != str(monday))
+    current_plan = retrieval.get_this_week_plan(day)
+    replan_due = bool(pending and current_plan and (state.get("web_weekly_enabled") or state.get("web_todo_enabled")))
+    todo = store.read_json(f"todos/{day}.json")
+    todo_due = bool(state.get("web_todo_enabled") and not (todo and todo.get("generated_at"))
+                    and current_plan and str(day) in current_plan["days"])
+    if (rollover_due or replan_due or todo_due) and not gemini_reachable(app):
+        return {"ok": True, "deferred": True}
+    if rollover_due:
         if not roll_week(app, day, max(previous_weeks), project_time):
             return {"ok": False}
-    if pending and store.exists(week_file(day)) and (app._state().get("web_weekly_enabled") or app._state().get("web_todo_enabled")):
+    if replan_due:
         archives = [data for _, data in pending]
         current_plan = retrieval.get_this_week_plan(day)
         leftovers = [*unfinished(archives), *current_plan.get("unscheduled", [])]

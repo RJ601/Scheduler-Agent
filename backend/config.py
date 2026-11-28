@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent
 try:
     from dotenv import load_dotenv
 
-    load_dotenv(ROOT / ".env")
+    load_dotenv(Path(os.getenv("PAUSE_ENV_FILE", ROOT / ".env")))
 except ImportError:  # python-dotenv is optional
     pass
 
@@ -36,7 +36,7 @@ class Config:
     # ---------- paths ----------
     data_dir: Path = field(default_factory=lambda: Path(os.getenv("SCHEDULER_DATA_DIR", ROOT / "data")))
     prompts_dir: Path = ROOT / "prompts"
-    credentials_file: Path = ROOT / "credentials.json"  # Google OAuth client file (you already have it)
+    credentials_file: Path = field(default_factory=lambda: Path(os.getenv("PAUSE_GOOGLE_CREDENTIALS", ROOT / "credentials.json")))  # Google OAuth client file (you already have it)
     token_file: Path = ROOT / "token.json"              # created on first Google login
 
     # ---------- LLM ----------

@@ -187,10 +187,11 @@ export default function DeadlinesPage() {
             })) }));
             setModules(null); await refresh();
           })} /> :
-          (plan?.modules || []).map((m) => <section className="planner-slot" key={m.id}>
-            <strong>{m.title}</strong><p>{m.hours} h · {m.type}</p><p>{m.description}</p>
+          (plan?.modules || []).map((m) => <details className="planner-slot project-module" key={m.id}>
+            <summary><strong>{m.title}</strong> <span>{m.hours} h · {m.type}</span></summary>
+            <p>{m.description}</p>
             {!!m.study_resources?.length && <ul>{m.study_resources.map((r, i) => <li key={i}>{r}</li>)}</ul>}
-          </section>)}
+          </details>)}
       </article>}
     </div>
   </Workspace>;

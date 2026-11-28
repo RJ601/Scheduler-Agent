@@ -7,10 +7,21 @@ const db = require("./db");
 const { router: authRouter, requireAuth, publicUser } = require("./auth");
 
 const app = express();
-app.use(cors());
+if (process.env.PAUSE_LOCAL_APP === "1") {
+  app.use((req, res, next) => {
+    if (req.hostname !== "127.0.0.1") return res.sendStatus(403);
+    next();
+  });
+  app.get("/pause-health", (req, res) => res.type("text").send("Pause local app"));
+} else {
+  app.use(cors());
+}
 app.use(express.json({ limit: "15mb" }));
 app.use("/api", authRouter);
-app.get("/logo.png", (req, res) => res.sendFile(path.join(__dirname, "..", "header_logo-removebg.png")));
+app.get("/logo.png", (req, res) => {
+  const developmentLogo = path.join(__dirname, "..", "frontend", "public", "logo.png");
+  res.sendFile(fs.existsSync(developmentLogo) ? developmentLogo : path.join(frontendDist, "logo.png"));
+});
 
 const accountsDir = process.env.PAUSE_ACCOUNTS_DIR || path.join(__dirname, "data", "accounts");
 const pending = new Map();
@@ -125,6 +136,18 @@ app.put("/api/projects/:id/modules", ...action("projects", "modules"));
 app.post("/api/projects/:id/generate", ...action("projects", "generate"));
 app.post("/api/projects/:id/archive", ...action("projects", "archive"));
 
+// Keep missing API endpoints out of the React Router fallback.
+app.use("/api", (req, res) => res.status(404).json({ error: "API endpoint not found." }));
+
+const frontendDist = path.join(__dirname, "..", "frontend", "dist");
+const frontendIndex = path.join(frontendDist, "index.html");
+app.use(express.static(frontendDist));
+app.get("*", (req, res, next) => {
+  if (path.extname(req.path) || req.path.startsWith("/assets/") ||
+      !req.accepts("html") || !fs.existsSync(frontendIndex)) return next();
+  res.sendFile(frontendIndex);
+});
+
 function refreshAccounts() {
   for (const { id } of db.prepare("SELECT id FROM users WHERE onboarding_complete = 1").all()) {
     if (pending.has(id) || !fs.existsSync(path.join(accountsDir, String(id), "schedule", "current.json"))) continue;
@@ -134,7 +157,8 @@ function refreshAccounts() {
 
 if (require.main === module) {
   const port = process.env.PORT || 5001;
-  app.listen(port, () => console.log(`Pause backend running on http://localhost:${port}`));
+  const host = process.env.PAUSE_LOCAL_APP === "1" ? "127.0.0.1" : undefined;
+  app.listen(Number(port), host, () => console.log(`Pause running on http://localhost:${port}`));
   setInterval(refreshAccounts, 60_000).unref();
   refreshAccounts();
 }

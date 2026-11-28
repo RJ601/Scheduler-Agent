@@ -1,25 +1,32 @@
 /* ---------- Design tokens (colors used across the page) ---------- */
 :root {
-  --bg: #eef1e6;          /* page background (soft sage) */
-  --sidebar: #e6eadc;     /* sidebar background */
-  --card: #f8f9f2;        /* white-ish cards */
-  --card-done: #e3e8d9;   /* completed cards (slightly darker) */
-  --dark: #1f5a47;        /* deep green: selected day, buttons, ring */
-  --lime: #d8ee7a;        /* lime accent: active nav, pills */
-  --text: #1c2a24;        /* main text */
-  --muted: #6d7a71;       /* secondary text */
-  --line: #dde3d2;        /* subtle borders */
+  --bg: #fafbf5;
+  --sidebar: #edf2e3;
+  --card: #fffef9;
+  --card-done: #eaf1e2;
+  --dark: #244c3d;
+  --lime: #daeea6;
+  --text: #244c3d;
+  --muted: #536b5e;
+  --line: #dce7d8;
+  --font-body: "DM Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-heading: Nunito, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-body);
   background: var(--bg);
   color: var(--text);
 }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-input { font-family: inherit; }
+input, textarea, select { font-family: inherit; }
+h1, h2, h3, .brand-name, .auth-headline { font-family: var(--font-heading); }
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--dark);
+  outline-offset: 3px;
+}
 
 /* ---------- Page layout: sidebar + main ---------- */
 .app { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
@@ -283,4 +290,47 @@ h1 { margin: 6px 0 22px; font-size: 34px; font-weight: 800; letter-spacing: -0.0
 .planner-day-strip .day:focus-visible {
   outline: 2px solid var(--dark);
   outline-offset: 2px;
+}
+
+
+/* Shared feedback and accents */
+.nav-item, .modal-btn, .round-btn, .auth-submit, .day, .task-card, .project-row {
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.nav-item:hover:not(.active), .round-btn:hover, .project-row:hover { background: var(--card-done); }
+.modal-btn:not(:disabled):hover, .auth-submit:not(:disabled):hover {
+  box-shadow: 0 3px 9px #244c3d26;
+}
+.planner-panel, .task-card { box-shadow: 0 2px 8px #244c3d0a; }
+.planner-day-strip .day { position: relative; padding-block: 12px 15px; }
+.planner-day-strip .day.selected {
+  background: #dbe9d4; border-color: #a7bfa0; color: var(--dark); font-weight: 700;
+}
+.planner-day-strip .day.selected .day-number { color: var(--dark); }
+.planner-day-strip .day:hover:not(.selected) { background: var(--card-done); }
+.planner-day-strip .day.is-today::after {
+  content: ""; position: absolute; bottom: 5px; width: 6px; height: 6px;
+  border-radius: 50%; background: #a4c452;
+}
+.planner-day { animation: arrive 190ms ease-out both; }
+.planner-day .planner-slot {
+  padding: 10px 12px; margin-top: 8px; border: 0; border-radius: 12px; background: #eef4e9;
+}
+.planner-day .planner-slot[data-kind="work"] { background: #f1f4df; }
+.planner-day .planner-slot[data-kind="free"] { background: #f8ede9; }
+.planner-day .planner-slot[data-kind="misc"] { background: #f6efdc; }
+.planner-saved { color: var(--dark); font-weight: 600; }
+.checkbox.checked svg { animation: check-in 230ms ease-out both; }
+.ring-fill { transition: stroke-dashoffset 300ms ease; }
+@keyframes arrive {
+  from { opacity: .55; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes check-in {
+  from { opacity: 0; transform: scale(.45); }
+  70% { opacity: 1; transform: scale(1.16); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

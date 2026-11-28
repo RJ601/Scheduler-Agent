@@ -3,29 +3,51 @@
 Scheduler agent (weekly schedule -> 4-week plan -> daily todo) and planner agent (project -> modules),
 custom controller, Gemini (AI Studio free tier) with model fallbacks.
 
+## Windows installer
+
+Run `PauseSetup.exe` on 64-bit Windows, then open **Pause** from the Start
+menu or desktop shortcut. Pause opens in an address-bar-free window using
+Microsoft Edge, which must be installed. The tray icon opens Pause, opens the
+local settings folder, or stops the app. The installed copy listens only at http://127.0.0.1:17865. It stores
+SQLite, account files and credentials in `%LOCALAPPDATA%\Pause`.
+
+Manual viewing and editing works offline. The installer includes synthetic
+examples. For AI actions, put your own key after `GEMINI_API_KEY=` in the
+`.env` in that settings folder. For Google Classroom, save your Google
+Desktop OAuth client file there as `credentials.json`, then click **Sync
+Google Classroom**. After you enable AI planning, keep Pause running for end-of-day replanning
+and weekly learning. The app saves work locally when Gemini is unreachable and
+checks again on its next maintenance pass or when restarted.
+
+To build the installer on a Windows x64 development machine, first build
+the frontend and install the backend's Node.js and Python dependencies.
+From the repository root, run `python installer/build.py PauseSetup.exe`.
+
 ## Run the web app locally on Windows
 
-In a VS Code PowerShell terminal opened at the repository root:
+In one VS Code PowerShell terminal opened at the repository root, install the
+dependencies and build the frontend:
 
 ```powershell
+cd frontend
+npm install
+npm run build
+cd ..
 cd backend
 python -m pip install -r requirements.txt
 npm install
 npm start
 ```
 
-In a second terminal opened at the repository root:
+Open http://localhost:5001. Express serves the built React app from
+`frontend/dist` and the API on the same port. On subsequent runs, use
+`npm start` from `backend`. After frontend changes, rerun `npm run build` from
+`frontend` and refresh the page. For frontend development with hot reload, run
+`npm run dev` from `frontend` in a second terminal and open http://localhost:5173.
 
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-Open http://localhost:5173. The frontend proxies API requests to port 5001.
 The web app uses the existing Gemini settings in `backend/.env`. For offline
-testing, run `$env:PAUSE_MOCK = "1"` in the backend terminal before `npm start`.
-Set `PAUSE_PYTHON` in that terminal if the backend should use a specific Python executable.
+testing, run `$env:PAUSE_MOCK = "1"` before `npm start`. Set `PAUSE_PYTHON` if
+the backend should use a specific Python executable.
 
 The web app keeps each account's plans and settings in `data/accounts/<account-id>/`.
 The schedule and each weekly plan include the original, AI revisions, and manual edits

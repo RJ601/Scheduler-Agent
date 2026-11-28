@@ -4,3 +4,6 @@
 
 # Private account data and Classroom connections
 /backend/data/accounts/
+
+# Built Windows installer
+/installer/PauseSetup.exe

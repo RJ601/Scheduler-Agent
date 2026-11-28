@@ -43,7 +43,7 @@ def _services():
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
         else:  # first run: opens a browser for Google login using your credentials.json
-            creds = InstalledAppFlow.from_client_secrets_file(str(CFG.credentials_file), SCOPES).run_local_server(port=0)
+            creds = InstalledAppFlow.from_client_secrets_file(str(CFG.credentials_file), SCOPES).run_local_server(port=0, authorization_prompt=None)
         CFG.token_file.write_text(creds.to_json())
     return build("classroom", "v1", credentials=creds), build("drive", "v3", credentials=creds)
 

@@ -13,6 +13,7 @@ function todayIndex() {
 
 function DayStrip({ days, selected, onSelect, weekly }) {
   const selectedButton = useRef(null);
+  const today = todayIndex();
   useEffect(() => {
     selectedButton.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [selected]);
@@ -20,8 +21,8 @@ function DayStrip({ days, selected, onSelect, weekly }) {
   return <div className="planner-day-strip" role="group" aria-label="Day of the week">
     {days.map((day, i) => <button key={day} type="button"
       ref={i === selected ? selectedButton : null}
-      className={`day${i === selected ? " selected" : ""}`}
-      aria-pressed={i === selected} onClick={() => onSelect(i)}>
+      className={`day${i === selected ? " selected" : ""}${i === today ? " is-today" : ""}`}
+      aria-current={i === today ? "date" : undefined} aria-pressed={i === selected} onClick={() => onSelect(i)}>
       <span>{DAY_NAMES[i]}</span>
       {weekly && <span className="day-number">{Number(day.slice(-2))}</span>}
     </button>)}
@@ -78,6 +79,7 @@ export default function PlanningPage({ weekly = false }) {
   const [feedback, setFeedback] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     let subscribed = true;
@@ -89,9 +91,11 @@ export default function PlanningPage({ weekly = false }) {
   async function send(method, url, body) {
     setBusy(true);
     setError("");
+    setSaved(false);
     try {
       setView(await api(method, url, body));
       setDraft(null);
+      setSaved(method === "PUT");
       setRevise(false);
       setFeedback("");
     } catch (err) {
@@ -109,6 +113,7 @@ export default function PlanningPage({ weekly = false }) {
   const [selectedDay, entries] = days[selected] || [null, []];
 
   function edit() {
+    setSaved(false);
     setDraft(days.flatMap(([day, slots]) => slots.map((slot) => {
       const originalId = weekly ? slot.slot_id : `${day}@${slot.start}`;
       return { ...slot, day, original_id: originalId, editorKey: originalId };
@@ -143,6 +148,7 @@ export default function PlanningPage({ weekly = false }) {
       </div>}
     </div>
     {!!dayOptions.length && view && <DayStrip days={dayOptions} selected={selected} onSelect={setSelected} weekly={weekly} />}
+    {saved && <p className="status planner-saved" role="status">Changes saved</p>}
     {error && <p className="status error" role="alert">{error}</p>}
     {!view && !error && <p className="status">Loading…</p>}
     {revise && <form className="planner-panel" onSubmit={(e) => { e.preventDefault(); send("POST", endpoint + "/revise", { feedback }); }}>
@@ -158,10 +164,10 @@ export default function PlanningPage({ weekly = false }) {
     </section>}
     {view && selectedDay && <form onSubmit={save} noValidate>
       {draft ? <section className="planner-panel"><SlotEditor slots={draft} setSlots={setDraft} days={dayOptions} selectedDay={selectedDay} weekly={weekly} /></section> :
-        <section className="planner-panel planner-day" aria-label={DAY_NAMES[selected]}>
+        <section className="planner-panel planner-day" key={selectedDay} aria-label={DAY_NAMES[selected]}>
           <h2>{DAY_NAMES[selected]}{weekly && ` · ${selectedDay}`}</h2>
           {!entries.length && <p className="status">No time slots</p>}
-          {entries.map((slot) => <div className="planner-slot" key={slot.slot_id || slot.start}>
+          {entries.map((slot) => <div className="planner-slot" data-kind={slot.kind} key={slot.slot_id || slot.start}>
             <time>{slot.start}–{slot.end}{slot.end < slot.start ? " (+1 day)" : ""}</time>
             <strong>{weekly ? slot.task : slot.activity}</strong>
             {weekly && slot.details && <p>{slot.details}</p>}
