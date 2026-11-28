@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "source": "ai",
+  "created_at": "2026-11-11T03:26:44+05:00",
+  "slots": [
+    {
+      "day": "Mon",
+      "start": "07:00",
+      "end": "08:00",
+      "activity": "Breakfast and prayer",
+      "kind": "fixed"
+    },
+    {
+      "day": "Mon",
+      "start": "09:00",
+      "end": "13:00",
+      "activity": "Classes",
+      "kind": "fixed"
+    },
+    {
+      "day": "Mon",
+      "start": "15:00",
+      "end": "17:00",
+      "activity": "Project work",
+      "kind": "work"
+    },
+    {
+      "day": "Mon",
+      "start": "19:00",
+      "end": "21:00",
+      "activity": "Study block",
+      "kind": "work"
+    },
+    {
+      "day": "Tue",
+      "start": "07:00",
+      "end": "08:00",
+      "activity": "Breakfast and prayer",
+      "kind": "fixed"
+    },
+    {
+      "day": "Tue",
+      "start": "09:00",
+      "end": "13:00",
+      "activity": "Classes",
+      "kind": "fixed"
+    },
+    {
+      "day": "Tue",
+      "start": "15:00",
+      "end": "17:00",
+      "activity": "Project work",
+      "kind": "work"
+    },
+    {
+      "day": "Tue",
+      "start": "17:30",
+      "end": "17:50",
+      "activity": "Miscellaneous",
+      "kind": "misc"
+    },
+    {
+      "day": "Tue",
+      "start": "19:00",
+      "end": "21:00",
+      "activity": "Study block",
+      "kind": "work"
+    },
+    {
+      "day": "Wed",
+      "start": "07:00",
+      "end": "08:00",
+      "activity": "Breakfast and prayer",
+      "kind": "fixed"
+    },
+    {
+      "day": "Wed",
+      "start": "09:00",
+      "end": "13:00",
+      "activity": "Classes",
+      "kind": "fixed"
+    },
+    {
+      "day": "Wed",
+      "start": "15:00",
+      "end": "17:00",
+      "activity": "Project work",
+      "kind": "work"
+    },
+    {
+      "day": "Wed",
+      "start": "19:00",
+      "end": "21:00",
+      "activity": "Study block",
+      "kind": "work"
+    },
+    {
+      "day": "Thu",
+      "start": "07:00",
+      "end": "08:00",
+      "activity": "Breakfast and prayer",
+      "kind": "fixed"
+    },
+    {
+      "day": "Thu",
+      "start": "09:00",
+      "end": "13:00",
+      "activity": "Classes",
+      "kind": "fixed"
+    },
+    {
+      "day": "Thu",
+      "start": "15:00",
+      "end": "17:00",
+      "activity": "Project work",
+      "kind": "work"
+    },
+    {
+      "day": "Thu",
+      "start": "19:00",
+      "end": "21:00",
+      "activity": "Study block",
+      "kind": "work"
+    },
+    {
+      "day": "Fri",
+      "start": "07:00",
+      "end": "08:00",
+      "activity": "Breakfast and prayer",
+      "kind": "fixed"
+    },
+    {
+      "day": "Fri",
+      "start": "09:00",
+      "end": "13:00",
+      "activity": "Classes",
+      "kind": "fixed"
+    },
+    {
+      "day": "Fri",
+      "start": "15:00",
+      "end": "17:00",
+      "activity": "Project work",
+      "kind": "work"
+    },
+    {
+      "day": "Fri",
+      "start": "17:30",
+      "end": "17:50",
+      "activity": "Miscellaneous",
+      "kind": "misc"
+    },
+    {
+      "day": "Fri",
+      "start": "19:00",
+      "end": "21:00",
+      "activity": "Study block",
+      "kind": "work"
+    },
+    {
+      "day": "Sat",
+      "start": "10:00",
+      "end": "13:00",
+      "activity": "Project work",
+      "kind": "work"
+    },
+    {
+      "day": "Sun",
+      "start": "11:00",
+      "end": "14:00",
+      "activity": "Family time",
+      "kind": "fixed"
+    }
+  ]
+}

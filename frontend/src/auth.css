@@ -1,0 +1,131 @@
+/* ===========================================================================
+   Styles for: sign up / log in page, onboarding pages, and nav links.
+   Colors come from the variables defined in App.css (--bg, --dark, --lime...).
+   =========================================================================== */
+
+/* Sidebar nav items are <a> links now: remove the default underline */
+a.nav-item { text-decoration: none; }
+
+/* ---------- Shared form pieces (auth page + onboarding) ---------- */
+.auth-field { display: block; margin-bottom: 16px; }
+.auth-field > span {
+  display: block; margin-bottom: 6px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.05em; color: var(--muted);
+}
+.auth-field input {
+  width: 100%; padding: 13px 14px; font-size: 13px;
+  border: 1px solid transparent; border-radius: 10px;
+  background: var(--card-done); color: var(--text); outline: none;
+}
+.auth-field input:focus { border-color: var(--dark); }
+.auth-hint { margin: -6px 0 14px; font-size: 11px; color: var(--muted); }
+.auth-error { margin: 0 0 12px; font-size: 12px; color: #b3402f; }
+.auth-submit {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px; border-radius: 12px;
+  background: var(--dark); color: #fff; font-size: 14px; font-weight: 600;
+}
+.auth-submit:disabled { opacity: 0.6; cursor: default; }
+
+/* ---------- Auth page layout ---------- */
+.auth-page {
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px;
+  min-height: 100vh; padding: 16px; background: var(--bg);
+}
+
+/* Left panel */
+.auth-left {
+  background: var(--sidebar); border-radius: 24px; padding: 28px 32px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+.auth-brand { display: flex; align-items: center; gap: 10px; }
+.auth-headline { margin: 14px 0 0; font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+
+/* Static preview card */
+.preview { background: var(--card); border-radius: 20px; padding: 20px; margin-top: auto; }
+.preview-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.preview-date { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: var(--muted); }
+.preview-title { font-size: 17px; font-weight: 800; margin-top: 2px; }
+.preview-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
+.preview-day {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 0; border-radius: 10px; background: var(--card-done);
+  font-size: 10px; color: var(--muted);
+}
+.preview-day strong { font-size: 14px; color: var(--text); }
+.preview-day.selected { background: var(--dark); color: #cfe0d6; }
+.preview-day.selected strong { color: #fff; }
+.preview-task {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card-done); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
+}
+.preview-check {
+  width: 16px; height: 16px; flex-shrink: 0; border-radius: 50%;
+  border: 1.5px solid #b8c2ad; display: grid; place-items: center;
+}
+.preview-check.checked { background: var(--lime); border-color: var(--lime); color: var(--dark); }
+.preview-task-title { font-size: 12px; font-weight: 600; }
+.preview-task-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.preview-progress { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 10px; color: var(--muted); white-space: nowrap; }
+.preview-bar { flex: 1; height: 5px; border-radius: 99px; background: #cdd5c0; overflow: hidden; }
+.preview-bar-fill { width: 71%; height: 100%; background: var(--dark); border-radius: 99px; }
+
+/* Right panel */
+.auth-right { display: flex; align-items: center; justify-content: center; padding: 24px; }
+.auth-form-wrap { width: 100%; max-width: 380px; }
+.auth-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  background: var(--card-done); border-radius: 12px; padding: 4px; margin-bottom: 36px;
+}
+.auth-tabs button { padding: 10px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.auth-tabs button.active { background: var(--dark); color: #fff; }
+.auth-title { margin: 0 0 8px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.auth-sub { margin: 0 0 24px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.auth-switch { margin: 18px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
+.auth-switch button { font-weight: 700; color: var(--dark); font-size: 12px; }
+
+/* Password box with the eye icon inside */
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 40px; }
+.pw-eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); display: grid; place-items: center; }
+
+/* ---------- Onboarding pages (profile + hobbies) ---------- */
+.ob-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); }
+.ob-card { width: 100%; max-width: 440px; background: var(--card); border-radius: 20px; padding: 32px; }
+
+/* Hobby search + dropdown */
+.hobby-search { position: relative; }
+.hobby-input {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card-done); border-radius: 10px; padding: 0 14px; color: var(--muted);
+}
+.hobby-input input { border: none; background: transparent; padding: 13px 0; }
+.hobby-input input:focus { border-color: transparent; }
+.hobby-dropdown {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 10;
+  max-height: 240px; overflow-y: auto; padding: 6px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.hobby-option {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 9px 10px; border-radius: 8px; font-size: 13px; text-align: left;
+}
+.hobby-option:hover { background: var(--card-done); }
+.hobby-option.add { font-weight: 600; color: var(--dark); }
+.hobby-empty { padding: 9px 10px; font-size: 12px; color: var(--muted); }
+
+/* Chosen hobbies */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--lime); border-radius: 99px; padding: 6px 8px 6px 12px;
+  font-size: 12px; font-weight: 600;
+}
+.chip button { display: grid; place-items: center; }
+
+/* ---------- Small screens: hide the left panel ---------- */
+@media (max-width: 900px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-left { display: none; }
+}

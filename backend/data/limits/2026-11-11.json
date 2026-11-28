@@ -1,0 +1,14 @@
+{
+  "schedules": 2,
+  "project_plans": 3,
+  "weekly_plans": {
+    "auto": 1,
+    "reschedule": 1,
+    "urgent_project": 1
+  },
+  "failed": {
+    "project_plan": 3,
+    "schedule": 1
+  },
+  "llm_calls": 18
+}

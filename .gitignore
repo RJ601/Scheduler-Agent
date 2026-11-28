@@ -1,0 +1,9 @@
+# Local web app dependencies and build output
+/frontend/node_modules/
+/frontend/dist/
+
+# Private account data and Classroom connections
+/backend/data/accounts/
+
+# Built Windows installer
+/installer/PauseSetup.exe

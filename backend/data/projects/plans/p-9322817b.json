@@ -1,0 +1,91 @@
+{
+  "project_id": "p-9322817b",
+  "created_at": "2026-11-11T04:46:15+05:00",
+  "created_by": "ai",
+  "total_hours": 67.0,
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Review Proposed Methodologies & Outline Implementation",
+      "type": "study",
+      "hours": 4.0,
+      "description": "Thoroughly review the proposed methodologies for the Agentic AI project. Understand the theoretical underpinnings and outline a high-level plan for their implementation, identifying key components and potential challenges.",
+      "study_resources": [
+        "Project Proposal Document",
+        "Relevant Research Papers (if any)"
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "Environment Setup & Data Preprocessing",
+      "type": "work",
+      "hours": 6.0,
+      "description": "Set up the development environment, including necessary libraries and frameworks. Implement scripts for data loading, cleaning, and preprocessing to prepare the dataset for model training.",
+      "study_resources": []
+    },
+    {
+      "id": "m3",
+      "title": "Implement Core Methodology Component A",
+      "type": "work",
+      "hours": 10.0,
+      "description": "Develop and implement the first core component or methodology of the Agentic AI system. Focus on modularity and testability for individual components.",
+      "study_resources": []
+    },
+    {
+      "id": "m4",
+      "title": "Implement Core Methodology Component B / Refinement",
+      "type": "work",
+      "hours": 8.0,
+      "description": "Implement the second core component or methodology, or refine and extend Component A based on initial design insights. Integrate components where necessary.",
+      "study_resources": []
+    },
+    {
+      "id": "m5",
+      "title": "Initial Model Training & Debugging",
+      "type": "work",
+      "hours": 7.0,
+      "description": "Perform initial training runs with the implemented methodologies. Identify and debug any issues in the code, data pipeline, or model architecture. Ensure basic functionality.",
+      "study_resources": []
+    },
+    {
+      "id": "m6",
+      "title": "Develop Evaluation Metrics & Tools",
+      "type": "work",
+      "hours": 5.0,
+      "description": "Design and implement the necessary evaluation metrics and tools to assess the performance of the trained models. This includes writing scripts for quantitative and qualitative analysis.",
+      "study_resources": []
+    },
+    {
+      "id": "m7",
+      "title": "Full Training Runs & Hyperparameter Tuning",
+      "type": "work",
+      "hours": 12.0,
+      "description": "Conduct comprehensive training runs across different configurations and hyperparameters. Optimize model performance based on the defined evaluation metrics.",
+      "study_resources": []
+    },
+    {
+      "id": "m8",
+      "title": "Evaluate Results & Performance Analysis",
+      "type": "work",
+      "hours": 6.0,
+      "description": "Execute the evaluation tools on the trained models. Analyze the results, generate plots, tables, and summaries to understand model strengths and weaknesses. Identify key findings.",
+      "study_resources": []
+    },
+    {
+      "id": "m9",
+      "title": "Document Code & Prepare Submission Files",
+      "type": "work",
+      "hours": 5.0,
+      "description": "Add comprehensive comments to the code, create a clear README file, and organize all project files (code, trained models, results) into the required submission structure.",
+      "study_resources": []
+    },
+    {
+      "id": "m10",
+      "title": "Final Review, Testing & Submission",
+      "type": "work",
+      "hours": 4.0,
+      "description": "Perform a final review of the entire project, including code, results, and documentation. Conduct final tests to ensure everything works as expected. Complete the submission process.",
+      "study_resources": []
+    }
+  ]
+}
