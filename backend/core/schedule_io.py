@@ -6,7 +6,7 @@ kind = "fixed"  -> classes, family, meals, sleep: copied into the plan unchanged
 kind = "work"   -> study/project block: the LLM decides WHAT to do in it (concrete)
 kind = "misc"   -> exactly two 20-minute slots a week for small tasks (emails, GitHub, ...): never filled by the
                    weekly plan; the daily todo tells the user about them
-kind = "free"   -> free time: copied unchanged
+kind = "free"   -> free time: hobby blocks get a specific hobby when available
 So the LLM only fills "work" slots; code does all the copying, date maths and validation.
 """
 from __future__ import annotations
@@ -24,6 +24,7 @@ DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 DAY_NAMES = {"Mon": "Monday", "Tue": "Tuesday", "Wed": "Wednesday", "Thu": "Thursday",
              "Fri": "Friday", "Sat": "Saturday", "Sun": "Sunday"}   # sheet names in the workbook
 KINDS = {"fixed", "work", "free", "misc"}
+HOBBY_LABEL = "Hobbies / Relax"
 MISC_COUNT = 2          # misc slots per week
 MISC_MINUTES = 20       # length of each misc slot
 MISC_MIN_DAY_GAP = 2    # the two misc slots must be at least this many weekdays apart (e.g. Tue and Fri)
@@ -240,9 +241,21 @@ def work_hours_per_week(schedule: dict) -> float:
     return round(sum((slot_minutes(s["start"], s["end"])) / 60 for s in schedule["slots"] if s["kind"] == "work"), 2)
 
 
+def is_hobby_slot(slot: dict, hobbies: list[str]) -> bool:
+    if slot["kind"] != "free":
+        return False
+    label = slot["activity"].strip().casefold()
+    hobby_names = {h.casefold() for h in hobbies}
+    generic_labels = {"hobby", "hobbies", "relax", "relaxation", "relaxation time", "rest"}
+    return label in hobby_names or all(
+        part.strip() in hobby_names | generic_labels for part in label.split("/")
+    )
+
+
 # --------------------------------------------------------------------------- weekly plan
 def build_weekly_plans(schedule: dict, assignments: list, today: date, projects: dict,
-                       plan_modules: dict, old_plans: dict) -> dict[str, dict]:
+                       plan_modules: dict, old_plans: dict, *, include_unplanned=False,
+                       hobbies: list[str] | None = None) -> dict[str, dict]:
     """
     Merge the schedule (all slots) with the LLM's assignments (work slots only) into
     one JSON per week. Returns {"weekly_plans/<monday>.json": plan_dict}.
@@ -265,10 +278,11 @@ def build_weekly_plans(schedule: dict, assignments: list, today: date, projects:
         pid, mid = a.get("project_id"), a.get("module_id")
         if pid is not None:
             proj = projects.get(pid)
-            if not proj or pid not in plan_modules:
-                errors.append(f"assignment {i}: project '{pid}' does not exist or has no plan yet")
+            if not proj or proj.get("archived") or proj.get("status") == "completed":
+                errors.append(f"assignment {i}: project '{pid}' is unavailable")
                 continue
-            if mid not in plan_modules[pid]:
+            modules = plan_modules.get(pid, {})
+            if (modules and mid not in modules) or (not modules and mid is not None):
                 errors.append(f"assignment {i}: module '{mid}' not in plan of '{pid}'")
                 continue
             if proj.get("deadline") and slot["date"] > proj["deadline"]:
@@ -281,7 +295,21 @@ def build_weekly_plans(schedule: dict, assignments: list, today: date, projects:
     if errors:
         raise ValidationError("; ".join(errors[:8]))
 
+    if include_unplanned:
+        assigned = {item.get("project_id") for item in by_slot.values()}
+        open_slots = [slot for slot in all_slots.values() if slot["kind"] == "work"
+                      and not any(by_slot.get(slot["slot_id"], {}).get(k) for k in ("project_id", "carryover_id"))]
+        # Use unassigned time first; never overwrite another project or a carryover.
+        open_slots.sort(key=lambda slot: (slot["slot_id"] in by_slot, slot["slot_id"]))
+        for pid, project in sorted(projects.items(), key=lambda pair: pair[1].get("deadline") or "9999"):
+            if pid in assigned or plan_modules.get(pid) or project.get("archived") or project.get("status") == "completed":
+                continue
+            slot = next((room for room in open_slots if not project.get("deadline") or room["date"] <= project["deadline"]), None)
+            if slot:
+                open_slots.remove(slot)
+                by_slot[slot["slot_id"]] = {"project_id": pid, "module_id": None, "task": project["title"], "details": ""}
     plans: dict[str, dict] = {}
+    hobby_index = 0
     for monday in horizon_weeks(today):
         old = old_plans.get(str(monday))
         days: dict[str, list] = {}
@@ -295,12 +323,18 @@ def build_weekly_plans(schedule: dict, assignments: list, today: date, projects:
                      "project_id": None, "module_id": None}
             a = by_slot.get(sid)
             if a:
-                entry.update(task=a["task"].strip(), details=str(a.get("details", "")), generic=False,
-                             project_id=a.get("project_id"), module_id=a.get("module_id"))
+                pid, mid = a.get("project_id"), a.get("module_id")
+                title = (plan_modules[pid][mid]["title"] if mid is not None and pid else
+                         projects[pid]["title"] if pid else a["task"].strip())
+                entry.update(task=title, details="" if pid and mid is None else str(a.get("details", "")),
+                             generic=False, project_id=pid, module_id=mid)
             elif slot["kind"] == "work":
                 entry["task"] = "Flexible work block (nothing assigned)"
             elif slot["kind"] == "misc":
                 entry["task"] = f"{slot['activity']} (20-minute slot for small tasks)"
+            elif hobbies and is_hobby_slot(slot, hobbies):
+                entry["task"] = hobbies[hobby_index % len(hobbies)]
+                hobby_index += 1
             days.setdefault(slot["date"], []).append(entry)
         for v in days.values():
             v.sort(key=lambda e: e["start"])

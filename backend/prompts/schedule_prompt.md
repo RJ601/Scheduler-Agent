@@ -14,7 +14,7 @@ RULES
 3. Put every course or job block as a fixed slot with its exact name and timings from `user.self_reported.courses` and `user.self_reported.job_slots` (add travel time before/after if the routines say the user travels). Respect every item in `constraints` and `routines`.
 4. Work blocks are 45-120 minutes each, with breaks between them, placed at the times the user's `preferences` and learned `productivity_patterns` suggest. Give a student enough work time for real assignments and projects, but do not pack the week.
 5. MISC: exactly TWO slots in the whole week, each exactly 20 minutes, kind "misc", activity "Miscellaneous", on two different days with at least one day between them (for example Tuesday and Friday). They are for small tasks such as sending an email or updating GitHub. Place them where a short slot fits naturally.
-6. Include the user's hobbies as free slots, and keep real rest.
+6. Label every hobby or relaxation block exactly "Hobbies / Relax" and set its kind to "free". Use this label on revisions too. Keep other blocks such as social time separately labeled when appropriate.
 7. `user.updates` are the user's latest changes (an extra class this week, a new timetable, a new semester, a life change). They override `courses` and `routines` wherever they conflict. Ignore an update whose `valid_until` date has passed.
 8. If `template_slots` is given, use it only as a starting point and adapt it freely: changed courses and updates always win. If `previous_slots` and `user_feedback` are given, this is a reschedule: keep what worked and change what the feedback asks for.
 9. A realistic weekly rhythm, not a packed grid: leave breathing room.

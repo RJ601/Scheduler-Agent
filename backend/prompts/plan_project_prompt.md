@@ -9,4 +9,6 @@ RULES
 4. The plan must fit before the deadline: compare total hours with `work_hours_per_week` x weeks left (`days_until_deadline`). If it cannot fit, still plan the full scope but put the most essential modules first.
 5. Pass "project_id" exactly as given in the context.
 
+Use user.learned.project_work_style to personalize module structure, pacing and scope when available.
+
 CONTEXT_JSON: {{context_json}}

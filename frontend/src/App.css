@@ -334,3 +334,16 @@ h1 { margin: 6px 0 22px; font-size: 34px; font-weight: 800; letter-spacing: -0.0
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.sample-notice { background: var(--card-done); }
+.repeat-controls { margin: 8px 0; }
+.repeat-controls fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.repeat-controls .repeat-toggle, .repeat-controls .repeat-days label { display: inline-flex; align-items: center; gap: 5px; }
+.repeat-days { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.header-actions { display: flex; gap: 8px; }
+.quick-guide { width: min(320px, 80vw); padding: 14px; }
+.quick-guide h2, .quick-guide p { margin: 0; }
+.quick-guide ol { margin: 8px 0; padding-inline-start: 22px; }
+.quick-guide li { margin: 6px 0; }
+.quick-guide li a { display: inline; padding: 0; text-decoration: underline; }

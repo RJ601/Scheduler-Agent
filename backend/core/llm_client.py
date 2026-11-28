@@ -85,7 +85,10 @@ class LLMClient:
             from google import genai  # imported lazily so the rest of the project works without it
             if not self.api_key:
                 raise PermissionError("GEMINI_API_KEY is not set (put it in .env)")
-            self._client = genai.Client(api_key=self.api_key)
+            from google.genai import types
+            # Retries are handled by generate_json.
+            self._client = genai.Client(api_key=self.api_key, http_options=types.HttpOptions(
+                retry_options=types.HttpRetryOptions(attempts=1)))
         from google.genai import types
         resp = self._client.models.generate_content(
             model=model, contents=prompt,
@@ -95,7 +98,7 @@ class LLMClient:
         return resp.text or ""
 
     # -- public API --
-    def generate_json(self, prompt: str, validator=None, task: str = "", system: str | None = None):
+    def generate_json(self, prompt: str, validator=None, task: str = "", system: str | None = None, *, metered: bool = True):
         resets: dict[str, datetime] = {}
         last_problem = ""
         for model in self.models:
@@ -118,7 +121,8 @@ class LLMClient:
                         resets[model] = reset
                     last_problem = f"{model}: {kind} error ({str(exc)[:120]})"
                     break                   # -> next model in the chain
-                self._count_call()
+                if metered:
+                    self._count_call()
                 try:
                     data = parse_json(text)
                     return validator(data) if validator else data
@@ -153,7 +157,29 @@ class MockLLM:
     tool call; once it sees a successful TOOL_RESULT in the history it closes.
     """
 
-    def generate_json(self, prompt: str, validator=None, task: str = "", system: str | None = None):
+    def generate_json(self, prompt: str, validator=None, task: str = "", system: str | None = None, *, metered: bool = True):
+        if task in ("project_estimates", "module_mapping"):
+            ctx = json.loads(prompt.split("CONTEXT_JSON: ", 1)[1])
+            if task == "project_estimates":
+                data = {"estimates": [{"project_id": p["id"], "hours": 6} for p in ctx["projects"]]}
+            else:
+                data = {"allocations": []}
+                remaining = {p["id"]: {m["id"]: m["minutes"] for m in p["modules"]} for p in ctx["projects"]}
+                for slot in ctx["slots"]:
+                    room = slot["minutes"]
+                    for mid, minutes in remaining[slot["project_id"]].items():
+                        used = min(minutes, room)
+                        if used:
+                            data["allocations"].append({"slot_id": slot["slot_id"], "module_id": mid, "minutes": used})
+                            remaining[slot["project_id"]][mid] -= used
+                            room -= used
+            return validator(data) if validator else data
+        if task == "reference_decision":
+            ctx = json.loads(re.search(r"CONTEXT_JSON: (\{.*\})", prompt).group(1))
+            refs = ctx["references"]
+            data = {"keep": True, "reason": "Useful project example",
+                    "replace_project_id": refs[0]["project_id"] if len(refs) >= CFG.max_references else None}
+            return validator(data) if validator else data
         if 'TOOL_RESULT {"ok": true' in prompt:
             data = {"thought": "tool succeeded", "action": "close", "message": f"{task} done (mock)."}
         else:
@@ -214,6 +240,11 @@ class MockLLM:
                                     "module_id": task.get("module_id"), "task": task["details"][:80],
                                     "details": task["details"], "carryover_id": task.get("carryover_id")})
                 continue
+            unplanned = next((p for p in ctx["unplanned_projects"] if not p["deadline"] or slot["date"] <= p["deadline"]), None)
+            if unplanned and (not projects or i % 2 == 0):
+                assignments.append({"slot_id": slot["slot_id"], "project_id": unplanned["id"], "module_id": None,
+                                    "task": unplanned["title"], "details": ""})
+                continue
             if not projects:
                 courses = ctx["user"]["self_reported"].get("courses", [])
                 subject = courses[i % len(courses)]["name"] if courses else "this week's coursework"
@@ -237,4 +268,5 @@ class MockLLM:
     def _synthesis(self, ctx):
         return "update_user_traits", {"preferences": ["Prefers evening study blocks (mock)"],
                                       "productivity_patterns": ["Completes more tasks in the evening (mock)"],
-                                      "traits": ["Reschedules afternoon tasks often (mock)"]}
+                                      "traits": ["Reschedules afternoon tasks often (mock)"],
+                                      **({"project_work_style": ["Uses dedicated review modules"]} if ctx.get("new_project_references") else {})}

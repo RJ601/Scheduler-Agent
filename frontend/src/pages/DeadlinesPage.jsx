@@ -25,7 +25,7 @@ function ProjectForm({ project, onSave, onCancel, busy }) {
     <h2>{project ? "Edit project" : "Add a project"}</h2>
     <div className="planner-row">
       <label>Project name<input required value={draft.title} onChange={(e) => update("title", e.target.value)} /></label>
-      <label>Deadline<input type="date" required={!project} value={draft.deadline || ""} onChange={(e) => update("deadline", e.target.value)} /></label>
+      <label>Deadline<input type="date" value={draft.deadline || ""} onChange={(e) => update("deadline", e.target.value)} /></label>
     </div>
     <label>Description<textarea rows={4} value={draft.text || ""} onChange={(e) => update("text", e.target.value)} /></label>
     <label>Project brief (PDF or DOCX)<input type="file" accept=".pdf,.docx" onChange={(e) => setFile(e.target.files[0])} /></label>
@@ -143,6 +143,7 @@ export default function DeadlinesPage() {
             })}>
             <strong>{p.title}</strong>
             <span>{p.deadline || "No due date"} · {p.status === "completed" ? "Done" : p.status === "planned" ? "Modules ready" : "Awaiting plan"}</span>
+            {p.review_deletion && <span>Retention period ended · Review deletion</span>}
           </button>)}
         </div>
         {loading && <p className="status">Loading projects…</p>}
@@ -163,12 +164,15 @@ export default function DeadlinesPage() {
           <button className="modal-btn" disabled={!!busy} onClick={() => run("Updating project", async () => {
             setSelected(await api("POST", url + "/archive")); await refresh();
           })}>{project.archived ? "Restore project" : "Archive project"}</button>
-          {project.archived && <button className="modal-btn" disabled={!!busy} onClick={() => {
-            if (window.confirm(`Permanently delete “${project.title}” and its modules and attachments?`)) {
+          {project.can_delete && <button className="modal-btn" disabled={!!busy} onClick={() => {
+            if (window.confirm(`Permanently delete “${project.title}” and its modules and attachments? Gemini may keep a summary as a reference for future planning.`)) {
               run("Deleting project", async () => { await api("DELETE", url, { consent: true }); setSelected(null); await refresh(); });
             }
           }}>Delete permanently</button>}
         </div>}
+        {!project.sample && !project.can_delete && project.deletion_available_on &&
+          <p className="status">Available to delete on {project.deletion_available_on}.</p>}
+        {selected?.notice && <p className="status" role="status">{selected.notice}</p>}
         {editing === "edit" && <ProjectForm key={project.id} project={project} onSave={saveProject} onCancel={() => setEditing(null)} busy={!!busy} />}
         <h3>Modules</h3>
         <div className="planner-actions">
@@ -190,6 +194,11 @@ export default function DeadlinesPage() {
           (plan?.modules || []).map((m) => <details className="planner-slot project-module" key={m.id}>
             <summary><strong>{m.title}</strong> <span>{m.hours} h · {m.type}</span></summary>
             <p>{m.description}</p>
+            {!!selected.module_slots?.[m.id]?.length && <ul className="module-times">
+              {selected.module_slots[m.id].map((slot) => <li key={`${slot.date}@${slot.start}`}>
+                {slot.date} · {slot.start}–{slot.end}{slot.end < slot.start ? " (+1 day)" : ""}
+              </li>)}
+            </ul>}
             {!!m.study_resources?.length && <ul>{m.study_resources.map((r, i) => <li key={i}>{r}</li>)}</ul>}
           </details>)}
       </article>}

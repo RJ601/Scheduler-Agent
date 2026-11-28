@@ -16,11 +16,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckSquare, Search, ArrowUp,
-  Trash2, ChevronRight, Bell, Clock, Flag, Eye, EyeOff, Check, ListChecks,
+  Trash2, ChevronRight, Clock, Flag, Eye, EyeOff, Check, ListChecks,
   X, Pencil,
 } from "lucide-react";
 import Sidebar from "./components/Sidebar.jsx";
 import { api } from "./api";
+import { authFetch } from "./auth";
 import { ProfileMenu } from "./components/Workspace";
 
 // ------------------------------- HELPERS -----------------------------------
@@ -158,6 +159,32 @@ function TaskCard({ task, onToggle, onDelete, onOpen }) {
 // Popup with the full details of one task.
 // Two modes: view (default) and edit (after clicking "Edit").
 function TaskModal({ task, onClose, onSave }) {
+  const [project, setProject] = useState(null);
+  const [projectError, setProjectError] = useState("");
+  useEffect(() => {
+    if (!task.project_id) return;
+    let active = true;
+    api("GET", `/api/todos/today/items/${encodeURIComponent(task.id)}/project`)
+      .then((value) => { if (active) setProject(value); })
+      .catch((error) => { if (active) setProjectError(error.message); });
+    return () => { active = false; };
+  }, [task.id, task.project_id]);
+
+  async function downloadAttachment(file) {
+    setProjectError("");
+    try {
+      const response = await authFetch(`/api/projects/${encodeURIComponent(project.id)}/attachments/${file.index}`);
+      if (!response.ok) throw new Error("Could not download this attachment.");
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = file.name.split(/[\\/]/).pop();
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      setProjectError(error.message);
+    }
+  }
   const [editing, setEditing] = useState(false); // false = view, true = edit form
   const [saving, setSaving] = useState(false);   // disables Save while request runs
 
@@ -236,6 +263,24 @@ function TaskModal({ task, onClose, onSave }) {
               </>
             )}
 
+            {project && <section className="planner-slot">
+              <h4>{project.title}</h4>
+              {project.deadline && <p>Due {project.deadline}</p>}
+              {project.details && <p className="project-description">{project.details}</p>}
+              {project.module && <>
+                <h4>{project.module.title}</h4>
+                <p>{project.module.description}</p>
+                {!!project.module.study_resources?.length && <ul>
+                  {project.module.study_resources.map((resource, index) => <li key={index}>{resource}</li>)}
+                </ul>}
+              </>}
+              {!!project.attachments.length && <ul className="project-attachments">
+                {project.attachments.map((file) => <li key={file.index}>
+                  <button type="button" className="modal-btn" onClick={() => downloadAttachment(file)}>{file.name}</button>
+                </li>)}
+              </ul>}
+            </section>}
+            {projectError && <p role="alert" className="status error">{projectError}</p>}
             <div className="modal-actions">
               <button className="modal-btn primary" onClick={() => setEditing(true)}>
                 <Pencil size={13} /> Edit
@@ -339,7 +384,7 @@ export default function App() {
     setGenerating(true);
     setActionError("");
     try {
-      const data = await api("POST", "/api/todos/today/generate");
+      const data = await api("POST", generated ? "/api/todos/today/refresh" : "/api/todos/today/generate");
       setTasks(data.items);
       setSample(data.sample);
       setWorkDate(data.date);
@@ -367,7 +412,7 @@ export default function App() {
   const visibleTasks = useMemo(() => {
     const q = query.trim().toLowerCase();
     return tasks
-      .map((t) => ({ ...t, ...parseDetails(t.details) }))
+      .map((t) => ({ ...t, ...parseDetails(t.details), ...(t.project_id ? { title: t.details } : {}) }))
       .filter(
         (t) =>
           !q ||
@@ -403,6 +448,7 @@ export default function App() {
     try {
       await api("DELETE", `/api/todos/today/items/${id}`);
       setTasks((prev) => prev.filter((t) => t.id !== id));
+      if (!tasks.some((task) => task.id !== id && task.sample)) setSample(false);
       if (selectedId === id) setSelectedId(null);
       setActionError("");
     } catch (err) {
@@ -441,7 +487,8 @@ export default function App() {
         priority: newPriority || "medium",
         time_slot: slot,
       });
-      setTasks((prev) => [...prev, created]);
+      setTasks((prev) => [...prev.filter((task) => !task.sample), created]);
+      setSample(false);
       setActionError("");
       // Reset the add-task bar
       setNewText("");
@@ -462,11 +509,10 @@ export default function App() {
 
       {/* ------------ MAIN AREA ------------ */}
       <main className="main">
-        {/* Top bar: page name on the left, bell + profile on the right */}
+        {/* Top bar: page name on the left, guide and profile on the right */}
         <header className="topbar">
           <div className="crumb"><CheckSquare size={14} /> Tasks</div>
           <div className="topbar-right">
-            <button className="round-btn" aria-label="Notifications"><Bell size={15} /></button>
             <ProfileMenu />
           </div>
         </header>
@@ -474,10 +520,10 @@ export default function App() {
         <section className="content">
           <div className="date-label">{dateLabel}</div>
           <div className="planner-heading">
-            <div><h1>Today's Focus</h1>{sample && <p>Showing example tasks until you generate your list.</p>}</div>
-            {!generated && <button className="modal-btn primary" disabled={loading || generating} onClick={generate}>
+            <div><h1>Today's Focus</h1>{sample && <p>Sample to-do list. Try checking off an example, add your own task, or create your list from the weekly plan.</p>}</div>
+            <button className="modal-btn primary" disabled={loading || generating} onClick={generate}>
               {generating ? "Creating…" : "Create to-do from weekly plan"}
-            </button>}
+            </button>
           </div>
 
           {/* Week strip + progress ring */}
@@ -583,8 +629,8 @@ export default function App() {
                   <TaskCard
                     key={t.id}
                     task={t}
-                    onToggle={t.sample ? () => setActionError("Create your own to-do list to check off tasks.") : toggleTask}
-                    onDelete={t.sample ? () => setActionError("Create your own to-do list to delete tasks.") : deleteTask}
+                    onToggle={toggleTask}
+                    onDelete={deleteTask}
                     onOpen={setSelectedId}
                   />
                 ))}
@@ -604,8 +650,8 @@ export default function App() {
                     <TaskCard
                       key={t.id}
                       task={t}
-                      onToggle={t.sample ? () => setActionError("Create your own to-do list to check off tasks.") : toggleTask}
-                      onDelete={t.sample ? () => setActionError("Create your own to-do list to delete tasks.") : deleteTask}
+                      onToggle={toggleTask}
+                      onDelete={deleteTask}
                       onOpen={setSelectedId}
                     />
                   ))}
@@ -623,7 +669,7 @@ export default function App() {
           key={selected.id}
           task={selected}
           onClose={() => setSelectedId(null)}
-          onSave={selected.sample ? () => { setActionError("Create your own to-do list to edit tasks."); return false; } : saveEdit}
+          onSave={saveEdit}
         />
       )}
     </div>

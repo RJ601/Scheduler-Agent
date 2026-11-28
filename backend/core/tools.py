@@ -73,6 +73,10 @@ def _wrap_validation(fn):
 @_wrap_validation
 def create_schedule_workbook(ctx, args):
     slots = schedule_io.validate_slots(args["slots"], require_misc=True)
+    hobbies = ctx.context["user"]["self_reported"].get("hobbies", [])
+    for slot in slots:
+        if schedule_io.is_hobby_slot(slot, hobbies):
+            slot["activity"] = schedule_io.HOBBY_LABEL
     obj = {"version": 1, "source": ctx.params.get("source", "ai"), "created_at": clock.stamp(), "slots": slots}
     if ctx.params.get("web_history"):
         fixed = {(s["day"], s["start"], s["end"], s["activity"]) for s in slots if s["kind"] == "fixed"}
@@ -106,12 +110,14 @@ def create_weekly_plan_json(ctx, args):
     schedule = ctx.read("schedule/current.json")
     projects = ctx.read("projects/projects.json", {}) or {}
     plan_modules = {}
-    for pid in projects:
+    for pid in (() if ctx.params.get("project_blocks_only") else projects):
         plan = ctx.read(f"projects/plans/{pid}.json")
         if plan:
             plan_modules[pid] = {m["id"]: m for m in plan["modules"]}
     old = {str(m): store.read_json(f"weekly_plans/{m}.json") for m in schedule_io.horizon_weeks(ctx.plan_start)}
-    files = schedule_io.build_weekly_plans(schedule, args["assignments"], ctx.plan_start, projects, plan_modules, old)
+    files = schedule_io.build_weekly_plans(schedule, args["assignments"], ctx.plan_start, projects, plan_modules, old,
+                                           include_unplanned=bool(ctx.params.get("web_history")),
+                                           hobbies=ctx.context["user"]["self_reported"].get("hobbies", []))
     for rel, obj in files.items():
         if ctx.params.get("web_history"):
             carryover = {t["carryover_id"]: t for t in ctx.params.get("leftovers", [])}
@@ -144,14 +150,35 @@ def create_todo(ctx, args):
     slots = {e["slot_id"]: e for e in plan["days"][str(ctx.day)]}
     prev = store.read_json(f"todos/{ctx.day}.json") or {}
     kept = [t for t in prev.get("items", []) if t.get("completed") or
-            (ctx.params.get("web_history") and t.get("source") == "user_added")]
+            (ctx.params.get("web_history") and (t.get("source") == "user_added" or t.get("deleted")))]
+    existing_slots = {t.get("plan_slot_id") for t in kept if t.get("plan_slot_id")}
+    web_history = ctx.params.get("web_history")
+    if web_history:
+        # The planner can elaborate work, while the weekly plan owns the timing and routine labels.
+        items = [item for item in items if item.get("plan_slot_id") is None
+                 or slots.get(item["plan_slot_id"], {}).get("kind") == "work"]
+        represented = {item.get("plan_slot_id") for item in items} | existing_slots
+        items.extend({"details": entry["task"], "priority": "medium",
+                      "time_slot": f"{entry['start']}-{entry['end']}", "plan_slot_id": uid}
+                     for uid, entry in slots.items() if entry["kind"] != "misc" and uid not in represented)
     n = max([int(t["id"][1:]) for t in kept if t["id"][1:].isdigit() and t["id"].startswith("T")] + [0])
     new = []
     for it in items:
-        n += 1
+        if it.get("plan_slot_id") in existing_slots:
+            continue
         link = slots.get(it["plan_slot_id"]) or {}
+        source = "generated"
+        if web_history and link:
+            it = {**it, "time_slot": f"{link['start']}-{link['end']}"}
+            if link["kind"] in ("fixed", "free"):
+                it.update(details=link["task"], priority="low")
+                source = "schedule_slot"
+            elif link.get("project_id"):
+                it["details"] = link["task"]
+            existing_slots.add(it["plan_slot_id"])
+        n += 1
         new.append({"id": f"T{n}", **it, "completed": False,
-                    "project_id": link.get("project_id"), "module_id": link.get("module_id"), "source": "generated"})
+                    "project_id": link.get("project_id"), "module_id": link.get("module_id"), "source": source})
     # The weekly plan never fills misc slots, so add one todo item per misc slot today,
     # telling the user they have a 20-minute slot for small tasks. Skip it if a finished one was kept above.
     done_slots = {t.get("plan_slot_id") for t in kept}
@@ -211,11 +238,17 @@ def add_project_plan(ctx, args):
 # ============================================================================ synthesis
 @tool("update_user_traits",
       "Save learned user traits. preferences, productivity_patterns, traits = lists of short strings (merge with the previous ones you were given).",
-      {"preferences": ("list", True), "productivity_patterns": ("list", True), "traits": ("list", True)})
+      {"preferences": ("list", True), "productivity_patterns": ("list", True), "traits": ("list", True),
+       "project_work_style": ("list", False)})
 @_wrap_validation
 def update_user_traits(ctx, args):
     traits = ctx.read("traits.json", {"self_reported": {}, "learned": {}})
+    previous_style = traits.get("learned", {}).get("project_work_style", [])
+    if ctx.params.get("new_project_references") and "project_work_style" not in args:
+        raise ToolValidationError("Include project_work_style, using an empty list if there are no supported new observations.")
+    added = validate_str_list("project_work_style", args.get("project_work_style", [])) if ctx.params.get("new_project_references") else []
     traits["learned"] = {k: validate_str_list(k, args[k]) for k in ("preferences", "productivity_patterns", "traits")}
+    traits["learned"]["project_work_style"] = list(dict.fromkeys([*previous_style, *added]))
     traits["learned"]["updated_on"] = str(ctx.day)
     ctx.staging.write_json("traits.json", traits)
     return {"saved": True}
@@ -226,6 +259,9 @@ def update_user_traits(ctx, args):
       {"project_id": ("str", True), "reason": ("str", True), "replace_project_id": ("str", False)})
 @_wrap_validation
 def save_project_reference(ctx, args):
+    from config import CFG
+    if CFG.daily_ai_action_budget is not None:
+        raise ToolValidationError("Reference selection happens after project deletion consent.")
     pid = args["project_id"]
     plan = ctx.read(f"projects/plans/{pid}.json")
     log = (store.read_json("projects/time_log.json", {}) or {}).get(pid)
@@ -233,7 +269,6 @@ def save_project_reference(ctx, args):
         raise ToolValidationError(f"'{pid}' has no plan or no tracked work time, so it cannot be a pace reference")
     refs = ctx.read("projects/references.json", []) or []
     refs = [r for r in refs if r["project_id"] != pid]
-    from config import CFG
     if len(refs) >= CFG.max_references:
         rep = args.get("replace_project_id")
         if rep not in [r["project_id"] for r in refs]:

@@ -35,6 +35,8 @@ class Limits:
 
     # ---- checks (raise LimitReached with a friendly message) ----
     def check(self, kind: str, reason: str = "") -> None:
+        if CFG.daily_ai_action_budget is not None:
+            return
         if self.d["failed"].get(kind, 0) >= CFG.max_failed_attempts_per_kind:
             raise LimitReached(f"'{kind}' failed {CFG.max_failed_attempts_per_kind} times today, so I'm pausing it. {RESET_NOTE}")
         if kind == "schedule" and self.d["schedules"] >= CFG.max_schedules_per_day:
@@ -68,6 +70,14 @@ class Limits:
     def record_llm_call(self) -> None:
         self._load()
         self.d["llm_calls"] += 1
+        self._save()
+
+    def remaining_ai_actions(self) -> int:
+        return max(0, CFG.daily_ai_action_budget - self.d.get("ai_actions", 0))
+
+    def record_ai_action(self) -> None:
+        self._load()
+        self.d["ai_actions"] = self.d.get("ai_actions", 0) + 1
         self._save()
 
     # ---- weekly-plan pause (after manual edits to schedule / plans) ----

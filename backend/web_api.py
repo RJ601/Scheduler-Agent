@@ -3,23 +3,27 @@ import base64
 import json
 import shutil
 import sys
+from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path, PureWindowsPath
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
+import project_timing
 import retrieval
 from agents.scheduler_agent import CREATE_SCHEDULE, CREATE_WEEKLY_PLAN, SYNTHESIS
 from config import CFG, ROOT
 from core import clock, schedule_io, store
-from core.errors import ValidationError
+from core.controller import ActionResult
+from core.errors import AllFallbacksExhausted, LimitReached, ValidationError
+from core.limits import Limits, RESET_NOTE
 from core.llm_client import MockLLM
 from core.validation import to_min, validate_modules
 from orchestrator import App, _hours
 
-CFG.max_schedules_per_day = 2
-CFG.max_project_plans_per_day = CFG.max_project_plans_first_day = 1
+CFG.daily_ai_action_budget = 6
+CFG.max_references = 5
 CFG.plan_horizon_weeks = 1
 CFG.weekly_plan_caps.update(web_generate=1, web_revision=1, web_rollover=1)
 CFG.token_file = CFG.data_dir / "classroom-token.json"
@@ -48,17 +52,28 @@ def effective_day(timestamp=None):
     return local.date() - timedelta(days=local.strftime("%H:%M") < refresh)
 
 
+def review_due_at(day, now):
+    refresh = retrieval.get_user_traits()["self_reported"].get("refreshTime", "00:00")
+    return datetime.combine(day, datetime.strptime(refresh, "%H:%M").time(), tzinfo=now.tzinfo) + timedelta(hours=1)
+
+
 def profile(app, body):
     slots = body.get("slots", [])
     require(isinstance(slots, list) and all(isinstance(s, dict) and s.get("type") in ("course", "job") for s in slots),
             "Enter a list of course or work slots.")
+    expanded = []
+    for slot in slots:
+        days = slot.get("repeat_days") if slot.get("recurring") else [slot.get("day")]
+        require(isinstance(days, list) and days and all(day in schedule_io.DAYS for day in days)
+                and len(days) == len(set(days)), "Select the days this slot repeats.")
+        expanded.extend({**slot, "day": day} for day in days)
     normalized = schedule_io.validate_slots([
         {"day": s.get("day"), "start": s.get("start"), "end": s.get("end"),
-         "activity": s.get("name"), "kind": "fixed"} for s in slots
-    ]) if slots else []
+         "activity": s.get("name"), "kind": "fixed"} for s in expanded
+    ]) if expanded else []
     refresh = body.get("refreshTime", "00:00")
     to_min(refresh)
-    job_times = {(s["day"], s["start"]) for s in slots if s["type"] == "job"}
+    job_times = {(s["day"], s["start"]) for s in expanded if s["type"] == "job"}
     commitments = [{"name": s["activity"], "day": s["day"], "start": s["start"], "end": s["end"]}
                    for s in normalized]
     settings = {
@@ -112,11 +127,15 @@ def schedule(app, method, body):
     old = store.read_json(rel)
     if method == "get":
         return {"data": old or template_schedule(), "sample": old is None,
-                "canRevise": bool(old) and old.get("revised_on") != str(clock.today())}
+                "canRevise": bool(old) and remaining_ai_actions() > 0}
     if method == "edit":
         baseline = old or template_schedule()
         rows = body["slots"]
         slots = schedule_io.validate_slots(rows) if rows else []
+        repeat_ids = {schedule_key(row): row["repeat_id"] for row in rows if row.get("repeat_id")}
+        for row in slots:
+            if schedule_key(row) in repeat_ids:
+                row["repeat_id"] = repeat_ids[schedule_key(row)]
         identities = {schedule_key(row): row.get("original_id", schedule_key(row)) for row in rows}
         changes = slot_edit_history(baseline["slots"],
                                     [(identities[schedule_key(row)], row) for row in slots], schedule_key)
@@ -128,11 +147,11 @@ def schedule(app, method, body):
         return schedule(app, "get", {})
     revise = method == "revise"
     require(bool(old) == revise, "Generate your schedule first." if revise else "Your schedule already exists.")
-    require(not revise or old.get("revised_on") != str(clock.today()), "You can reschedule once per day.")
-    result(app._run("schedule", CREATE_SCHEDULE, {
-        "source": "revision" if revise else "generated", "reschedule": revise,
-        "feedback": str(body.get("feedback", "")), "web_history": True,
-    }))
+    with user_ai_action():
+        result(app._run("schedule", CREATE_SCHEDULE, {
+            "source": "revision" if revise else "generated", "reschedule": revise,
+            "feedback": str(body.get("feedback", "")), "web_history": True,
+        }))
     return schedule(app, "get", {})
 
 
@@ -142,7 +161,7 @@ def weekly(app, method, body):
     old = store.read_json(rel)
     if method == "get":
         return {"data": old or template_week(day), "sample": old is None,
-                "canRevise": bool(old) and not old.get("user_revision")}
+                "canRevise": bool(old) and remaining_ai_actions() > 0}
     if method == "edit":
         baseline = old or template_week(day)
         require(body.get("week_start", baseline["week_start"]) == baseline["week_start"],
@@ -169,7 +188,13 @@ def weekly(app, method, body):
                                "start": begins, "end": ends, "activity": task, "kind": kind})
             entry = {**previous, "slot_id": f"{target}@{begins}", "start": begins, "end": ends,
                      "kind": kind, "task": task, "details": details}
+            if row.get("repeat_id"):
+                entry["repeat_id"] = row["repeat_id"]
+            elif "repeat_id" in row:
+                entry.pop("repeat_id", None)
             if entry != previous:
+                if any(entry.get(key) != previous.get(key) for key in ("slot_id", "start", "end")):
+                    entry.pop("scheduled_date", None)
                 entry.update(activity=previous.get("activity", task), generic=False, modified_by_user=True)
                 if kind != "work" or (previous and task != previous.get("task")):
                     entry.update(project_id=None, module_id=None)
@@ -189,45 +214,72 @@ def weekly(app, method, body):
         require(retrieval.get_current_schedule(), "Save or generate a schedule first.")
         revise = method == "revise"
         require(bool(old) == revise, "Generate your plan first." if revise else "Your weekly plan already exists.")
-        require(not revise or not old.get("user_revision"), "This week's AI revision has already been used.")
         reason = "web_revision" if revise else "web_generate"
-        result(make_plan(app, reason, day, (old or {}).get("unscheduled"), feedback=str(body.get("feedback", ""))))
+        with user_ai_action():
+            result(make_plan(app, reason, day, (old or {}).get("unscheduled"), feedback=str(body.get("feedback", ""))))
         app._set_state(web_weekly_enabled=True)
     return weekly(app, "get", {})
 
 
 def make_plan(app, reason, day, leftovers=None, feedback="", todo_review=None):
+    try:
+        estimated = project_timing.project_estimates(app)
+    except (AllFallbacksExhausted, LimitReached) as error:
+        return ActionResult(False, "blocked", str(error))
     carryover = []
     seen = set()
+    project_titles = {project["id"]: project["title"] for project in estimated}
     for task in leftovers or []:
+        if task.get("project_id") in project_titles:
+            task = {**task, "module_id": None, "details": project_titles[task["project_id"]]}
         key = (task.get("project_id"), task.get("module_id"), task["details"].strip().casefold())
         if key not in seen:
             carryover.append({**task, "carryover_id": f"carry-{len(carryover) + 1}"})
             seen.add(key)
-    return app._run("weekly_plan", CREATE_WEEKLY_PLAN, {
+    outcome = app._run("weekly_plan", CREATE_WEEKLY_PLAN, {
         "plan_from": str(day), "reason": reason, "leftovers": carryover,
         "feedback": feedback, "web_history": True, "todo_review": todo_review,
+        "project_blocks_only": True, "project_estimates": estimated,
     }, reason)
+    if outcome.ok:
+        try:
+            project_timing.map_modules(app, day)
+        except (AllFallbacksExhausted, LimitReached):
+            outcome.message += " Module mapping is pending."
+    return outcome
 
 
 def todos(app, method, body):
     day = effective_day()
+    if method == "task_project":
+        todo = store.read_json(f"todos/{day}.json") or {}
+        task = next((item for item in todo.get("items", []) if item["id"] == body.get("id") and not item.get("deleted")), None)
+        project = retrieval.get_projects().get(task.get("project_id")) if task else None
+        if not project:
+            return None
+        pid = project["id"]
+        plan = retrieval.get_project_plan(pid) or {}
+        module = next((m for m in plan.get("modules", []) if m["id"] == task.get("module_id")), None)
+        files = project_attachments(project, CFG.data_dir)
+        return {"id": pid, "title": project["title"], "details": project.get("text", ""), "deadline": project["deadline"],
+                "module": module, "attachments": [{"index": i, "name": f["name"]} for i, f in enumerate(files)]}
     rel = f"todos/{day}.json"
     data = store.read_json(rel)
-    if method == "get":
-        data = data or {}
-        showing_sample = not data.get("generated_at")
-        examples = ([{**t, "sample": True} for t in sample("todos/2026-11-11.json")["items"]]
-                    if showing_sample else [])
-        return {**data, "date": str(day), "sample": showing_sample,
-                "items": [t for t in [*examples, *data.get("items", [])] if not t.get("deleted")]}
-    if method == "generate":
-        if not data or not data.get("generated_at"):
-            make_todo(app, day)
-        app._set_state(web_todo_enabled=True)
-        return todos(app, "get", {})
     data = data or {"date": str(day), "original": [], "items": []}
-    item = next((t for t in data["items"] if t["id"] == body.get("id") and not t.get("deleted")), None)
+    entries = (retrieval.get_this_week_plan(day) or {}).get("days", {}).get(str(day))
+    showing_sample = not data.get("generated_at") and not data["items"]
+    overrides = data.get("sample_overrides", {})
+    examples = ([{**task, **overrides.get(task["id"], {}), "sample": True}
+                 for task in sample("todos/2026-11-11.json")["items"]] if showing_sample else [])
+    if method == "get":
+        return {**data, "date": str(day),
+                "sample": any(not task.get("deleted") for task in examples),
+                "items": [task for task in [*examples, *data["items"]] if not task.get("deleted")]}
+    if method in ("generate", "refresh"):
+        require(entries is not None, "Generate a weekly plan covering this day first.")
+        make_todo(app, day)
+        return todos(app, "get", {})
+    item = next((t for t in [*data["items"], *examples] if t["id"] == body.get("id") and not t.get("deleted")), None)
     if method == "add":
         item = {"id": "U" + uuid4().hex, "source": "user_added", "completed": False,
                 "priority": "medium", "time_slot": None, "added_at": clock.stamp()}
@@ -246,28 +298,67 @@ def todos(app, method, body):
             require(body["priority"] in ("low", "medium", "high"), "Select a priority.")
             item["priority"] = body["priority"]
         if "time_slot" in body:
-            if body["time_slot"]:
-                times = [to_min(part) for part in body["time_slot"].split("-")]
-                require(len(times) == 1 or (len(times) == 2 and times[0] != times[1]), "Start and end must be different.")
+            time_range(body["time_slot"])
+            if body["time_slot"] != item.get("time_slot"):
+                require(not any(other["id"] != item["id"] and not other.get("deleted")
+                                and times_overlap(body["time_slot"], other.get("time_slot"))
+                                for other in [*data["items"], *examples]),
+                        "This time overlaps with an existing task. Choose a different time.")
             item["time_slot"] = body["time_slot"]
         if isinstance(body.get("completed"), bool):
             item["completed"] = body["completed"]
         if method == "edit":
             item.update(edited_by_user=True, edited_at=clock.stamp())
+    if item.get("sample"):
+        data.setdefault("sample_overrides", {})[item["id"]] = item
     store.write_json(rel, data)
     return item
 
 
+def time_range(value):
+    if not value:
+        return None
+    require(isinstance(value, str), "Enter a valid task time.")
+    times = [to_min(part) for part in value.split("-")]
+    require(len(times) == 1 or (len(times) == 2 and times[0] != times[1]),
+            "Start and end must be different.")
+    start = times[0]
+    end = times[1] if len(times) == 2 else start + 1
+    return start, end if end > start else end + 1440
+
+
+def times_overlap(first, second):
+    a, b = time_range(first), time_range(second)
+    return bool(a and b and any(a[0] < b[1] + offset and b[0] + offset < a[1]
+                                for offset in (-1440, 0, 1440)))
+
+
 def make_todo(app, day):
-    previous = CFG.fake_today
-    CFG.fake_today = day
-    try:
-        plan = retrieval.get_this_week_plan()
-        require(plan and str(day) in plan["days"], "Generate a weekly plan covering this day first.")
-        from agents.scheduler_agent import CREATE_TODO
-        result(app._run("todo", CREATE_TODO, {"reason": "daily", "web_history": True}))
-    finally:
-        CFG.fake_today = previous
+    entries = (retrieval.get_this_week_plan(day) or {}).get("days", {}).get(str(day))
+    require(entries is not None, "Generate a weekly plan covering this day first.")
+    path = f"todos/{day}.json"
+    previous = store.read_json(path) or {}
+    kept = [task for task in previous.get("items", [])
+            if task.get("deleted") or task.get("completed") or task.get("source") == "user_added"
+            or task.get("edited_by_user")]
+    occupied = [task for task in kept if not task.get("deleted")]
+    new = []
+    for entry in entries:
+        uid = entry["slot_id"]
+        time = f"{entry['start']}-{entry['end']}"
+        if any(times_overlap(time, task.get("time_slot")) for task in occupied):
+            continue
+        kind = entry["kind"]
+        new.append({"id": "T" + uuid4().hex, "details": entry["task"], "time_slot": time,
+                    "priority": "medium" if kind == "work" else "low", "completed": False,
+                    "source": {"misc": "misc_slot", "work": "generated"}.get(kind, "schedule_slot"),
+                    "plan_slot_id": uid, "project_id": entry.get("project_id"), "module_id": entry.get("module_id")})
+    kept_ids = {task["id"] for task in kept}
+    original = [task for task in previous.get("original", []) if task["id"] in kept_ids]
+    store.write_json(path, {**previous, "date": str(day), "generated_at": clock.stamp(),
+                           "revision": previous.get("revision", 0) + 1, "plan_slots": entries,
+                           "original": [*original, *new],
+                           "items": sorted(kept + new, key=lambda task: task.get("time_slot") or "")})
 
 
 def save_attachment(pid, upload):
@@ -303,6 +394,89 @@ def project_attachments(project, directory):
     return [{"name": name, "path": str(path)} for path, name in found.items()]
 
 
+def remaining_ai_actions():
+    return Limits(clock.now().date()).remaining_ai_actions()
+
+
+@contextmanager
+def user_ai_action():
+    """Use one allowance after a requested action succeeds, on its start date."""
+    limits = Limits(clock.now().date())
+    require(limits.remaining_ai_actions() > 0,
+            f"All {CFG.daily_ai_action_budget} AI actions have been used today. {RESET_NOTE}")
+    yield
+    limits.record_ai_action()
+
+
+def deletion_available_on(project):
+    return (date.fromisoformat(project["deadline"]) + timedelta(days=CFG.plan_delete_grace_days)
+            if project.get("deadline") else None)
+
+
+def queue_project_reference(project, plan):
+    if not plan or not plan.get("modules"):
+        return
+    pid = project["id"]
+    log = store.read_json("projects/time_log.json", {}).get(pid, {})
+    record = {"project_id": pid, "title": project["title"], "description": project.get("text", ""),
+              "deadline": project.get("deadline"), "completed": bool(project.get("completed")),
+              "modules": plan["modules"], "planned_hours": plan.get("total_hours"),
+              "actual_hours": log.get("hours"), "actual_days": len(log.get("dates", [])), "analyzed": False}
+    store.write_json(f"projects/reference_queue/{pid}.json", record)
+
+
+def review_project_references(app):
+    for filename in store.list_files("projects/reference_queue"):
+        rel = f"projects/reference_queue/{filename}"
+        candidate = store.read_json(rel)
+        if candidate["project_id"] in retrieval.get_projects():
+            continue  # deletion did not commit
+        references = retrieval.get_project_references()
+        ids = {ref["project_id"] for ref in references}
+        if candidate["project_id"] in ids:
+            store.data_path(rel).unlink(missing_ok=True)
+            continue
+        if not gemini_reachable(app):
+            return
+        full = len(references) >= CFG.max_references
+
+        def validate(reply):
+            require(isinstance(reply, dict) and isinstance(reply.get("keep"), bool), "Return a boolean keep decision.")
+            if reply["keep"]:
+                replace = reply.get("replace_project_id")
+                require(replace in ids if full and isinstance(replace, str) else not full and replace is None,
+                        "At capacity, name one existing reference ID to replace. Otherwise use null.")
+            return reply
+
+        prompt = ("Decide whether this removed project is worth keeping as a planning reference compared with existing "
+                  "references. Prefer informative examples of module choices, interests and work pace. If full and the "
+                  "candidate is better, name the ID of one existing reference to replace. Otherwise discard the candidate. "
+                  "Return JSON with keep (boolean), reason (string), replace_project_id (existing ID or null).\nCONTEXT_JSON: "
+                  + json.dumps({"candidate": candidate, "references": references, "capacity": CFG.max_references}))
+        try:
+            decision = app.llm.generate_json(prompt, validator=validate, task="reference_decision")
+        except (LimitReached, AllFallbacksExhausted):
+            return
+        if decision["keep"]:
+            references = [ref for ref in references if ref["project_id"] != decision.get("replace_project_id")]
+            store.write_json("projects/references.json", [*references, {**candidate, "saved_at": clock.stamp(),
+                             "reason": str(decision.get("reason", ""))}])
+        store.data_path(rel).unlink(missing_ok=True)
+
+
+def refresh_after_project_plan(app, project_id):
+    day = effective_day()
+    if not retrieval.get_this_week_plan(day):
+        return "Modules saved with estimated hours. Generate a weekly plan to schedule them."
+    try:
+        mapped = project_timing.map_modules(app, day, project_id)
+    except (AllFallbacksExhausted, LimitReached) as error:
+        return "Modules saved. Mapping to weekly slots is pending: " + str(error)
+    if not mapped:
+        return "Modules saved. There are no available weekly slots for this project. Add a slot through a weekly plan revision to schedule them."
+    return "Modules and weekly plan updated."
+
+
 def projects(app, method, body):
     rel = "projects/projects.json"
     records = retrieval.get_projects()
@@ -311,7 +485,9 @@ def projects(app, method, body):
     if method == "list":
         fields = ("id", "title", "deadline", "source", "status", "archived", "completed")
         if records:
-            return sorted([{k: p.get(k) for k in fields} for p in records.values()],
+            return sorted([{**{k: p.get(k) for k in fields},
+                            "review_deletion": bool((eligible := deletion_available_on(p)) and clock.today() >= eligible)}
+                           for p in records.values()],
                           key=lambda p: (bool(p["archived"]), p["deadline"] or "9999"))
         samples = [p for p in sample(rel).values() if p.get("source") == "gcr"]
         samples.sort(key=lambda p: (p["status"] == "planned", p.get("deadline") or ""), reverse=True)
@@ -348,24 +524,29 @@ def projects(app, method, body):
         plan = json.loads(plan_path.read_text(encoding="utf-8-sig")) if plan_path.is_file() else None
         if is_sample:
             plan = store.read_json(f"projects/sample_modules/{pid}.json", plan)
-        return {"project": {**{k: v for k, v in project.items() if k != "attachments"}, "sample": is_sample},
-                "plan": plan, "attachments": [{"index": i, "name": f["name"]} for i, f in enumerate(files)]}
+        eligible_on = deletion_available_on(project)
+        return {"project": {**{k: v for k, v in project.items() if k != "attachments"}, "sample": is_sample,
+                            "deletion_available_on": str(eligible_on) if eligible_on else None,
+                            "can_delete": not is_sample and (not eligible_on or clock.today() >= eligible_on)},
+                "plan": plan, "module_slots": project_timing.module_slots(pid, effective_day()) if not is_sample else {},
+                "attachments": [{"index": i, "name": f["name"]} for i, f in enumerate(files)]}
     if method in ("add", "edit"):
         title = str(body.get("title", "")).strip()
         require(title, "Enter the project name.")
         deadline = date.fromisoformat(body["deadline"]).isoformat() if body.get("deadline") else None
-        require(deadline or method == "edit", "Select a deadline.")
         upload = save_attachment(pid, body.get("upload"))
         if upload:
             project.setdefault("attachments", []).append(upload)
         project.update(title=title, deadline=deadline, text=str(body.get("text", "")),
                        completed=bool(body.get("completed")))
         project["status"] = ("completed" if project["completed"] else
-                             "planned" if store.exists(plan_file) else "unplanned")
+                             "planned" if (store.read_json(plan_file) or {}).get("modules") else "unplanned")
     elif method == "generate":
         require(not project.get("archived") and project["status"] == "unplanned", "This project is already planned or inactive.")
-        result(app._plan_ai(pid))
-        return projects(app, "get", body)
+        with user_ai_action():
+            result(app._plan_ai(pid))
+        notice = refresh_after_project_plan(app, pid)
+        return {**projects(app, "get", body), "notice": notice}
     elif method == "modules":
         modules = validate_modules(body["modules"]) if body["modules"] else []
         plan = {"project_id": pid, "modules": modules, "created_by": "user",
@@ -373,6 +554,9 @@ def projects(app, method, body):
         if is_sample:
             store.write_json(f"projects/sample_modules/{pid}.json", plan)
             return projects(app, "get", {"id": pid, "sample": True})
+        previous_plan = retrieval.get_project_plan(pid) or {}
+        if previous_plan.get("created_by") == "ai" or previous_plan.get("ai_mapping_enabled"):
+            plan["ai_mapping_enabled"] = True
         store.write_json(plan_file, plan)
         if not project.get("completed"):
             project["status"] = "planned" if modules else "unplanned"
@@ -380,14 +564,15 @@ def projects(app, method, body):
         project["archived"] = not project.get("archived", False)
     elif method == "delete":
         require(body.get("consent") is True, "Confirm permanent deletion.")
-        require(project.get("archived"), "Archive this project first.")
-        cutoff = clock.today() - timedelta(days=CFG.plan_delete_grace_days)
-        require(project.get("completed") or not project["deadline"] or date.fromisoformat(project["deadline"]) <= cutoff,
-                "Unfinished projects with a deadline are kept until two weeks after it.")
+        eligible_on = deletion_available_on(project)
+        require(not eligible_on or clock.today() >= eligible_on,
+                f"This project is retained until {eligible_on}, two weeks past the deadline.")
+        queue_project_reference(project, retrieval.get_project_plan(pid))
         records.pop(pid)
         store.write_json(rel, records)
         store.data_path(plan_file).unlink(missing_ok=True)
         shutil.rmtree(store.data_path(f"attachments/{pid}"), ignore_errors=True)
+        review_project_references(app)
         return {"ok": True}
     store.write_json(rel, records)
     return projects(app, "get", {"id": pid})
@@ -404,14 +589,14 @@ def archive_todos(app, day):
         if archive and archive.get("processed"):
             continue
         todo = store.read_json(f"todos/{filename}")
+        if not todo.get("generated_at") and not todo["items"]:
+            continue
         final = [t for t in todo["items"] if not t.get("deleted")]
         diff = app._diff(todo.get("original", []), final)
-        leftovers = [t for t in final if not t.get("completed")]
-        needs_review = bool(leftovers or any(diff[k] for k in
-                            ("added_by_user", "deleted_by_user", "modified_by_user")))
+        leftovers = [t for t in final if not t.get("completed") and t.get("source") != "schedule_slot"]
         archive = {"date": str(closed), "original": todo.get("original", []),
                    "final": todo["items"], "diff": diff, "leftovers": leftovers,
-                   "processed": not needs_review or week_file(closed) != week_file(day)}
+                   "learned": bool((archive or {}).get("learned")), "processed": False}
         if archive != store.read_json(arc_rel):
             store.write_json(arc_rel, archive)
         if not archive["processed"]:
@@ -447,6 +632,8 @@ def unfinished(archives):
     leftovers = []
     for archive in reversed(archives):
         for task in archive["final"]:
+            if task.get("source") == "schedule_slot":
+                continue
             key = (task.get("project_id"), task.get("module_id"), task["details"].strip().casefold())
             if key not in seen and not (task.get("deleted") or task.get("completed")):
                 leftovers.append(task)
@@ -454,19 +641,15 @@ def unfinished(archives):
     return leftovers
 
 
-def roll_week(app, day, last_week, project_time):
+def roll_week(app, day, last_week):
     monday = clock.week_start(day)
     previous_plan = retrieval.get_week_plan(last_week)
     archives = [a for i in range(7)
                 if (a := store.read_json(f"todos/archive/{last_week + timedelta(days=i)}.json"))]
     if app._state().get("web_learning") != str(monday):
-        references = {r["project_id"] for r in retrieval.get_project_references()}
-        candidates = [{"project_id": p["id"], "title": p["title"], "actual_hours": project_time[p["id"]]["hours"],
-                       "planned_hours": (retrieval.get_project_plan(p["id"]) or {}).get("total_hours")}
-                      for p in retrieval.get_projects().values()
-                      if p.get("completed") and p["id"] in project_time and p["id"] not in references]
-        candidates = [c for c in candidates if c["actual_hours"] and c["planned_hours"]]
-        schedule = retrieval.get_current_schedule()
+        references = retrieval.get_project_references()
+        new_references = [ref for ref in references if not ref.get("analyzed")]
+        schedule = retrieval.get_current_schedule() or {}
         # Only the baseline entering the week and changes up through Sunday inform this synthesis.
         history = schedule.get("history", [])
         dated_history = [(effective_day(datetime.fromisoformat(timestamp)), v) for v in history
@@ -479,10 +662,14 @@ def roll_week(app, day, last_week, project_time):
             "summary": {"schedule": schedule, "plan": previous_plan.get("history") or [previous_plan],
                         "todos": [{k: v for k, v in archive.items() if k not in ("leftovers", "processed")}
                                   for archive in archives]},
-            "reference_candidates": candidates,
+            "new_project_references": new_references,
         })
         if not outcome.ok:
             return False
+        if new_references:
+            store.write_json("projects/references.json", [
+                ref if ref.get("analyzed") else {**ref, "analyzed": True, "analyzed_on": str(day)}
+                for ref in references])
         app._set_state(web_learning=str(monday))
     leftovers = [*unfinished(archives), *previous_plan.get("unscheduled", [])]
     represented = {t.get("plan_slot_id") for arc in archives for t in arc["final"]}
@@ -515,9 +702,12 @@ def gemini_reachable(app):
 
 def maintenance(app):
     """At the refresh cutoff, close the workday and roll the week after Sunday."""
-    day = effective_day()
+    now = clock.now()
+    day = effective_day(now)
     pending = archive_todos(app, day)
-    project_time = update_progress()
+    if now < review_due_at(day, now):
+        return {"ok": True, "deferred": True}
+    update_progress()
     monday = clock.week_start(day)
     previous_weeks = [date.fromisoformat(Path(name).stem) for name in store.list_files("weekly_plans")
                       if Path(name).stem < str(monday)]
@@ -527,30 +717,40 @@ def maintenance(app):
     state = app._state()
     rollover_due = bool(previous_weeks and (state.get("web_weekly_enabled") or state.get("web_todo_enabled") or already_used_ai)
                         and state.get("web_rollover") != str(monday))
-    current_plan = retrieval.get_this_week_plan(day)
-    replan_due = bool(pending and current_plan and (state.get("web_weekly_enabled") or state.get("web_todo_enabled")))
-    todo = store.read_json(f"todos/{day}.json")
-    todo_due = bool(state.get("web_todo_enabled") and not (todo and todo.get("generated_at"))
-                    and current_plan and str(day) in current_plan["days"])
-    if (rollover_due or replan_due or todo_due) and not gemini_reachable(app):
+    ai_enabled = bool(state.get("web_weekly_enabled") or state.get("web_todo_enabled"))
+    replan_due = bool(pending and ai_enabled)
+    if (rollover_due or replan_due) and not gemini_reachable(app):
         return {"ok": True, "deferred": True}
     if rollover_due:
-        if not roll_week(app, day, max(previous_weeks), project_time):
+        if not roll_week(app, day, max(previous_weeks)):
             return {"ok": False}
-    if replan_due:
-        archives = [data for _, data in pending]
-        current_plan = retrieval.get_this_week_plan(day)
+    if rollover_due:
+        last_week = max(previous_weeks)
+        reviewed = [(rel, arc) for rel, arc in pending
+                    if last_week <= date.fromisoformat(arc["date"]) < last_week + timedelta(days=7)]
+        for rel, archive in reviewed:
+            store.write_json(rel, {**archive, "processed": True})
+        pending = [(rel, arc) for rel, arc in pending if (rel, arc) not in reviewed]
+    if pending and ai_enabled:
+        unlearned = [(rel, arc) for rel, arc in pending if not arc.get("learned")]
+        if unlearned:
+            outcome = app._run("synthesis", SYNTHESIS, {
+                "summary": {"period": "daily", "todos": [arc for _, arc in unlearned]},
+            })
+            if not outcome.ok:
+                return {"ok": False}
+            for rel, archive in unlearned:
+                archive["learned"] = True
+                store.write_json(rel, archive)
+        archives = [archive for _, archive in pending]
+        current_plan = retrieval.get_this_week_plan(day) or {}
         leftovers = [*unfinished(archives), *current_plan.get("unscheduled", [])]
         outcome = make_plan(app, "end_of_day_diff", day, leftovers, todo_review=archives)
         if not outcome.ok:
             return {"ok": False}
         for rel, archive in pending:
             store.write_json(rel, {**archive, "processed": True})
-    if app._state().get("web_todo_enabled"):
-        todo = store.read_json(f"todos/{day}.json")
-        plan = retrieval.get_this_week_plan(day)
-        if not (todo and todo.get("generated_at")) and plan and str(day) in plan["days"]:
-            make_todo(app, day)
+    review_project_references(app)
     return {"ok": True}
 
 
@@ -562,6 +762,8 @@ def main():
         return profile(app, body) if method == "save" else retrieval.get_user_traits()["self_reported"]
     if group == "maintenance":
         return maintenance(app)
+    if group == "budget":
+        return {"remaining": remaining_ai_actions(), "total": CFG.daily_ai_action_budget}
     return {"schedule": schedule, "weekly": weekly, "todos": todos, "projects": projects}[group](app, method, body)
 
 

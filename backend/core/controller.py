@@ -25,7 +25,7 @@ from typing import Any, Callable
 
 from config import CFG
 from core import clock, prompts, store, tools as tool_registry
-from core.errors import (ActionAborted, AllFallbacksExhausted, StalePreconditionError, ToolError,
+from core.errors import (ActionAborted, AllFallbacksExhausted, LimitReached, StalePreconditionError, ToolError,
                          ToolValidationError, ValidationError)
 from core.memory import EpisodicMemory, WorkingMemory
 from core.validation import validate_agent_step
@@ -95,6 +95,10 @@ class ActionController:
             message = self._loop(spec, ctx)
             ctx.staging.commit()            # only reached after a VERIFIED close
             status, ok = "completed", True
+        except LimitReached as e:
+            ctx.staging.discard()
+            message = str(e)
+            ctx.memory.add("aborted", reason="daily_llm_budget")
         except ActionAborted as a:
             ctx.staging.discard()           # incomplete work is never saved
             message = a.user_message
@@ -136,10 +140,16 @@ class ActionController:
                     return step.get("message") or "Done."
                 raise ActionAborted("close_rejected", f"I couldn't finish this task ({reason}). Nothing was saved.")
 
-            self._run_tool(spec, ctx, step)
+            saved = self._run_tool(spec, ctx, step)
+            if ctx.params.get("project_blocks_only") and step["tool"] == "create_weekly_plan_json" and saved:
+                ok, reason = spec.verify(ctx)
+                wm.add("close_check", ok=ok, reason=reason)
+                if ok:
+                    return "Weekly project blocks saved."
+                raise ActionAborted("close_rejected", f"I couldn't finish this task ({reason}). Nothing was saved.")
 
     # ------------------------------------------------------------------ one tool call
-    def _run_tool(self, spec: ActionSpec, ctx: ActionContext, step: dict) -> None:
+    def _run_tool(self, spec: ActionSpec, ctx: ActionContext, step: dict) -> bool:
         wm = ctx.memory
         name, args = step["tool"], step["args"]
         if wm.tool_calls >= CFG.max_tool_calls_per_action:
@@ -164,6 +174,7 @@ class ActionController:
         except (ToolError, ValidationError) as e:  # tool-level failure: tell the LLM, it may retry (within limits)
             result = {"ok": False, "error": str(e)}
         wm.add("tool_result", tool=name, result=result)
+        return result["ok"]
 
     def _validate_tool(self, spec: ActionSpec, name: str, args: dict):
         if name not in tool_registry.REGISTRY:

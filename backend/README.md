@@ -59,7 +59,11 @@ connected Google account. For the first sync, put the Google Desktop OAuth clien
 file at `backend/credentials.json` and finish the Google sign-in in the browser
 opened on the machine running the backend. Each app account gets its own Google
 connection. Syncing imports deadlines and materials. **Start with AI** generates
-modules for the project you select, with one successful generation per day.
+modules only for the selected project. Classroom sync uses no Gemini calls.
+The web and installed app share a per-account allowance of six Gemini requests
+each calendar day in Karachi time, including retries and automatic planning.
+After the two-week retention period, you can consent to delete a project.
+Gemini can retain up to five project summaries for weekly work-style learning.
 
 Keep the backend running for automatic refresh. The configured daily cutoff uses
 Karachi time. At the cutoff after Sunday, the backend analyzes the closed week,
@@ -171,7 +175,7 @@ Always use the same `--data-dir` for every command (or none), because approvals,
 - The LLM only fills *work* slots; fixed/free slots are copied by code, so dates, overlaps and deadlines are validated in code.
 - `core/limits.py`: 3 schedules/day, 2 project plans/day (5 on day one), weekly-plan caps per reason (config.py).
 
-## Choices I made where the plan was ambiguous (all adjustable in `config.py`)
+## Python CLI planning defaults (adjustable in `config.py`)
 - References: the Note says max **3**, the retrieval list says 5. I used 3.
 - User template costs no generation, so AI generations are always max 3 per day (1+2, or 3 after a template).
 - After a weekly plan exists today, a manual schedule/project-plan edit pauses weekly planning until tomorrow (stale flag rebuilds it then). An AI reschedule is also blocked while paused.

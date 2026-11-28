@@ -3,6 +3,7 @@ import { Sparkles } from "lucide-react";
 import Workspace from "../components/Workspace";
 import { DAYS } from "./CommitmentsPage";
 import { api } from "../api";
+import RepeatDays from "../components/RepeatDays";
 
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
@@ -35,23 +36,25 @@ function SlotEditor({ slots, setSlots, days, selectedDay, weekly }) {
     ["day", "Day", days], ["start", "Starts", "time"], ["end", "Ends", "time"],
     [name, weekly ? "Task" : "Activity", "text"], ["kind", "Type", ["fixed", "work", "free", "misc"]],
   ];
-  const change = (index, key, value) =>
-    setSlots(slots.map((slot, i) => i === index ? { ...slot, [key]: value } : slot));
+  const change = (index, fields) =>
+    setSlots(slots.map((slot, i) => i === index ? { ...slot, ...fields } : slot));
 
   return <div className="planner-form">
     <p className="status">For overnight slots, enter the day the slot starts and the time it ends the next morning.</p>
-    {slots.map((slot, index) => slot.day === selectedDay && <div className="planner-slot" key={slot.editorKey}>
+    {slots.map((slot, index) => (slot.day === selectedDay || (slot.recurring && slot.repeat_days.includes(selectedDay))) && <div className="planner-slot" key={slot.editorKey}>
       <div className="planner-row">
-        {fields.map(([key, label, values]) => <label key={key}>{label}
+        {fields.filter(([key]) => key !== "day" || !slot.recurring).map(([key, label, values]) => <label key={key}>{label}
           {Array.isArray(values)
-            ? <select value={slot[key]} onChange={(e) => change(index, key, e.target.value)}>
+            ? <select value={slot[key]} onChange={(e) => change(index, { [key]: e.target.value })}>
                 {values.map((v) => <option key={v}>{v}</option>)}
               </select>
-            : <input required type={values} value={slot[key]} onChange={(e) => change(index, key, e.target.value)} />}
+            : <input required type={values} value={slot[key]} onChange={(e) => change(index, { [key]: e.target.value })} />}
         </label>)}
-        <button type="button" className="modal-btn" onClick={() => setSlots(slots.filter((_, i) => i !== index))}>Remove</button>
+        <button type="button" className="modal-btn" onClick={() => setSlots(slots.filter((_, i) => i !== index))}>{slot.recurring ? "Remove repeating slot" : "Remove"}</button>
       </div>
-      {weekly && <label>Details<textarea value={slot.details || ""} onChange={(e) => change(index, "details", e.target.value)} /></label>}
+      <RepeatDays slot={slot} options={days} labels={DAYS} activeDay={selectedDay}
+        onChange={(fields) => change(index, fields)} />
+      {weekly && <label>Details<textarea value={slot.details || ""} onChange={(e) => change(index, { details: e.target.value })} /></label>}
     </div>)}
     <button type="button" className="modal-btn" onClick={() => setSlots([...slots, {
       editorKey: crypto.randomUUID(), original_id: null, day: selectedDay, start: "", end: "",
@@ -114,28 +117,54 @@ export default function PlanningPage({ weekly = false }) {
 
   function edit() {
     setSaved(false);
-    setDraft(days.flatMap(([day, slots]) => slots.map((slot) => {
-      const originalId = weekly ? slot.slot_id : `${day}@${slot.start}`;
-      return { ...slot, day, original_id: originalId, editorKey: originalId };
-    })));
+    const rows = [];
+    const groups = new Map();
+    for (const [day, slots] of days) {
+      for (const slot of slots) {
+        const originalId = weekly ? slot.slot_id : `${day}@${slot.start}`;
+        const row = { ...slot, day, original_id: originalId, editorKey: originalId };
+        if (!slot.repeat_id) {
+          rows.push(row);
+          continue;
+        }
+        if (!groups.has(slot.repeat_id)) {
+          const group = { ...row, editorKey: slot.repeat_id, recurring: true, repeat_days: [], originals: {} };
+          groups.set(slot.repeat_id, group);
+          rows.push(group);
+        }
+        const group = groups.get(slot.repeat_id);
+        group.repeat_days.push(day);
+        group.originals[day] = originalId;
+      }
+    }
+    setDraft(rows);
   }
 
   function save(event) {
     event.preventDefault();
-    const incomplete = draft.find((slot) => !slot.start || !slot.end || !(weekly ? slot.task : slot.activity)?.trim());
+    const incomplete = draft.find((slot) => !slot.start || !slot.end || !(weekly ? slot.task : slot.activity)?.trim() ||
+      (slot.recurring && !slot.repeat_days.length));
     if (incomplete) {
-      setSelected(dayOptions.indexOf(incomplete.day));
-      setError("Fill in the name, start time, and end time for each slot.");
+      setSelected(dayOptions.indexOf(incomplete.repeat_days?.[0] || incomplete.day));
+      setError("Fill in the name and times for each slot and select days for repeating slots.");
       return;
     }
-    const rows = draft.map(({ editorKey, ...slot }) => slot);
+    const rows = draft.flatMap(({ editorKey, recurring, repeat_days, originals, ...slot }) => {
+      const targets = recurring ? repeat_days : [slot.day];
+      return targets.map((day, index) => ({
+        ...slot, day,
+        original_id: originals ? (originals[day] ?? null) :
+          (day === slot.day || (!targets.includes(slot.day) && index === 0) ? slot.original_id : null),
+        repeat_id: recurring ? editorKey : null,
+      }));
+    });
     send("PUT", endpoint, weekly ? { week_start: data.week_start, entries: rows } : { slots: rows });
   }
 
   return <Workspace title={title}>
     <div className="planner-heading">
       <div><h1>{title}</h1>
-        <p>{view?.sample ? "Sample overview · Edit or generate your own." :
+        <p>{view?.sample ? "" :
           weekly ? (data?.week_start ? `Week of ${data.week_start}` : "") : "Your recurring weekly timetable"}</p>
       </div>
       {view && !draft && !revise && <div className="planner-actions">
@@ -143,10 +172,11 @@ export default function PlanningPage({ weekly = false }) {
         {view.sample ? <button className="modal-btn primary" disabled={busy} onClick={() => send("POST", endpoint + "/generate")}>
         <Sparkles size={16} /> {busy ? "Generating…" : weekly ? "Generate weekly plan with AI" : "Generate schedule with AI"}
       </button> : <button className="modal-btn primary" disabled={busy || !view.canRevise} onClick={() => setRevise(true)}>
-          <Sparkles size={16} /> {view.canRevise ? (weekly ? "Revise with AI" : "Reschedule with AI") : "AI revision used"}
+          <Sparkles size={16} /> {view.canRevise ? (weekly ? "Revise with AI" : "Reschedule with AI") : "No AI actions left today"}
         </button>}
       </div>}
     </div>
+    {view?.sample && <p className="planner-panel sample-notice">This is an example {title.toLowerCase()}. Generate your own with AI or edit and save it to make it yours.</p>}
     {!!dayOptions.length && view && <DayStrip days={dayOptions} selected={selected} onSelect={setSelected} weekly={weekly} />}
     {saved && <p className="status planner-saved" role="status">Changes saved</p>}
     {error && <p className="status error" role="alert">{error}</p>}

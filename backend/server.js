@@ -102,6 +102,8 @@ app.put("/api/settings", ...route(async (req) => {
   return { ...settings, user: publicUser(db.prepare("SELECT * FROM users WHERE id = ?").get(req.user.id)) };
 }));
 
+app.get("/api/ai-budget", ...action("budget", "get"));
+
 for (const group of ["schedule", "weekly"]) {
   app.get(`/api/${group}`, ...action(group, "get"));
   app.put(`/api/${group}`, ...action(group, "edit"));
@@ -112,6 +114,8 @@ for (const group of ["schedule", "weekly"]) {
 
 app.get("/api/todos/today", ...action("todos", "get"));
 app.post("/api/todos/today/generate", ...action("todos", "generate"));
+app.post("/api/todos/today/refresh", ...action("todos", "refresh"));
+app.get("/api/todos/today/items/:id/project", ...action("todos", "task_project"));
 app.post("/api/todos/today/items", ...action("todos", "add"));
 app.patch("/api/todos/today/items/:id", ...action("todos", "edit"));
 app.delete("/api/todos/today/items/:id", ...action("todos", "delete"));
@@ -150,7 +154,9 @@ app.get("*", (req, res, next) => {
 
 function refreshAccounts() {
   for (const { id } of db.prepare("SELECT id FROM users WHERE onboarding_complete = 1").all()) {
-    if (pending.has(id) || !fs.existsSync(path.join(accountsDir, String(id), "schedule", "current.json"))) continue;
+    const root = path.join(accountsDir, String(id));
+    if (pending.has(id) || !(fs.existsSync(path.join(root, "schedule", "current.json")) ||
+        fs.existsSync(path.join(root, "projects", "reference_queue")))) continue;
     run(id, "maintenance", "refresh").catch((error) => console.error("Planner refresh:", error.message));
   }
 }

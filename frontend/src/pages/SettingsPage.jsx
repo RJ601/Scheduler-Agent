@@ -46,10 +46,21 @@ export default function SettingsPage() {
         <div className="planner-row">
           <label>Name<input required value={form.displayName} onChange={(e) => update("displayName", e.target.value)} /></label>
           <label>Birthday<input type="date" value={form.birthday} onChange={(e) => update("birthday", e.target.value)} /></label>
-          <label>Daily to-do refresh (Karachi time)<input type="time" required value={form.refreshTime} onChange={(e) => update("refreshTime", e.target.value)} /></label>
+          <label>Daily to-do cutoff (Karachi time)<input type="time" required value={form.refreshTime} onChange={(e) => update("refreshTime", e.target.value)} /><small>AI review begins one hour after this time.</small></label>
         </div>
-        {[["hobbies", "Hobbies (one per line)"], ["constraints", "Constraints"], ["preferences", "Preferences"]].map(([key, label]) =>
-          <label key={key}>{label}<textarea rows={3} value={form[key]} onChange={(e) => update(key, e.target.value)} /></label>)}
+        <label>Hobbies (one per line)
+          <textarea rows={3} value={form.hobbies} onChange={(e) => update("hobbies", e.target.value)} />
+        </label>
+        <label>Constraints
+          <textarea rows={3} value={form.constraints} onChange={(e) => update("constraints", e.target.value)}
+            placeholder="For example, don’t schedule study after 9 PM. Keep Friday evenings free." />
+          <small>Enter rules the schedule must follow. Write a paragraph or put each rule on its own line.</small>
+        </label>
+        <label>Preferences
+          <textarea rows={3} value={form.preferences} onChange={(e) => update("preferences", e.target.value)}
+            placeholder="For example, I prefer studying in the morning and taking a break after class." />
+          <small>Enter preferences the schedule should follow when possible. A paragraph or separate lines both work.</small>
+        </label>
       </section>
       <TimeSlots slots={form.slots} onChange={(slots) => update("slots", slots)} />
       <TimeSlots slots={form.slots} onChange={(slots) => update("slots", slots)} work />

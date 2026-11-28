@@ -53,6 +53,7 @@ class Config:
     fake_today: Optional[date] = None     # tests only
 
     # ---------- per-day limits (from the plan) ----------
+    daily_ai_action_budget: int | None = None  # successful user-triggered actions in the web app
     max_schedules_per_day: int = 3        # AI-generated schedules; a user template costs nothing
     max_project_plans_per_day: int = 2
     max_project_plans_first_day: int = 5

@@ -53,8 +53,8 @@ def _projects_for_plan() -> tuple[list, list]:
     progress = store.read_json("projects/progress.json", {}) or {}
     planned, unplanned = [], []
     for p in retrieval.get_current_projects():
-        if p["status"] == "planned":
-            plan = retrieval.get_project_plan(p["id"])
+        plan = retrieval.get_project_plan(p["id"]) or {}
+        if plan.get("modules"):
             mods = [{"id": m["id"], "title": m["title"], "type": m["type"], "hours": m["hours"],
                      "hours_done": progress.get(p["id"], {}).get(m["id"], 0)} for m in plan["modules"]]
             planned.append({"id": p["id"], "title": p["title"], "deadline": p["deadline"], "modules": mods})
@@ -63,19 +63,43 @@ def _projects_for_plan() -> tuple[list, list]:
     return planned, unplanned
 
 
+def _project_block_context(value, titles):
+    if isinstance(value, list):
+        return [_project_block_context(item, titles) for item in value]
+    if not isinstance(value, dict):
+        return value
+    pid = value.get("project_id")
+    if pid in titles:
+        row = {key: item for key, item in value.items() if key not in ("module_id", "original_version")}
+        if "task" in row:
+            row.update(task=titles[pid], details="")
+        elif "details" in row:
+            row["details"] = titles[pid]
+        return row
+    return {key: _project_block_context(item, titles) for key, item in value.items()}
+
+
 def _weekly_context(ctx: ActionContext) -> dict:
     schedule = retrieval.get_current_schedule()
-    planned, unplanned = _projects_for_plan()
+    if ctx.params.get("project_blocks_only"):
+        planned, unplanned = [], ctx.params.get("project_estimates", [])
+    else:
+        planned, unplanned = _projects_for_plan()
+    previous = (retrieval.get_this_week_plan(ctx.plan_start) or {}).get("days") if ctx.params.get("reason") == "web_revision" else None
+    review = ctx.params.get("todo_review")
+    if ctx.params.get("project_blocks_only"):
+        titles = {pid: project["title"] for pid, project in retrieval.get_projects().items()}
+        previous = _project_block_context(previous, titles)
+        review = _project_block_context(review, titles)
     return {"today": str(ctx.day), "reason": ctx.params.get("reason", "auto"),
             "work_slots": schedule_io.expand(schedule, ctx.plan_start, {"work"}),
             "projects": planned, "unplanned_projects": unplanned,
             "leftover_tasks": ctx.params.get("leftovers", []),
             "weeks": CFG.plan_horizon_weeks,
             "project_planning_on_request": bool(ctx.params.get("web_history")),
-            "previous_plan": (retrieval.get_this_week_plan(ctx.plan_start) or {}).get("days")
-                             if ctx.params.get("reason") == "web_revision" else None,
+            "previous_plan": previous,
             "user_feedback": ctx.params.get("feedback", ""),
-            "todo_review": ctx.params.get("todo_review"),
+            "todo_review": review,
             "pace_multiplier": pace_multiplier(), "user": traits_brief()}
 
 
@@ -85,7 +109,7 @@ def _weekly_verify(ctx: ActionContext) -> tuple[bool, str]:
     if not all(plans):
         return False, "the weekly plan was not saved for all weeks"
     concrete = sum(1 for pl in plans for day in pl["days"].values() for e in day if not e["generic"])
-    planned, _ = _projects_for_plan()
+    planned, _ = _projects_for_plan() if not ctx.params.get("project_blocks_only") else ([], [])
     if any(p["deadline"] is None or p["deadline"] >= str(ctx.plan_start) for p in planned) and concrete == 0:
         return False, "no concrete tasks were assigned although there are planned projects"
     return True, "ok"
@@ -132,6 +156,7 @@ CREATE_TODO = ActionSpec(
 # ============================================================================ synthesis
 def _synthesis_context(ctx: ActionContext) -> dict:
     return {"today": str(ctx.day), "week_summary": ctx.params["summary"],
+            "new_project_references": ctx.params.get("new_project_references", []),
             "user": traits_brief(), "reference_candidates": ctx.params.get("reference_candidates", []),
             "stored_references": retrieval.get_project_references()}
 
